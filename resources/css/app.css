@@ -31,40 +31,73 @@
     --text-2xs--line-height: 1rem;
 
     /* ── Color: Surface (Dark defaults) ───────────────
-       design.md §3.1: Surface hierarchy
-       Base (deepest) → Raised → Overlay → Muted → Subtle
+       Netral teal, bukan biru/ungu. Stem dari --color-surface M3
+       (#0e1513) supaya beranda dan kartu punya suhu yang sama.
     ─────────────────────────────────────────────────── */
-    --color-surface-base:    #000000;
-    --color-surface-raised:  #111827;
-    --color-surface-overlay: #1f2937;
-    --color-surface-muted:   #374151;
-    --color-surface-subtle:  #1e1e1e;
+    --color-surface-base:    #0e1513;
+    --color-surface-raised:  #1a2120;
+    --color-surface-overlay: #252b2a;
+    --color-surface-muted:   #252b2a;
+    --color-surface-subtle:  #161d1c;
 
-    /* ── Color: Brand (Purple — default accent) ──────
-       design.md §3.2: Brand color system
-       Overridden at runtime by useAccentColor.js via <style> injection.
-       These are the fallback defaults.
-
-       IMPORTANT: --color-purple-{shade} tokens make Tailwind's
-       purple-* utility classes (bg-purple-500, text-purple-400, etc.)
-       reference these CSS variables. useAccentColor.js overrides them
-       at runtime so ALL purple-* utilities across the app respond to
-       accent color changes. 292 usages of purple-* found in codebase.
+    /* ── Color: Primary & Material-style roles ───────
+       Nilai diambil dari skema teal di m3-schemes.css supaya tema
+       Default dan M3 memakai bahasa warna yang sama.
+       Dark = teal terang di atas surface gelap.
+       `.light` menimpa dengan primary gelap + teks putih.
     ─────────────────────────────────────────────────── */
-    --color-purple-300: #d8b4fe;
-    --color-purple-400: #c084fc;
-    --color-purple-500: #a855f7;
-    --color-purple-600: #9333ea;
-    --color-purple-700: #7e22ce;
-    --color-purple-800: #6b21a8;
-    --color-purple-900: #581c87;
+    --color-primary:                   #82d5ca;
+    --color-on-primary:                #003732;
+    --color-primary-container:         #005049;
+    --color-on-primary-container:      #9ef2e6;
+    --color-secondary:                 #b1ccc7;
+    --color-on-secondary:              #1c3531;
+    --color-secondary-container:       #324b48;
+    --color-on-secondary-container:    #cce8e3;
+    --color-tertiary:                  #aecae6;
+    --color-on-tertiary:               #163349;
+    --color-tertiary-container:        #2e4961;
+    --color-on-tertiary-container:     #cde5ff;
+    --color-error:                     #ffb4ab;
+    --color-on-error:                  #690005;
+    --color-error-container:           #93000a;
+    --color-on-error-container:        #ffdad6;
+    --color-surface:                   #0e1513;
+    --color-on-surface:                #dde4e1;
+    --color-surface-variant:           #3f4947;
+    --color-on-surface-variant:        #bec9c6;
+    --color-surface-container-lowest:  #090f0e;
+    --color-surface-container-low:     #161d1c;
+    --color-surface-container:         #1a2120;
+    --color-surface-container-high:    #252b2a;
+    --color-surface-container-highest: #303635;
+    --color-outline:                   #899390;
+    --color-outline-variant:           #3f4947;
+    --color-inverse-surface:           #dde4e1;
+    --color-inverse-on-surface:        #2b3230;
+    --color-inverse-primary:           #006a61;
+    --color-scrim:                     #000000;
 
-    --color-brand:         #a855f7;
-    --color-brand-hover:   #9333ea;
-    --color-brand-pressed: #7e22ce;
-    --color-brand-muted:   #7e22ce;
-    --color-brand-subtle:  rgba(168, 85, 247, 0.1);
-    --color-brand-border:  rgba(168, 85, 247, 0.3);
+    /* ── Color: Brand (accent — default teal) ────────
+       Alias lama tetap hidup agar 200+ pemakaian `brand`/`purple-*`
+       tidak perlu di-refactor sekaligus. useAccentColor.js menimpa
+       token ini saat user memilih accent lain.
+    ─────────────────────────────────────────────────── */
+    --color-purple-300: #9ef2e6;
+    --color-purple-400: #82d5ca;
+    --color-purple-500: #4fc3b4;
+    --color-purple-600: #2e9e90;
+    --color-purple-700: #0f766e;
+    --color-purple-800: #115e59;
+    --color-purple-900: #134e4a;
+
+    --color-brand:         #82d5ca;
+    --color-brand-hover:   #9ef2e6;
+    --color-brand-pressed: #6bc9bd;
+    --color-brand-on:      #003732;
+    --color-brand-muted:   #005049;
+    --color-brand-subtle:  rgba(130, 213, 202, 0.12);
+    --color-brand-border:  rgba(130, 213, 202, 0.34);
 
     /* ── Color: Gradient stops (dual-mode) ────────────
        Semantic gradient endpoints used by bg-gradient-* utilities.
@@ -164,17 +197,17 @@
     /* ── Color: Text ───────────────────────────────────
        design.md §3.4: Text hierarchy
     ─────────────────────────────────────────────────── */
-    --color-text-primary:   #ffffff;
-    --color-text-secondary: #9ca3af;
-    --color-text-muted:     #6b7280;
-    --color-text-disabled:  #4b5563;
+    --color-text-primary:   #dde4e1;
+    --color-text-secondary: #bec9c6;
+    --color-text-muted:     #899390;
+    --color-text-disabled:  #5c6663;
 
     /* ── Color: Border ─────────────────────────────────
        design.md §3.5: Border tokens
     ─────────────────────────────────────────────────── */
-    --color-border-default:     rgba(255, 255, 255, 0.1);
-    --color-border-subtle:      rgba(255, 255, 255, 0.05);
-    --color-border-strong:      rgba(255, 255, 255, 0.2);
+    --color-border-default:     #3f4947;
+    --color-border-subtle:      #2b3230;
+    --color-border-strong:      #899390;
     --color-border-interactive: var(--color-brand);
 
     /* ── Color: Gray Scale (theme-adaptive) ────────────
@@ -184,17 +217,17 @@
        e.g. bg-gray-800 and text-gray-400) in both themes
        without touching components.
     ─────────────────────────────────────────────────── */
-    --color-gray-50:  #f9fafb;
-    --color-gray-100: #f3f4f6;
-    --color-gray-200: #e5e7eb;
-    --color-gray-300: #d1d5db;
-    --color-gray-400: #9ca3af;
-    --color-gray-500: #6b7280;
-    --color-gray-600: #4b5563;
-    --color-gray-700: #374151;
-    --color-gray-800: #1f2937;
-    --color-gray-900: #111827;
-    --color-gray-950: #030712;
+    --color-gray-50:  #f4fbf8;
+    --color-gray-100: #e9efed;
+    --color-gray-200: #dde4e1;
+    --color-gray-300: #bec9c6;
+    --color-gray-400: #899390;
+    --color-gray-500: #6f7977;
+    --color-gray-600: #4b5553;
+    --color-gray-700: #3f4947;
+    --color-gray-800: #252b2a;
+    --color-gray-900: #1a2120;
+    --color-gray-950: #090f0e;
 
     /* ── Color: Glass (Glassmorphism) ──────────────────
        design.md §3.6: Glass surfaces
@@ -228,7 +261,7 @@
     --shadow-modal:      0 8px 40px -8px rgba(0, 0, 0, 0.7);
     --shadow-nav:        0 -4px 24px -4px rgba(0, 0, 0, 0.4);
     --shadow-dropdown:   0 4px 16px -4px rgba(0, 0, 0, 0.5);
-    --shadow-brand:      0 4px 24px -4px rgba(168, 85, 247, 0.25);
+    --shadow-brand:      0 4px 24px -4px rgba(130, 213, 202, 0.25);
 
     /* ── Motion: Duration ──────────────────────────────
        design.md §9.2: Duration tokens
@@ -267,6 +300,56 @@
     --spacing-xl:  24px;  /* 6   — section gaps */
     --spacing-2xl: 32px;  /* 8   — major section spacing */
     --spacing-3xl: 48px;  /* 12  — page-level spacing */
+
+    /* ── Sizing Contract (FigCraft 390×844) ───────────
+       Satu sumber ukuran untuk app bar, tombol, input, row,
+       ikon, tile, FAB, dan bottom nav. Jangan pakai angka liar
+       (p-2.5/p-3/p-4 campur) di komponen.
+       Pakai: h-[var(--size-control)], w-[var(--size-icon)].
+    ─────────────────────────────────────────────────── */
+    --size-appbar:      56px;
+    --size-control:     44px;  /* tombol/aksi default */
+    --size-control-lg:  48px;  /* CTA form & input */
+    --size-row:         56px;  /* list row */
+    --size-row-lg:      64px;  /* list row dengan dua baris */
+    --size-row-compact: 44px;  /* row settings */
+    --size-icon:        24px;  /* ikon UI */
+    --size-icon-sm:     20px;  /* ikon inline */
+    --size-tile:        36px;  /* icon tile */
+    --size-tile-lg:     40px;
+    --size-avatar:      40px;
+    --size-avatar-lg:   44px;
+    --size-avatar-xl:   72px;
+    --size-fab:         56px;
+    --size-nav:         76px;  /* bottom nav pill */
+    --size-nav-icon:    24px;
+    --size-chip:        32px;  /* visual chip di dalam hit area 44 */
+    --size-segment:     40px;  /* track segmented */
+    --size-segment-thumb: 32px;
+    --size-field:       48px;
+
+    /* ── Typography Scale (FigCraft) ──────────────────
+       Display 36/44 · Headline 24/32 · Title 18/28
+       Body 16/24 & 14/20 · Label 14/20 & 12/16
+    ─────────────────────────────────────────────────── */
+    --text-display:   2.25rem;   /* 36 */
+    --text-display--line-height: 2.75rem;
+    --text-headline:  1.5rem;    /* 24 */
+    --text-headline--line-height: 2rem;
+    --text-title:     1.125rem;  /* 18 */
+    --text-title--line-height: 1.75rem;
+    --text-body-lg:   1rem;      /* 16 */
+    --text-body-lg--line-height: 1.5rem;
+    --text-body:      0.875rem;  /* 14 */
+    --text-body--line-height: 1.25rem;
+    --text-label:     0.875rem;  /* 14 */
+    --text-label--line-height: 1.25rem;
+    --text-label-sm:  0.75rem;   /* 12 */
+    --text-label-sm--line-height: 1rem;
+
+    /* Gutter halaman: 16 mobile / 24 tablet / 32 desktop */
+    --page-gutter: 16px;
+
 
     /* ── Fluid Spacing (Responsive Scaling) ────────────
         clamp(min, preferred, max) — compact on mobile,
@@ -358,74 +441,102 @@
        Base is a cool off-white so raised white cards POP.
        Overlay stays white for modals/panels above cards.
     ─────────────────────────────────────────────────── */
-    --color-surface-base:    #F5F7FB;
-    --color-surface-raised:  #FFFFFF;
-    --color-surface-overlay: #FFFFFF;
-    --color-surface-muted:   #EEF2F7;
-    --color-surface-subtle:  #F8FAFC;
+    --color-surface-base:    #f4fbf8;
+    --color-surface-raised:  #ffffff;
+    --color-surface-overlay: #ffffff;
+    --color-surface-muted:   #e9efed;
+    --color-surface-subtle:  #eff5f2;
 
-    /* ── Text: Near-black for premium feel ───────────
-       Not pure #000 (too harsh). Slate-900 → Slate-500 scale.
+    /* ── Primary & role overrides (Light) ──────────────
+       Teal gelap + teks putih. Jangan pakai #82d5ca di light:
+       kontras terhadap putih hanya ~1.8:1.
     ─────────────────────────────────────────────────── */
-    --color-text-primary:   #0F172A;
-    --color-text-secondary: #475569;
-    --color-text-muted:     #64748B;
-    --color-text-disabled:  #94A3B8;
+    --color-primary:                   #006a61;
+    --color-on-primary:                #ffffff;
+    --color-primary-container:         #9ef2e6;
+    --color-on-primary-container:      #005049;
+    --color-secondary:                 #4a635f;
+    --color-on-secondary:              #ffffff;
+    --color-secondary-container:       #cce8e3;
+    --color-on-secondary-container:    #324b48;
+    --color-tertiary:                  #46617a;
+    --color-on-tertiary:               #ffffff;
+    --color-tertiary-container:        #cde5ff;
+    --color-on-tertiary-container:     #2e4961;
+    --color-error:                     #ba1a1a;
+    --color-on-error:                  #ffffff;
+    --color-error-container:           #ffdad6;
+    --color-on-error-container:        #93000a;
+    --color-surface:                   #f4fbf8;
+    --color-on-surface:                #161d1c;
+    --color-surface-variant:           #dde4e1;
+    --color-on-surface-variant:        #3f4947;
+    --color-surface-container-lowest:  #ffffff;
+    --color-surface-container-low:     #eff5f2;
+    --color-surface-container:         #e9efed;
+    --color-surface-container-high:    #e3eae7;
+    --color-surface-container-highest: #dde4e1;
+    --color-outline:                   #6f7977;
+    --color-outline-variant:           #bec9c6;
+    --color-inverse-surface:           #2b3230;
+    --color-inverse-on-surface:        #eff5f2;
+    --color-inverse-primary:           #82d5ca;
+    --color-scrim:                     #000000;
 
-    /* ── Border: Defined edges, not faint lines ──────
-       Light mode needs stronger borders for structure.
+    /* ── Text ─────────────────────────────────────────
+       Near-black, bukan pure #000.
     ─────────────────────────────────────────────────── */
-    --color-border-default: #E2E8F0;
-    --color-border-subtle:  #F1F5F9;
-    --color-border-strong:  #CBD5E1;
+    --color-text-primary:   #161d1c;
+    --color-text-secondary: #3f4947;
+    --color-text-muted:     #6f7977;
+    --color-text-disabled:  #899390;
 
-    /* ── Glass: Frosted white (optimized, NOT transparent) ──
-       Light mode glass uses opaque frosted white with
-       visible border for depth. Not transparent.
+    /* ── Border ──────────────────────────────────────
+       Light mode butuh garis yang lebih tegas.
     ─────────────────────────────────────────────────── */
-    --color-glass-bg:     rgba(248, 250, 252, 0.92);
-    --color-glass-border: rgba(203, 213, 225, 0.6);
+    --color-border-default: #dde4e1;
+    --color-border-subtle:  #e9efed;
+    --color-border-strong:  #bec9c6;
+
+    /* ── Glass: Frosted white (opaque, NOT transparent) ── */
+    --color-glass-bg:     rgba(244, 251, 248, 0.92);
+    --color-glass-border: rgba(190, 201, 198, 0.6);
 
     /* ── Gray Scale re-map for light mode ──────────────
-       Surfaces: gray-900/800/700 → light surfaces (white hierarchy).
-       Text:     gray-100..600 → slate text scale (dark on white).
-       white     → near-black (so text-white/border-white adapt).
-       black     → cool slate (so shadow-black/scrims stay subtle).
-       Utility classes (bg-gray-*, text-white, etc.) now work in
-       BOTH themes with zero component changes.
+       Surfaces: gray-800/900 → white hierarchy.
+       Text:     gray-100..600 → teal-neutral text scale.
+       white     → near-black (text-white/border-white adapt).
     ─────────────────────────────────────────────────── */
-    --color-gray-50:  #0F172A;
-    --color-gray-100: #0F172A;
-    --color-gray-200: #1E293B;
-    --color-gray-300: #334155;
-    --color-gray-400: #475569;
-    --color-gray-500: #64748B;
-    --color-gray-600: #94A3B8;
-    --color-gray-700: #CBD5E1;
-    --color-gray-800: #FFFFFF;
-    --color-gray-900: #EEF2F7;
-    --color-gray-950: #E2E8F0;
-    --color-white:    #0F172A;
-    --color-black:    #141D2B;
+    --color-gray-50:  #161d1c;
+    --color-gray-100: #161d1c;
+    --color-gray-200: #1a2120;
+    --color-gray-300: #3f4947;
+    --color-gray-400: #4b5553;
+    --color-gray-500: #6f7977;
+    --color-gray-600: #899390;
+    --color-gray-700: #bec9c6;
+    --color-gray-800: #ffffff;
+    --color-gray-900: #e9efed;
+    --color-gray-950: #dde4e1;
+    --color-white:    #161d1c;
+    --color-black:    #0e1513;
 
-    /* ── Brand & Purple: Slightly deeper for contrast on white ──
-       Override --color-purple-* so Tailwind purple-* utilities
-       also adapt for light mode.
-    ─────────────────────────────────────────────────── */
-    --color-purple-300: #c4b5fd;
-    --color-purple-400: #a78bfa;
-    --color-purple-500: #9333ea;
-    --color-purple-600: #7e22ce;
-    --color-purple-700: #6b21a8;
-    --color-purple-800: #5b21b6;
-    --color-purple-900: #4c1d95;
+    /* ── Brand & Purple: deeper teal for AA on white ── */
+    --color-purple-300: #5eead4;
+    --color-purple-400: #14b8a6;
+    --color-purple-500: #0d9488;
+    --color-purple-600: #0f766e;
+    --color-purple-700: #115e59;
+    --color-purple-800: #134e4a;
+    --color-purple-900: #042f2e;
 
-    --color-brand:         #9333ea;
-    --color-brand-hover:   #7e22ce;
-    --color-brand-pressed: #6b21a8;
-    --color-brand-muted:   #7e22ce;
-    --color-brand-subtle:  rgba(147, 51, 234, 0.08);
-    --color-brand-border:  rgba(147, 51, 234, 0.25);
+    --color-brand:         #006a61;
+    --color-brand-hover:   #005049;
+    --color-brand-pressed: #003732;
+    --color-brand-on:      #ffffff;
+    --color-brand-muted:   #005049;
+    --color-brand-subtle:  rgba(0, 106, 97, 0.08);
+    --color-brand-border:  rgba(0, 106, 97, 0.25);
 
     /* ── Gradient stops (Light Mode) ─────────────────
        Pale washes of the accent/semantic hue on white so
@@ -521,7 +632,7 @@
     --shadow-modal:      0 8px 32px -4px rgb(20 29 43 / 0.1), 0 4px 12px -2px rgb(20 29 43 / 0.05);
     --shadow-nav:        0 -2px 12px -2px rgb(20 29 43 / 0.06);
     --shadow-dropdown:   0 4px 12px -2px rgb(20 29 43 / 0.08);
-    --shadow-brand:      0 4px 24px -4px rgba(147, 51, 234, 0.2);
+    --shadow-brand:      0 4px 24px -4px rgba(0, 106, 97, 0.2);
 
     /* ── Blur: Slightly less blur in light (already high contrast) ── */
     --blur-glass: 20px;
@@ -657,6 +768,30 @@
     /* ── Scroll utilities ── */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ── Money / numeral utility ──
+       Semua nominal uang wajib tabular supaya kolom angka rata.
+    ─────────────────────────────────────────────────── */
+    .tnum {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
+    }
+
+    /* ── Page gutter (16 / 24 / 32) ──
+       Dipakai container halaman & shell. */
+    .page-gutter { padding-inline: var(--page-gutter); }
+    @media (min-width: 640px) {
+        .page-gutter { padding-inline: 24px; }
+    }
+    @media (min-width: 1024px) {
+        .page-gutter { padding-inline: 32px; }
+    }
+
+    /* ── Focus ring konsisten (keyboard only) ── */
+    .focus-ring:focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 2px;
+    }
 
     /* ── Fluid typography utilities (responsive clamp) ──
         Prefer these over raw text-lg/text-2xl for headings that must

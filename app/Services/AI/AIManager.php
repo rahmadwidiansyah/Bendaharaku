@@ -10,9 +10,9 @@ use App\Enums\AiProvider;
 use App\Exceptions\AiConfigurationException;
 use App\Exceptions\AiProviderException;
 use App\Exceptions\AiRateLimitException;
+use App\Exceptions\AiRoutingExhaustedException;
 use App\Exceptions\AiTimeoutException;
 use App\Models\AiRoutingPreference;
-use App\Models\AiUsageLog;
 use App\Models\User;
 use App\Services\AI\Providers\PythonNLPProvider;
 use App\Services\AI\Routing\AiRoutingExecutor;
@@ -90,22 +90,7 @@ class AIManager
                 $llmResult = $out['result'];
                 $meta = $out['routing'];
 
-                $usage = $llmResult->usage;
-                $totalTokens = (int) ($usage['total'] ?? 0);
-                if ($totalTokens > 0) {
-                    AiUsageLog::create([
-                        'user_id' => $user->id,
-                        'provider' => $meta['selected_provider'] ?? $llmResult->provider,
-                        'model' => $meta['selected_model'] ?? $llmResult->model,
-                        'account_id' => ($meta['selected_account_id'] ?? 0) > 0 ? $meta['selected_account_id'] : null,
-                        'trace_id' => $meta['trace_id'] ?? null,
-                        'attempt_count' => $meta['attempt_count'] ?? 1,
-                        'selection_method' => $meta['selection_method'] ?? null,
-                        'prompt_tokens' => $usage['prompt'] ?? 0,
-                        'completion_tokens' => $usage['completion'] ?? 0,
-                        'total_tokens' => $totalTokens,
-                    ]);
-                }
+                $this->usageLogger()->log($user, $meta, $llmResult->usage);
 
                 Log::info('AIManager: pool success', [
                     'user_id' => $user->id,
@@ -183,7 +168,7 @@ class AIManager
             $lreAmount = $ruleEngineResult->transaction?->amount;
             if ($lreAmount !== null && $lreAmount >= 1900 && $lreAmount <= 2100) {
                 Log::warning("AIManager: LRE amount {$lreAmount} looks like year, NOT using as fallback");
-                throw $this->wrapPoolError($poolError ?? new AiProviderException('ai-router', 'LLM gagal dan LRE ditolak (year guard).'));
+                throw $this->recordAndWrapPoolFailure($user, $text, $poolError);
             }
             Log::warning("AIManager: pool failed, fallback to LRE for user #{$user->id}");
 
@@ -193,7 +178,28 @@ class AIManager
             return $result;
         }
 
-        throw $this->wrapPoolError($poolError ?? new AiProviderException('ai-router', 'AI gagal memproses.'));
+        throw $this->recordAndWrapPoolFailure($user, $text, $poolError);
+    }
+
+    /**
+     * Persist jejak kegagalan pool sebelum exception dilempar ke orchestrator.
+     * Orchestrator tidak menulis parse log saat parse gagal, jadi tanpa ini
+     * trace routing lenyap dari database.
+     */
+    private function recordAndWrapPoolFailure(User $user, string $text, ?\Throwable $poolError): \Throwable
+    {
+        $wrapped = $this->wrapPoolError($poolError ?? new AiProviderException('ai-router', 'AI gagal memproses.'));
+
+        if ($poolError instanceof AiRoutingExhaustedException) {
+            app(AiParseLogService::class)->createFailureLog($user, $text, $poolError);
+        }
+
+        return $wrapped;
+    }
+
+    private function usageLogger(): AiUsageLogger
+    {
+        return app(AiUsageLogger::class);
     }
 
     private function logLocalFallback(User $user, AIParseResult $result, bool $hadPoolCandidates): void
@@ -212,6 +218,10 @@ class AIManager
 
     private function withLocalRouting(AIParseResult $result, string $method, ?\Throwable $poolError = null, string $finalStatus = 'local_fallback'): AIParseResult
     {
+        // Bawa trace pool yang gagal agar parse log hasil fallback tetap
+        // menyimpan attempts/failures/fallback_reason (bukan hanya "local").
+        $poolRouting = $poolError instanceof AiRoutingExhaustedException ? $poolError->routing() : [];
+
         return new AIParseResult(
             success: $result->success,
             confidence: $result->confidence,
@@ -220,14 +230,14 @@ class AIManager
             usage: $result->usage,
             provider: $result->provider, // python-nlp / local
             model: $result->model,
-            routing: [
+            routing: array_merge($poolRouting, [
                 'selected_provider' => $result->provider,
                 'selected_model' => $result->model,
                 'selection_method' => $method,
-                'attempt_count' => 1,
+                'attempt_count' => $poolRouting['attempt_count'] ?? 1,
                 'final_status' => $finalStatus,
                 'fallback_reason' => $poolError ? mb_substr($poolError->getMessage(), 0, 200) : null,
-            ],
+            ]),
         );
     }
 

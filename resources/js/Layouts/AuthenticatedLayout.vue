@@ -186,8 +186,7 @@ const isDesktop = computed(() => isDesktopLayout.value && !props.hideNav)
 
 const rootPanelClasses = computed(() => [
     'w-full bg-[var(--color-surface-base)] min-h-screen flex flex-col',
-    'border-x border-[var(--color-border-default)] relative',
-    'shadow-2xl shadow-black/50',
+    'relative',
     isDesktop.value
         ? (isSidebarOpen.value ? 'lg:pl-64' : 'lg:pl-20')
         : '',
@@ -211,13 +210,13 @@ const showSkeleton = computed(() =>
 </script>
 
 <template>
-    <div class="font-sans antialiased bg-[var(--color-surface-overlay)] text-[var(--color-text-primary)] selection:bg-purple-400 selection:text-black">
+    <div class="font-sans antialiased bg-[var(--color-surface-overlay)] text-[var(--color-text-primary)] selection:bg-[var(--color-primary-container)] selection:text-[var(--color-on-primary-container)]">
         <Toast />
 
         <!-- Skip-to-content: aksesibilitas keyboard & screen reader -->
         <a
             href="#main-content"
-            class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[600] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[var(--color-brand)] focus:text-white focus:font-bold focus:text-sm focus:shadow-lg focus:outline-none"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[600] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[var(--color-primary)] focus:text-[var(--color-on-primary)] focus:font-bold focus:text-sm focus:shadow-lg focus:outline-none"
         >
             Langsung ke konten
         </a>
@@ -237,7 +236,7 @@ const showSkeleton = computed(() =>
                     // Mobile: beri ruang minimum untuk bottom-nav + safe area;
                     // Desktop: inline style lama menimpa lg:pb-8 — kini class urutan.
                     !effectiveHideNav
-                        ? 'pb-[max(7rem,calc(3.5rem+env(safe-area-inset-bottom,0px)+1rem))] lg:pb-8'
+                        ? 'pb-[calc(var(--size-nav)+1.5rem+env(safe-area-inset-bottom,0px))] lg:pb-8'
                         : 'pb-0',
                 ]"
             >

@@ -2,24 +2,18 @@
 /**
  * EmptyState.vue
  *
- * Komponen empty state yang konsisten di seluruh aplikasi.
- * Digunakan di halaman apapun yang bisa memiliki kondisi kosong:
- * transaksi, wallet, kategori, history, dsb.
- *
- * Props:
- *   icon     — Emoji atau karakter ikon (default: '📭')
- *   title    — Judul utama empty state (wajib)
- *   message  — Deskripsi/keterangan tambahan (opsional)
- *   compact  — Mode compact untuk dipakai dalam card/list (default: false)
- *
- * Slots:
- *   action   — Tombol atau link aksi (opsional, misal: "Tambah Pertama")
+ * Empty state konsisten: ikon vektor + sebab + satu aksi.
+ * `icon` menerima nama ikon Lucide (mis. "inbox", "wallet").
+ * Nilai lama berupa emoji tetap aman — jatuh ke ikon netral.
  */
 
-defineProps({
+import { computed } from 'vue'
+import AppIcon from '@/Components/AppIcon.vue'
+
+const props = defineProps({
     icon: {
         type: String,
-        default: '📭',
+        default: 'inbox',
     },
     title: {
         type: String,
@@ -34,51 +28,44 @@ defineProps({
         default: false,
     },
 })
+
+// Nama ikon Lucide = huruf kecil + tanda hubung. Emoji / karakter lain
+// tidak dikenali AppIcon, jadi pakai ikon netral.
+const iconName = computed(() =>
+    /^[a-z0-9-]+$/.test(props.icon) ? props.icon : 'inbox'
+)
 </script>
 
 <template>
     <div
         :class="[
             'flex flex-col items-center justify-center text-center',
-            compact ? 'py-8 px-4' : 'py-16 px-6',
+            compact ? 'py-8 px-4' : 'py-14 px-6',
         ]"
         role="status"
         :aria-label="title"
     >
-        <!-- Icon -->
         <span
             :class="[
-                'block mb-3 select-none',
-                compact ? 'text-3xl' : 'text-5xl',
+                'w-14 h-14 mb-4 rounded-full bg-[var(--color-surface-container)] flex items-center justify-center text-[var(--color-on-surface-variant)]',
             ]"
             aria-hidden="true"
         >
-            {{ icon }}
+            <AppIcon :icon="iconName" class="w-7 h-7" />
         </span>
 
-        <!-- Title -->
-        <p
-            :class="[
-                'font-bold text-[var(--color-text-primary)]',
-                compact ? 'text-sm' : 'text-sm sm:text-base',
-            ]"
-        >
+        <p class="text-[16px] leading-6 font-semibold text-[var(--color-text-primary)]">
             {{ title }}
         </p>
 
-        <!-- Message -->
         <p
             v-if="message"
-            :class="[
-                'text-[var(--color-text-muted)] mt-1 leading-relaxed',
-                compact ? 'text-xs' : 'text-xs sm:text-sm',
-            ]"
+            class="text-[14px] leading-5 text-[var(--color-text-muted)] mt-1 max-w-xs"
         >
             {{ message }}
         </p>
 
-        <!-- Action slot -->
-        <div v-if="$slots.action" class="mt-4">
+        <div v-if="$slots.action" class="mt-5">
             <slot name="action" />
         </div>
     </div>

@@ -485,6 +485,10 @@ export default {
         viewDebtDetail: 'View Debt Details',
         viewReceivableDetail: 'View Receivable Details',
 
+        groupShort: {
+            liquid:     'Liquid',
+            asset:      'Asset',
+        },
         groupTypes: {
             liquid:     'Liquid (Cash/Digital)',
             asset:      'Asset / Investment',
@@ -908,8 +912,17 @@ export default {
                     invalid:      'Invalid',
                     disabled:     'Disabled',
                     rate_limited: 'Rate limited',
+                    degraded:     'Degraded',
+                    unavailable:  'Unavailable',
                     unknown:      'Not tested',
                     cooldown:     'Cooldown',
+                    success_rate: 'Success rate',
+                    circuit: {
+                        label:   'Circuit',
+                        closed:  'Closed',
+                        open:    'Open',
+                        half_open: 'Half open',
+                    },
                 },
             },
             
@@ -960,6 +973,7 @@ export default {
                         refresh:        'Refresh models',
                         deactivate:     'Deactivate',
                         activate:       'Activate',
+                        reset_health:   'Reset health',
                         remove:         'Remove',
                         view_models:    'View models',
                         reload_models:  'Reload models',
@@ -1030,6 +1044,8 @@ export default {
                     models_load_failed: 'Failed to load account models.',
                     routing_saved:      'Routing saved.',
                     routing_failed:     'Failed to save routing.',
+                    reset_health_ok:    'Account health reset.',
+                    reset_health_failed:'Failed to reset account health.',
                 },
             },
             

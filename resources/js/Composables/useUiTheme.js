@@ -18,8 +18,8 @@ import { ref } from 'vue';
 
 const UI_THEMES = ['default', 'm3'];
 
-// Default aplikasi = M3 (lihat migrasi make_m3_default_ui_theme).
-const DEFAULT_UI_THEME = 'm3';
+// Default aplikasi = Default UI (lihat migrasi restore_default_ui_theme).
+const DEFAULT_UI_THEME = 'default';
 
 const uiTheme = ref(DEFAULT_UI_THEME);
 let initialized = false;

@@ -20,6 +20,7 @@ class AiUsageLog extends Model
         'prompt_tokens',
         'completion_tokens',
         'total_tokens',
+        'cost_usd',
     ];
 
     protected function casts(): array
@@ -28,6 +29,7 @@ class AiUsageLog extends Model
             'prompt_tokens' => 'integer',
             'completion_tokens' => 'integer',
             'total_tokens' => 'integer',
+            'cost_usd' => 'float',
         ];
     }
 

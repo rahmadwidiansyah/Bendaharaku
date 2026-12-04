@@ -30,8 +30,8 @@
 
     <!-- Multi-UI: preferensi ui_theme user (default | m3). Dibaca oleh
          useUiTheme.js. Nilai hanya dari database; guest ikut default
-         aplikasi (m3) sehingga halaman guest tampil M3. -->
-    <meta name="ui-theme" content="{{ auth()->user()?->ui_theme ?? 'm3' }}">
+         aplikasi (default) sehingga halaman guest tampil Default UI. -->
+    <meta name="ui-theme" content="{{ auth()->user()?->ui_theme ?? 'default' }}">
     <!-- Multi-UI: skema warna M3 user (teal | baseline | ocean | forest |
          sunset | rose | midnight). Dibaca oleh useM3ColorScheme.js. -->
     <meta name="m3-color-scheme" content="{{ auth()->user()?->ui_m3_color_scheme ?? 'teal' }}">

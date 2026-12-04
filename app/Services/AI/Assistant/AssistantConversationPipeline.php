@@ -10,6 +10,7 @@ use App\Chat\DTOs\ChatResponse;
 use App\DTO\AgentTurn;
 use App\Enums\ChatIntent;
 use App\Models\User;
+use App\Services\AI\AiUsageLogger;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -21,9 +22,17 @@ use Throwable;
  */
 final class AssistantConversationPipeline
 {
+    private readonly AgentLoop $agentLoop;
+
+    private AiUsageLogger $usageLogger;
+
     public function __construct(
-        private readonly AgentLoop $agentLoop,
-    ) {}
+        AgentLoop $agentLoop,
+        ?AiUsageLogger $usageLogger = null,
+    ) {
+        $this->agentLoop = $agentLoop;
+        $this->usageLogger = $usageLogger ?? app(AiUsageLogger::class);
+    }
 
     public function handle(
         User $user,
@@ -70,6 +79,10 @@ final class AssistantConversationPipeline
 
         $latency = (int) round((microtime(true) - $startTime) * 1000);
         $routing = is_array($result['routing'] ?? null) ? $result['routing'] : [];
+
+        // Catat pemakaian token percakapan assistant (sebelumnya selalu null).
+        $usage = is_array($result['usage'] ?? null) ? $result['usage'] : ($result['turn']->usage ?? []);
+        $this->usageLogger->log($user, $routing, $usage);
 
         $metadata = [
             'trace_id' => $context->traceId,

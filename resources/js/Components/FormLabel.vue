@@ -33,12 +33,12 @@ defineProps({
 <template>
     <label
         :for="$props.for"
-        class="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1.5 ml-1"
+        class="block text-[11px] leading-4 font-semibold uppercase tracking-[0.02em] text-[var(--color-text-muted)] mb-1.5 ml-0.5"
     >
         <slot />
         <span
             v-if="required"
-            class="text-[var(--color-expense-text)] ml-0.5"
+            class="text-[var(--color-error)] ml-0.5"
             aria-hidden="true"
         >*</span>
     </label>

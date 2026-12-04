@@ -71,7 +71,7 @@ class AiAnalyticsService
         // Insight Kategori yang sering salah tebak dan dikoreksi
         $topCategories = DB::table('ai_feedback_logs')
             ->where('user_id', $userId)
-            ->select(DB::raw("JSON_UNQUOTE(JSON_EXTRACT(corrected_payload, '$.category_id')) as category_id"), DB::raw('COUNT(*) as count'))
+            ->select(DB::raw("corrected_payload->>'category_id' as category_id"), DB::raw('COUNT(*) as count'))
             ->groupBy('category_id')
             ->orderByDesc('count')
             ->limit(5)

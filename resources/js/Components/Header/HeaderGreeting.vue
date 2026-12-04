@@ -63,12 +63,15 @@ const greeting = computed(() => {
 const displayName = computed(() =>
     props.userName?.trim() || 'Pengguna'
 )
+
+// Sapaan header memakai nama depan agar tetap satu baris di 390px.
+const firstName = computed(() => displayName.value.split(/\s+/)[0])
 </script>
 
 <template>
     <div class="flex-1 min-w-0 pr-2">
         <Transition
-            enter-active-class="transition-all duration-250 ease-out"
+            enter-active-class="transition-all duration-200 ease-out"
             enter-from-class="opacity-0 -translate-y-1"
             enter-to-class="opacity-100 translate-y-0"
             leave-active-class="transition-all duration-150 ease-in"
@@ -78,43 +81,39 @@ const displayName = computed(() =>
         >
             <!--
                 ── DASHBOARD EXPANDED ────────────────────────────────
-                Greeting waktu + nama lengkap user
+                Sapaan + nama depan, subtitle dompet aktif.
             -->
-            <div v-if="isDashboard && !isCollapsed" key="dashboard-expanded">
-                <div class="flex items-center gap-1">
-                    <p class="text-2xs font-black uppercase tracking-[0.2em] text-purple-400 truncate leading-tight">
-                        {{ greeting.text }}
-                    </p>
-                    <span class="text-xs leading-none shrink-0" aria-hidden="true">{{ greeting.emoji }}</span>
-                </div>
-                <h1 class="text-sm font-black text-white tracking-tight truncate leading-tight">
-                    {{ displayName }}
+            <div v-if="isDashboard && !isCollapsed" key="dashboard-expanded" class="min-w-0">
+                <h1 class="text-[22px] leading-7 font-bold text-[var(--color-text-primary)] tracking-tight truncate">
+                    {{ greeting.text }}, {{ firstName }}
                 </h1>
+                <p class="text-[14px] leading-5 text-[var(--color-text-muted)] truncate">
+                    {{ subtitle }}
+                </p>
             </div>
 
             <!--
                 ── DASHBOARD COLLAPSED ───────────────────────────────
-                Label "Dashboard" + subtitle "Bendaharaku"
+                Judul halaman + subtitle
             -->
-            <div v-else-if="isDashboard && isCollapsed" key="dashboard-collapsed">
-                <h1 class="text-sm font-black text-white tracking-tight truncate leading-tight">
+            <div v-else-if="isDashboard && isCollapsed" key="dashboard-collapsed" class="min-w-0">
+                <h1 class="text-[18px] leading-6 font-semibold text-[var(--color-text-primary)] tracking-tight truncate">
                     {{ routeLabel }}
                 </h1>
-                <p class="text-2xs text-gray-500 font-semibold uppercase tracking-widest leading-tight truncate">
+                <p class="text-[12px] leading-4 text-[var(--color-text-muted)] truncate">
                     {{ subtitle }}
                 </p>
             </div>
 
             <!--
                 ── HALAMAN LAIN ──────────────────────────────────────
-                Langsung tampilkan judul halaman + subtitle
-                Tidak ada greeting, tidak peduli collapsed atau tidak.
+                Judul halaman + subtitle
             -->
-            <div v-else key="page-title">
-                <h1 class="text-sm font-black text-white tracking-tight truncate leading-tight">
+            <div v-else key="page-title" class="min-w-0">
+                <h1 class="text-[18px] leading-6 font-semibold text-[var(--color-text-primary)] tracking-tight truncate">
                     {{ routeLabel }}
                 </h1>
-                <p class="text-2xs text-gray-500 font-semibold uppercase tracking-widest leading-tight truncate">
+                <p class="text-[12px] leading-4 text-[var(--color-text-muted)] truncate">
                     {{ subtitle }}
                 </p>
             </div>

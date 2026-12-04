@@ -83,6 +83,61 @@ return [
             'secret_header_name' => env('OPENAI_COMPAT_SECRET_HEADER_NAME', ''),
             'secret_header_value' => env('OPENAI_COMPAT_SECRET_HEADER_VALUE', ''),
         ],
+
+        /*
+         * Tarif USD per 1 juta token (prompt/completion).
+         * Sumber tunggal untuk AiUsageLogger dan agregator metrik harian.
+         */
+        'pricing' => [
+            'gemini' => [
+                'input' => 0.0,
+                'output' => 0.0,
+                'models' => [],
+            ],
+            'openai' => [
+                'input' => 0.0,
+                'output' => 0.0,
+                'models' => [
+                    'gpt-4o-mini' => ['input' => 0.15, 'output' => 0.60],
+                    'gpt-4o' => ['input' => 2.50, 'output' => 10.00],
+                    'gpt-4.1-mini' => ['input' => 0.40, 'output' => 1.60],
+                ],
+            ],
+            'deepseek' => [
+                'input' => 0.0,
+                'output' => 0.0,
+                'models' => [
+                    'deepseek-chat' => ['input' => 0.28, 'output' => 0.42],
+                    'deepseek-reasoner' => ['input' => 0.55, 'output' => 2.19],
+                ],
+            ],
+            'openai-compatible' => [
+                'input' => 0.0,
+                'output' => 0.0,
+                'models' => [],
+            ],
+        ],
+
+        'routing' => [
+            'max_candidates_per_account' => 4,
+            /*
+             * Batas panggil paralel per akun AI. Worker chat yang bersamaan
+             * tidak boleh menghantam akun yang sama melebihi cap ini
+             * (mitigasi 429/blokir provider). ProviderConcurrencyGuard.
+             */
+            'max_concurrent_per_account' => 1,
+        ],
+
+        /*
+         * Batas output (token) per jenis task. Nol = biarkan default
+         * provider. Membungkus biaya + mengurangi JSON terpotong di tengah.
+         */
+        'max_output_tokens' => [
+            'single' => 1024,
+            'multi' => 2048,
+            'assistant' => 2048,
+            'agent' => 4096,
+        ],
     ],
 
     /*

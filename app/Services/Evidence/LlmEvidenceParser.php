@@ -13,8 +13,10 @@ use App\Models\Evidence;
 use App\Models\User;
 use App\Services\AI\AIManager;
 use App\Services\AI\AiProviderFactory;
+use App\Services\AI\AiUsageLogger;
 use App\Services\AI\Routing\AiRoutingExecutor;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class LlmEvidenceParser
 {
@@ -26,6 +28,33 @@ class LlmEvidenceParser
     private function factory(): AiProviderFactory
     {
         return $this->providerFactory ?? app(AiProviderFactory::class);
+    }
+
+    /** Usage dari adapter nyata; mock/kosong → array kosong. */
+    private function evidenceUsage(object $adapter): array
+    {
+        try {
+            if (method_exists($adapter, 'lastUsage')) {
+                $usage = $adapter->lastUsage();
+                if (is_array($usage) && (int) ($usage['total'] ?? 0) > 0) {
+                    return [
+                        'prompt' => (int) ($usage['prompt'] ?? 0),
+                        'completion' => (int) ($usage['completion'] ?? 0),
+                        'total' => (int) $usage['total'],
+                    ];
+                }
+            }
+        } catch (Throwable) {
+            // Side-channel usage opsional.
+        }
+
+        return [];
+    }
+
+    /** @param array<string, mixed> $routing */
+    private function logEvidenceUsage(User $user, array $routing, array $usage): void
+    {
+        app(AiUsageLogger::class)->log($user, $routing, $usage);
     }
 
     /**
@@ -188,8 +217,9 @@ class LlmEvidenceParser
             $routingPref = AiRoutingPreference::where('user_id', $user->id)->first();
             $executor = app(AiRoutingExecutor::class);
             $factory = $this->factory();
+            $usage = [];
             try {
-                $out = $executor->executeText($user, function ($account, string $model, AiProvider $provider) use ($prompt, $factory) {
+                $out = $executor->executeText($user, function ($account, string $model, AiProvider $provider) use ($prompt, $factory, &$usage) {
                     $apiKey = (string) ($account->id > 0 ? $account->api_key : config('bendaharaku.ai.openai_compatible.api_key'));
                     if (blank($apiKey)) {
                         throw new \RuntimeException('API key kosong.');
@@ -198,13 +228,19 @@ class LlmEvidenceParser
                         config()->set('bendaharaku.ai.openai_compatible.base_url', $account->base_url);
                     }
 
-                    return $factory->make($provider)->generateText($prompt, $apiKey, $model);
+                    $adapter = $factory->make($provider);
+                    $text = $adapter->generateText($prompt, $apiKey, $model);
+                    $usage = $this->evidenceUsage($adapter);
+
+                    return $text;
                 }, $routingPref);
             } catch (\Throwable $e) {
                 Log::info('LlmEvidenceParser[shopping]: pool exhausted', ['evidence_id' => $evidence->id, 'error' => $e->getMessage()]);
 
                 return null;
             }
+
+            $this->logEvidenceUsage($user, $out['routing'] ?? [], $usage);
 
             $rawJson = $out['text'];
             Log::info('LlmEvidenceParser[shopping]: pool success', [
@@ -637,8 +673,9 @@ PROMPT;
             $routingPref = AiRoutingPreference::where('user_id', $user->id)->first();
             $executor = app(AiRoutingExecutor::class);
             $factory = $this->factory();
+            $usage = [];
             try {
-                $out = $executor->executeText($user, function ($account, string $model, AiProvider $provider) use ($prompt, $factory) {
+                $out = $executor->executeText($user, function ($account, string $model, AiProvider $provider) use ($prompt, $factory, &$usage) {
                     $apiKey = (string) ($account->id > 0 ? $account->api_key : config('bendaharaku.ai.openai_compatible.api_key'));
                     if (blank($apiKey)) {
                         throw new \RuntimeException('API key kosong.');
@@ -647,13 +684,19 @@ PROMPT;
                         config()->set('bendaharaku.ai.openai_compatible.base_url', $account->base_url);
                     }
 
-                    return $factory->make($provider)->generateText($prompt, $apiKey, $model);
+                    $adapter = $factory->make($provider);
+                    $text = $adapter->generateText($prompt, $apiKey, $model);
+                    $usage = $this->evidenceUsage($adapter);
+
+                    return $text;
                 }, $routingPref);
             } catch (\Throwable $e) {
                 Log::info('LlmEvidenceParser[unified]: pool exhausted', ['evidence_id' => $evidence->id, 'error' => $e->getMessage()]);
 
                 return null;
             }
+
+            $this->logEvidenceUsage($user, $out['routing'] ?? [], $usage);
 
             $rawJson = $out['text'];
             Log::info('LlmEvidenceParser[unified]: pool success', [

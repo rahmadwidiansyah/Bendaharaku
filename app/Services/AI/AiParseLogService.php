@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\AI;
 
 use App\DTO\AIParseResult;
+use App\Exceptions\AiRoutingExhaustedException;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -92,6 +93,44 @@ class AiParseLogService
             ], $this->routingColumns($routing)));
         } catch (Throwable $e) {
             Log::error('Gagal membuat Multi AI Parse Log: '.$e->getMessage());
+
+            return 0;
+        }
+    }
+
+    /**
+     * Log kegagalan pool AI: trace lengkap tetap tersimpan meskipun tidak ada
+     * hasil parse yang bisa dicatat. Tanpa ini, kegagalan routing hanya
+     * tersisa di file log dan tidak bisa dianalisis dari admin panel.
+     */
+    public function createFailureLog(User $user, string $inputText, AiRoutingExhaustedException $e): int
+    {
+        try {
+            $routing = $e->routing();
+            $attempts = $routing['attempts'] ?? [];
+            $lastAttempt = is_array($attempts) && $attempts !== [] ? $attempts[array_key_last($attempts)] : [];
+            $routing['selected_account_id'] = $lastAttempt['account_id'] ?? null;
+
+            return DB::table('ai_parse_logs')->insertGetId(array_merge([
+                'user_id' => $user->id,
+                'transaction_log_id' => null,
+                'provider' => (string) ($lastAttempt['provider'] ?? 'ai-router'),
+                'model' => (string) ($lastAttempt['model'] ?? 'unknown'),
+                'input_text' => $inputText,
+                'raw_response' => null,
+                'raw_confidence' => 0,
+                'final_confidence' => 0,
+                'is_success' => false,
+                'status' => 'failed',
+                'error_message' => mb_substr($e->getMessage(), 0, 1000),
+                'prompt_tokens' => 0,
+                'completion_tokens' => 0,
+                'total_tokens' => 0,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ], $this->routingColumns($routing)));
+        } catch (Throwable $e2) {
+            Log::error('Gagal membuat AI Parse Failure Log: '.$e2->getMessage());
 
             return 0;
         }

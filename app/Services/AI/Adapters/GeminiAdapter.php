@@ -24,11 +24,35 @@ class GeminiAdapter extends BaseAdapter
         return "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
     }
 
-    protected function buildRequestBody(string $model, string $prompt): array
+    protected function buildRequestBody(string $model, string $prompt, ?array $responseSchema = null, ?int $maxOutputTokens = null): array
     {
-        return [
+        $body = [
             'contents' => [['parts' => [['text' => $prompt]]]],
         ];
+
+        $generationConfig = [];
+        if ($responseSchema !== null) {
+            $generationConfig['responseMimeType'] = 'application/json';
+            $generationConfig['responseSchema'] = $responseSchema;
+        }
+        if ($maxOutputTokens !== null) {
+            $generationConfig['maxOutputTokens'] = $maxOutputTokens;
+        }
+
+        if ($generationConfig !== []) {
+            $body['generationConfig'] = $generationConfig;
+        }
+
+        return $body;
+    }
+
+    protected function downgradeSchemaBody(array $body, string $model, string $prompt, ?int $maxOutputTokens): ?array
+    {
+        if (array_key_exists('responseSchema', $body['generationConfig'] ?? [])) {
+            return $this->buildRequestBody($model, $prompt, null, $maxOutputTokens);
+        }
+
+        return null;
     }
 
     protected function buildAgentRequestBody(AgentRequest $request): array

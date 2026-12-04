@@ -96,6 +96,15 @@ const isCategorySubPage = computed(() => {
     }
 })
 
+const isWalletSubPage = computed(() => {
+    try {
+        const current = route().current()
+        return current && current.startsWith('wallets.') && current !== 'wallets.index'
+    } catch {
+        return false
+    }
+})
+
 const isBudgetingSubPage = computed(() => {
     try {
         const current = route().current()
@@ -107,7 +116,7 @@ const isBudgetingSubPage = computed(() => {
 
 // showBackButton: jika prop diset manual, ikuti prop; jika null, auto
 const effectiveShowBackButton = computed(() =>
-    props.showBackButton !== null ? props.showBackButton : isSettingsSubPage.value || isCategorySubPage.value || isBudgetingSubPage.value
+    props.showBackButton !== null ? props.showBackButton : isSettingsSubPage.value || isCategorySubPage.value || isBudgetingSubPage.value || isWalletSubPage.value
 )
 
 // showGreeting: jika prop diset manual, ikuti prop; jika null, auto dari route
@@ -160,6 +169,10 @@ const routeTitleMap = computed(() => ({
     'categories.create':          t('category.titleCreate'),
     'categories.edit':            t('category.titleEdit'),
     'categories.show':            t('category.title'),
+    'wallets.index':              t('wallet.title'),
+    'wallets.create':             t('wallet.titleCreate'),
+    'wallets.edit':               t('wallet.titleEdit'),
+    'wallets.show':               t('wallet.title'),
     'loans.index':                t('loan.title'),
     'more':                       t('nav.more'),
     'settings.index':             t('settings.title'),
@@ -206,11 +219,8 @@ const routeLabel = computed(() => {
     }
 })
 
-// ─── Tinggi header (responsive, compact on 320px) ───────────────
-// Dashboard expanded → h-12 sm:h-14; collapsed atau halaman lain → h-11 sm:h-12
-const headerHeight = computed(() =>
-    shouldShowGreeting.value && !isCollapsed.value ? 'h-12 sm:h-14' : 'h-11 sm:h-12'
-)
+// ─── Tinggi header (kontrak FigCraft: app bar 56dp) ──────────────
+const headerHeight = computed(() => 'h-[var(--size-appbar)]')
 
 // ─── Profile menu ─────────────────────────────────────────────────
 const showProfileMenu     = ref(false)
@@ -294,28 +304,28 @@ const handleOpenNotif = () => { /* TODO: notification center */ }
         safe-area-inset-top: support iPhone notch, Dynamic Island, Android cutout.
     -->
     <header
-        class="lg:hidden sticky top-0 z-30 w-full transition-all duration-300 ease-out"
+        class="lg:hidden sticky top-0 z-30 w-full transition-colors duration-200 ease-out bg-[var(--color-surface-base)]/92 backdrop-blur-xl"
         :class="[
             isCollapsed
-                ? 'bg-[var(--color-surface-overlay)]/98 backdrop-blur-2xl shadow-md shadow-black/50 border-b border-[var(--color-border-strong)]'
-                : 'bg-[var(--color-surface-overlay)]/90 backdrop-blur-xl border-b border-[var(--color-border-default)]',
+                ? 'border-b border-[var(--color-border-subtle)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]'
+                : 'border-b border-transparent',
         ]"
         :aria-label="$t('nav.mainNav')"
         style="padding-top: env(safe-area-inset-top, 0px);"
     >
         <div
-            class="flex items-center gap-2 px-4 transition-all duration-300"
+            class="flex items-center gap-1.5 pl-3 pr-4 transition-all duration-200"
             :class="headerHeight"
         >
-            <!-- ── Back Button (opsional) ── -->
+            <!-- ── Back Button (44dp) ── -->
             <button
                 v-if="effectiveShowBackButton"
                 type="button"
-                class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-2xl text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-muted)] active:scale-90 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] mr-0.5"
+                class="shrink-0 w-11 h-11 flex items-center justify-center rounded-full text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-container)] active:scale-95 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
                 :aria-label="$t('btn.back')"
                 @click="handleBack"
             >
-                <svg class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
             </button>

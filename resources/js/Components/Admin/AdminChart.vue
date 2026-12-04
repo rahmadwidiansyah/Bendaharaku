@@ -1,7 +1,6 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Chart, registerables } from 'chart.js'
-import { m3ChartChrome, m3CssVar, m3TooltipOptions } from '@/Material/utils/m3Chart'
 
 Chart.register(...registerables)
 
@@ -39,8 +38,48 @@ const hexToRgba = (hex, alpha) => {
     return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
+const cssVar = (name, fallback) =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
+
+const isLight = () => document.documentElement.classList.contains('light')
+
+const chartChrome = () => {
+    const light = isLight()
+    return {
+        grid: light ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.05)',
+        ticks: cssVar('--color-text-muted', '#899390'),
+        labels: cssVar('--color-text-secondary', '#bec9c6'),
+        tooltipBg: cssVar('--color-surface-overlay', '#252b2a'),
+        tooltipTitle: cssVar('--color-text-muted', '#899390'),
+        tooltipBody: cssVar('--color-text-primary', '#dde4e1'),
+        surface: cssVar('--color-surface-raised', '#1a2120'),
+    }
+}
+
+const tooltipOptions = (chrome) => ({
+    enabled: true,
+    backgroundColor: chrome.tooltipBg,
+    titleColor: chrome.tooltipTitle,
+    titleFont: { size: 11, weight: 'bold' },
+    bodyColor: chrome.tooltipBody,
+    bodyFont: { size: 13, weight: 'bold' },
+    padding: { x: 12, y: 8 },
+    cornerRadius: 8,
+    displayColors: true,
+    boxWidth: 12,
+    boxHeight: 12,
+    boxPadding: 4,
+})
+
+const ROLE_TOKENS = {
+    primary: '--color-primary',
+    secondary: '--color-transfer-chart',
+    tertiary: '--color-income-chart',
+    error: '--color-expense-chart',
+}
+
 const roleColor = (role) =>
-    m3CssVar(`--m3-color-${role || 'primary'}`, role === 'error' ? '#ffb4ab' : '#82d5ca')
+    cssVar(ROLE_TOKENS[role] || ROLE_TOKENS.primary, '#006a61')
 
 const build = async () => {
     await nextTick()
@@ -52,7 +91,7 @@ const build = async () => {
         chart = null
     }
 
-    const chrome = m3ChartChrome()
+    const chrome = chartChrome()
     const isDoughnut = props.type === 'doughnut' || props.type === 'pie'
     const datasets = props.series.map((serie) => {
         const color = roleColor(serie.role)
@@ -99,7 +138,7 @@ const build = async () => {
                         font: { size: 12 },
                     },
                 },
-                tooltip: m3TooltipOptions(chrome, { swatch: true }),
+                tooltip: tooltipOptions(chrome),
             },
             scales: isDoughnut
                 ? {}

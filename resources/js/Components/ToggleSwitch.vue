@@ -28,6 +28,6 @@ const emit = defineEmits(['update:modelValue', 'change'])
             :aria-label="ariaLabel || undefined"
             @change="emit('update:modelValue', $event.target.checked); emit('change', $event)"
         />
-        <div class="w-11 h-6 bg-[var(--color-surface-muted)] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[var(--color-brand)] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--color-brand)]"></div>
+        <div class="relative w-11 h-[26px] bg-[var(--color-surface-container-highest)] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[var(--color-brand)] peer-focus:ring-offset-2 peer-focus:ring-offset-[var(--color-surface-base)] rounded-full peer peer-checked:after:translate-x-[18px] after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-[var(--color-surface-raised)] after:rounded-full after:h-5 after:w-5 after:shadow-sm after:transition-transform peer-checked:bg-[var(--color-primary)]"></div>
     </label>
 </template>

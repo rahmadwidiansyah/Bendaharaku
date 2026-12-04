@@ -99,110 +99,142 @@ const { goBack, pushStepState } = useWizardNavigation({
     onBackFromFirstStep: () => router.visit(route('dashboard')),
 })
 
+
 onMounted(() => { loadWalletFrequency() })
 
 // TYPE_ITEMS — sama dengan Create untuk type selector chip
 const TYPE_ITEMS = computed(() => [
-    { tab: 'Expense',    label: t('types.expense'),    desc: t('types.expenseDesc'),    icon: 'arrow-up-from-line', color: 'from-[var(--color-expense-bg)] to-[var(--color-expense-bg-hover)]',     border: 'border-[var(--color-expense-border)]',    text: 'text-[var(--color-expense-text)]'    },
-    { tab: 'Income',     label: t('types.income'),     desc: t('types.incomeDesc'),     icon: 'arrow-down-to-line', color: 'from-[var(--color-income-bg)] to-[var(--color-income-bg-hover)]',  border: 'border-[var(--color-income-border)]',  text: 'text-[var(--color-income-text)]'  },
-    { tab: 'Transfer',   label: t('types.transfer'),   desc: t('types.transferDesc'),   icon: 'arrow-left-right',   color: 'from-blue-500/20 to-blue-900/10',    border: 'border-blue-500/40',   text: 'text-blue-400'   },
-    { tab: 'Debt',       label: t('types.debt'),       desc: t('types.debtDesc'),       icon: 'circle-dollar-sign', color: 'from-amber-500/20 to-amber-900/10', border: 'border-amber-500/40', text: 'text-amber-400' },
-    { tab: 'Receivable', label: t('types.receivable'), desc: t('types.receivableDesc'), icon: 'hand-coins',         color: 'from-fuchsia-500/20 to-fuchsia-900/10', border: 'border-fuchsia-500/40', text: 'text-fuchsia-400' },
+    { tab: 'Expense',    label: t('types.expense'),    desc: t('types.expenseDesc'),    icon: 'arrow-up-from-line',  tile: 'bg-[var(--color-expense-bg)] text-[var(--color-expense-text)]',       text: 'text-[var(--color-expense-text)]' },
+    { tab: 'Income',     label: t('types.income'),     desc: t('types.incomeDesc'),     icon: 'arrow-down-to-line',  tile: 'bg-[var(--color-income-bg)] text-[var(--color-income-text)]',         text: 'text-[var(--color-income-text)]' },
+    { tab: 'Transfer',   label: t('types.transfer'),   desc: t('types.transferDesc'),   icon: 'arrow-left-right',    tile: 'bg-[var(--color-transfer-bg)] text-[var(--color-transfer-text)]',     text: 'text-[var(--color-transfer-text)]' },
+    { tab: 'Debt',       label: t('types.debt'),       desc: t('types.debtDesc'),       icon: 'circle-dollar-sign',  tile: 'bg-[var(--color-debt-bg)] text-[var(--color-debt-text)]',             text: 'text-[var(--color-debt-text)]' },
+    { tab: 'Receivable', label: t('types.receivable'), desc: t('types.receivableDesc'), icon: 'hand-coins',          tile: 'bg-[var(--color-receivable-bg)] text-[var(--color-receivable-text)]', text: 'text-[var(--color-receivable-text)]' },
 ])
 
 const activeTypeItem = computed(() => TYPE_ITEMS.value.find(i => i.tab === mainTab.value))
 
 const typeTheme = computed(() => {
     const type = mainTab.value
-    const isExpense = type === 'Expense'
-    const isIncome  = type === 'Income'
-    const isTransfer = type === 'Transfer'
-    const isDebt    = type === 'Debt'
-    const isReceivable = type === 'Receivable'
 
-    if (isIncome) return {
-        stepLabel: 'text-[var(--color-income-text)]', btnActive: 'bg-[var(--color-income-text)] text-white shadow',
-        btnSolid: 'bg-[var(--color-income-text)]', accentText: 'text-[var(--color-income-text)]',
-        accentBorder: 'border-[var(--color-income-border)]', focusBorder: 'focus:border-green-500',
-        focusRing: 'focus:ring-[var(--color-income-text)]', bgActive: 'bg-[var(--color-income-text)] text-white',
-        activePill: 'bg-[var(--color-income-text)]/20 text-[var(--color-income-text)] border-[var(--color-income-border)]',
-        keypadToggle: 'text-[var(--color-income-text)] border-[var(--color-income-border)]',
-        walletHover: 'hover:border-[var(--color-income-border)]', dateSelected: 'bg-[var(--color-income-text)] text-white',
+    if (type === 'Income') return {
+        stepLabel: 'text-[var(--color-income-text)]',
+        btnActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] shadow-sm',
+        btnSolid: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-brand-hover)]',
+        accentText: 'text-[var(--color-income-text)]',
+        accentBorder: 'border-[var(--color-income-border)]',
+        focusBorder: 'focus:border-[var(--color-income-text)]',
+        focusRing: 'focus:ring-[var(--color-income-text)]',
+        bgActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)]',
+        activePill: 'bg-[var(--color-income-bg)] text-[var(--color-income-text)] border-[var(--color-income-border)]',
+        keypadToggle: 'bg-[var(--color-income-bg)] text-[var(--color-income-text)] border-[var(--color-income-border)]',
+        walletHover: 'hover:border-[var(--color-income-border)]',
+        dateSelected: 'bg-[var(--color-income-text)] text-[var(--color-surface-base)]',
         chipStep: 'bg-[var(--color-income-bg)] text-[var(--color-income-text)] border-[var(--color-income-border)]',
-        selected: 'bg-[var(--color-income-bg)] border-green-500 shadow-lg shadow-green-500/10',
-        hover: 'hover:border-[var(--color-income-border)]', check: 'bg-green-500',
-        add: 'border-[var(--color-income-border)] bg-green-500/5 text-[var(--color-income-text)]',
+        selected: 'bg-[var(--color-income-bg)] border-[var(--color-income-text)]',
+        hover: 'hover:border-[var(--color-income-border)]',
+        check: 'bg-[var(--color-income-text)]',
+        add: 'border-[var(--color-income-border)] bg-[var(--color-income-bg)] text-[var(--color-income-text)]',
         categoryLink: 'text-[var(--color-income-text)]',
     }
-    if (isExpense) return {
-        stepLabel: 'text-red-500', btnActive: 'bg-red-600 text-white shadow',
-        btnSolid: 'bg-red-600', accentText: 'text-[var(--color-expense-text)]',
-        accentBorder: 'border-[var(--color-expense-border)]', focusBorder: 'focus:border-red-500',
-        focusRing: 'focus:ring-red-600', bgActive: 'bg-red-600 text-white',
-        activePill: 'bg-red-600/20 text-[var(--color-expense-text)] border-red-500/50',
-        keypadToggle: 'text-[var(--color-expense-text)] border-red-500/30',
-        walletHover: 'hover:border-red-500/30', dateSelected: 'bg-red-600 text-white',
-        chipStep: 'bg-red-500/20 text-red-300 border-[var(--color-expense-border)]',
-        selected: 'bg-red-500/15 border-red-500 shadow-lg shadow-red-500/10',
-        hover: 'hover:border-[var(--color-expense-border)]', check: 'bg-red-500',
-        add: 'border-[var(--color-expense-border)] bg-red-500/5 text-[var(--color-expense-text)]',
+    if (type === 'Expense') return {
+        stepLabel: 'text-[var(--color-expense-text)]',
+        btnActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] shadow-sm',
+        btnSolid: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-brand-hover)]',
+        accentText: 'text-[var(--color-expense-text)]',
+        accentBorder: 'border-[var(--color-expense-border)]',
+        focusBorder: 'focus:border-[var(--color-expense-text)]',
+        focusRing: 'focus:ring-[var(--color-expense-text)]',
+        bgActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)]',
+        activePill: 'bg-[var(--color-expense-bg)] text-[var(--color-expense-text)] border-[var(--color-expense-border)]',
+        keypadToggle: 'bg-[var(--color-expense-bg)] text-[var(--color-expense-text)] border-[var(--color-expense-border)]',
+        walletHover: 'hover:border-[var(--color-expense-border)]',
+        dateSelected: 'bg-[var(--color-expense-text)] text-[var(--color-surface-base)]',
+        chipStep: 'bg-[var(--color-expense-bg)] text-[var(--color-expense-text)] border-[var(--color-expense-border)]',
+        selected: 'bg-[var(--color-expense-bg)] border-[var(--color-expense-text)]',
+        hover: 'hover:border-[var(--color-expense-border)]',
+        check: 'bg-[var(--color-expense-text)]',
+        add: 'border-[var(--color-expense-border)] bg-[var(--color-expense-bg)] text-[var(--color-expense-text)]',
         categoryLink: 'text-[var(--color-expense-text)]',
     }
-    if (isTransfer) return {
-        stepLabel: 'text-blue-500', btnActive: 'bg-blue-600 text-white shadow',
-        btnSolid: 'bg-blue-600', accentText: 'text-blue-400',
-        accentBorder: 'border-blue-500/40', focusBorder: 'focus:border-blue-500',
-        focusRing: 'focus:ring-blue-600', bgActive: 'bg-blue-600 text-white',
-        activePill: 'bg-blue-600/20 text-blue-400 border-blue-500/50',
-        keypadToggle: 'text-blue-400 border-blue-500/30',
-        walletHover: 'hover:border-blue-500/30', dateSelected: 'bg-blue-600 text-white',
-        chipStep: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
-        selected: 'bg-blue-500/15 border-blue-500 shadow-lg shadow-blue-500/10',
-        hover: 'hover:border-blue-500/40', check: 'bg-blue-500',
-        add: 'border-blue-500/40 bg-blue-500/5 text-blue-400',
-        categoryLink: 'text-blue-400',
+    if (type === 'Transfer') return {
+        stepLabel: 'text-[var(--color-transfer-text)]',
+        btnActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] shadow-sm',
+        btnSolid: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-brand-hover)]',
+        accentText: 'text-[var(--color-transfer-text)]',
+        accentBorder: 'border-[var(--color-transfer-border)]',
+        focusBorder: 'focus:border-[var(--color-transfer-text)]',
+        focusRing: 'focus:ring-[var(--color-transfer-text)]',
+        bgActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)]',
+        activePill: 'bg-[var(--color-transfer-bg)] text-[var(--color-transfer-text)] border-[var(--color-transfer-border)]',
+        keypadToggle: 'bg-[var(--color-transfer-bg)] text-[var(--color-transfer-text)] border-[var(--color-transfer-border)]',
+        walletHover: 'hover:border-[var(--color-transfer-border)]',
+        dateSelected: 'bg-[var(--color-transfer-text)] text-[var(--color-surface-base)]',
+        chipStep: 'bg-[var(--color-transfer-bg)] text-[var(--color-transfer-text)] border-[var(--color-transfer-border)]',
+        selected: 'bg-[var(--color-transfer-bg)] border-[var(--color-transfer-text)]',
+        hover: 'hover:border-[var(--color-transfer-border)]',
+        check: 'bg-[var(--color-transfer-text)]',
+        add: 'border-[var(--color-transfer-border)] bg-[var(--color-transfer-bg)] text-[var(--color-transfer-text)]',
+        categoryLink: 'text-[var(--color-transfer-text)]',
     }
-    if (isDebt) return {
-        stepLabel: 'text-amber-500', btnActive: 'bg-amber-600 text-white shadow',
-        btnSolid: 'bg-amber-600', accentText: 'text-amber-400',
-        accentBorder: 'border-amber-500/40', focusBorder: 'focus:border-amber-500',
-        focusRing: 'focus:ring-amber-600', bgActive: 'bg-amber-600 text-white',
-        activePill: 'bg-amber-600/20 text-amber-400 border-amber-500/50',
-        keypadToggle: 'text-amber-400 border-amber-500/30',
-        walletHover: 'hover:border-amber-500/30', dateSelected: 'bg-amber-600 text-white',
-        chipStep: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-        selected: 'bg-amber-500/15 border-amber-500 shadow-lg shadow-amber-500/10',
-        hover: 'hover:border-amber-500/40', check: 'bg-amber-500',
-        add: 'border-amber-500/40 bg-amber-500/5 text-amber-400',
-        categoryLink: 'text-amber-400',
+    if (type === 'Debt') return {
+        stepLabel: 'text-[var(--color-debt-text)]',
+        btnActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] shadow-sm',
+        btnSolid: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-brand-hover)]',
+        accentText: 'text-[var(--color-debt-text)]',
+        accentBorder: 'border-[var(--color-debt-border)]',
+        focusBorder: 'focus:border-[var(--color-debt-text)]',
+        focusRing: 'focus:ring-[var(--color-debt-text)]',
+        bgActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)]',
+        activePill: 'bg-[var(--color-debt-bg)] text-[var(--color-debt-text)] border-[var(--color-debt-border)]',
+        keypadToggle: 'bg-[var(--color-debt-bg)] text-[var(--color-debt-text)] border-[var(--color-debt-border)]',
+        walletHover: 'hover:border-[var(--color-debt-border)]',
+        dateSelected: 'bg-[var(--color-debt-text)] text-[var(--color-surface-base)]',
+        chipStep: 'bg-[var(--color-debt-bg)] text-[var(--color-debt-text)] border-[var(--color-debt-border)]',
+        selected: 'bg-[var(--color-debt-bg)] border-[var(--color-debt-text)]',
+        hover: 'hover:border-[var(--color-debt-border)]',
+        check: 'bg-[var(--color-debt-text)]',
+        add: 'border-[var(--color-debt-border)] bg-[var(--color-debt-bg)] text-[var(--color-debt-text)]',
+        categoryLink: 'text-[var(--color-debt-text)]',
     }
-    if (isReceivable) return {
-        stepLabel: 'text-fuchsia-500', btnActive: 'bg-fuchsia-600 text-white shadow',
-        btnSolid: 'bg-fuchsia-600', accentText: 'text-fuchsia-400',
-        accentBorder: 'border-fuchsia-500/40', focusBorder: 'focus:border-fuchsia-500',
-        focusRing: 'focus:ring-fuchsia-600', bgActive: 'bg-fuchsia-600 text-white',
-        activePill: 'bg-fuchsia-600/20 text-fuchsia-400 border-fuchsia-500/50',
-        keypadToggle: 'text-fuchsia-400 border-fuchsia-500/30',
-        walletHover: 'hover:border-fuchsia-500/30', dateSelected: 'bg-fuchsia-600 text-white',
-        chipStep: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/40',
-        selected: 'bg-fuchsia-500/15 border-fuchsia-500 shadow-lg shadow-fuchsia-500/10',
-        hover: 'hover:border-fuchsia-500/40', check: 'bg-fuchsia-500',
-        add: 'border-fuchsia-500/40 bg-fuchsia-500/5 text-fuchsia-400',
-        categoryLink: 'text-fuchsia-400',
+    if (type === 'Receivable') return {
+        stepLabel: 'text-[var(--color-receivable-text)]',
+        btnActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] shadow-sm',
+        btnSolid: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-brand-hover)]',
+        accentText: 'text-[var(--color-receivable-text)]',
+        accentBorder: 'border-[var(--color-receivable-border)]',
+        focusBorder: 'focus:border-[var(--color-receivable-text)]',
+        focusRing: 'focus:ring-[var(--color-receivable-text)]',
+        bgActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)]',
+        activePill: 'bg-[var(--color-receivable-bg)] text-[var(--color-receivable-text)] border-[var(--color-receivable-border)]',
+        keypadToggle: 'bg-[var(--color-receivable-bg)] text-[var(--color-receivable-text)] border-[var(--color-receivable-border)]',
+        walletHover: 'hover:border-[var(--color-receivable-border)]',
+        dateSelected: 'bg-[var(--color-receivable-text)] text-[var(--color-surface-base)]',
+        chipStep: 'bg-[var(--color-receivable-bg)] text-[var(--color-receivable-text)] border-[var(--color-receivable-border)]',
+        selected: 'bg-[var(--color-receivable-bg)] border-[var(--color-receivable-text)]',
+        hover: 'hover:border-[var(--color-receivable-border)]',
+        check: 'bg-[var(--color-receivable-text)]',
+        add: 'border-[var(--color-receivable-border)] bg-[var(--color-receivable-bg)] text-[var(--color-receivable-text)]',
+        categoryLink: 'text-[var(--color-receivable-text)]',
     }
     return {
-        stepLabel: 'text-purple-500', btnActive: 'bg-purple-600 text-white shadow',
-        btnSolid: 'bg-purple-600', accentText: 'text-purple-400',
-        accentBorder: 'border-purple-500/40', focusBorder: 'focus:border-purple-500',
-        focusRing: 'focus:ring-purple-600', bgActive: 'bg-purple-600 text-white',
-        activePill: 'bg-purple-600/20 text-purple-400 border-purple-500/50',
-        keypadToggle: 'text-purple-400 border-purple-500/30',
-        walletHover: 'hover:border-purple-500/30', dateSelected: 'bg-purple-600 text-white',
-        chipStep: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
-        selected: 'bg-purple-500/15 border-purple-500 shadow-lg shadow-purple-500/10',
-        hover: 'hover:border-purple-500/40', check: 'bg-purple-500',
-        add: 'border-purple-500/40 bg-purple-500/5 text-purple-400',
-        categoryLink: 'text-purple-400',
+        stepLabel: 'text-[var(--color-primary)]',
+        btnActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] shadow-sm',
+        btnSolid: 'bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-brand-hover)]',
+        accentText: 'text-[var(--color-primary)]',
+        accentBorder: 'border-[var(--color-primary)]',
+        focusBorder: 'focus:border-[var(--color-primary)]',
+        focusRing: 'focus:ring-[var(--color-primary)]',
+        bgActive: 'bg-[var(--color-primary)] text-[var(--color-on-primary)]',
+        activePill: 'bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] border-[var(--color-primary)]',
+        keypadToggle: 'bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] border-[var(--color-primary)]',
+        walletHover: 'hover:border-[var(--color-primary)]',
+        dateSelected: 'bg-[var(--color-primary)] text-[var(--color-on-primary)]',
+        chipStep: 'bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] border-[var(--color-primary)]',
+        selected: 'bg-[var(--color-primary-container)] border-[var(--color-primary)]',
+        hover: 'hover:border-[var(--color-primary)]',
+        check: 'bg-[var(--color-primary)]',
+        add: 'border-[var(--color-primary)] bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)]',
+        categoryLink: 'text-[var(--color-primary)]',
     }
 })
 
@@ -336,75 +368,85 @@ const handleBack = () => router.visit(route('dashboard'))
 <template>
     <AuthenticatedLayout :fullWidth="true" :hideNav="true">
         <Head :title="$t('transaction.titleEdit')" />
-        <div class="fixed inset-0 z-60 flex flex-col bg-gray-900 text-white" :class="isDesktopLayout ? 'lg:relative lg:inset-auto lg:z-0' : ''" style="height: 100dvh;">
+        <div class="fixed inset-0 z-60 flex flex-col bg-[var(--color-surface-base)] text-[var(--color-text-primary)]" :class="isDesktopLayout ? 'lg:relative lg:inset-auto lg:z-0' : ''" style="height: 100dvh; padding-bottom: env(safe-area-inset-bottom, 0px);">
 
-            <!-- HEADER -->
-            <div class="shrink-0 border-b border-white/5">
-                <!-- Baris 1: judul + tombol delete + close -->
-                <div class="flex items-center justify-between px-4 pt-3 pb-2">
-                    <span class="text-xs font-black text-gray-500 uppercase tracking-widest">Edit Transaksi</span>
-                    <div class="flex items-center gap-2">
-                        <button type="button" @click="destroy" class="w-8 h-8 flex items-center justify-center rounded-full bg-red-500/10 border border-red-500/20 text-[var(--color-expense-text)] hover:bg-red-500/20 active:scale-90 transition-all" :aria-label="$t('transaction.deleteTitle')">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            <!-- APP BAR -->
+            <div class="shrink-0 bg-[var(--color-surface-raised)] border-b border-[var(--color-border-subtle)]">
+                <div class="flex items-start justify-between gap-3 px-4 pt-3 pb-2">
+                    <div class="min-w-0">
+                        <h1 class="text-[20px] leading-7 font-bold tracking-tight text-[var(--color-text-primary)] truncate">{{ $t('transaction.titleEdit') }}</h1>
+                        <p class="text-[12px] leading-4 text-[var(--color-text-muted)] mt-0.5">
+                            {{ $t('transaction.stepOf', { step: formStep, total: mainTab === 'Transfer' ? 2 : 3 }) }}
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" @click="destroy" class="w-11 h-11 flex items-center justify-center rounded-full text-[var(--color-on-error-container)] bg-[var(--color-error-container)] hover:opacity-90 active:scale-95 transition-all" :aria-label="$t('transaction.deleteTitle')">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                         </button>
-                        <button type="button" @click="goBack" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-800 border border-white/10 text-gray-400 hover:text-[var(--color-expense-text)] hover:border-red-500/30 active:scale-90 transition-all" :aria-label="$t('common.close')">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        <button type="button" @click="goBack" class="w-11 h-11 flex items-center justify-center rounded-full text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container)] hover:text-[var(--color-text-primary)] active:scale-95 transition-colors" :aria-label="$t('common.close')">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                         </button>
                     </div>
                 </div>
-                <!-- Baris 2: breadcrumb progress steps -->
-                <div class="flex items-center gap-2 px-4 pb-2.5 overflow-x-auto no-scrollbar">
-                    <button type="button" @click="resetToStep(1)"
-                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-2xs font-black uppercase tracking-widest transition-all active:scale-95 shrink-0"
-                        :class="formStep === 1 ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40' : 'bg-gray-800 text-gray-300 border border-white/10 hover:border-purple-500/30'">
-                        <span class="inline-flex items-center gap-1">
-                            <AppIcon :icon="activeTypeItem?.icon" iconClass="w-3.5 h-3.5" />
-                            {{ activeTypeItem?.label }}
+
+                <!-- Breadcrumb progress -->
+                <div class="flex items-center gap-1.5 px-4 pb-3 overflow-x-auto no-scrollbar">
+                    <button type="button" @click="resetToStep(1)" :aria-label="activeTypeItem?.label"
+                        class="min-w-0 flex items-center gap-1.5 h-8 px-3 rounded-full text-[11px] leading-4 font-semibold tracking-[0.04em] uppercase transition-colors active:scale-95 border"
+                        :class="formStep === 1 ? 'bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] border-[var(--color-primary)]' : 'bg-[var(--color-surface-container)] text-[var(--color-text-secondary)] border-transparent hover:bg-[var(--color-surface-container-high)]'">
+                        <span class="inline-flex items-center gap-1.5 min-w-0">
+                            <AppIcon :icon="activeTypeItem?.icon" iconClass="w-4 h-4 shrink-0" />
+                            <span v-if="formStep < 3" class="truncate">{{ activeTypeItem?.label }}</span>
                         </span>
                     </button>
-                    <svg class="w-3 h-3 text-gray-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+
+                    <svg class="w-3.5 h-3.5 text-[var(--color-text-disabled)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+
                     <!-- Step 2 chip — Transfer -->
                     <div v-if="mainTab === 'Transfer'"
-                        class="px-3 py-1.5 rounded-full text-2xs font-black uppercase tracking-widest shrink-0"
-                        :class="formStep === 2 ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40' : 'bg-gray-800/50 text-gray-600 border border-white/5'">
+                        class="flex items-center h-8 px-3 rounded-full text-[11px] leading-4 font-semibold tracking-[0.04em] uppercase shrink-0 border"
+                        :class="formStep === 2 ? typeTheme.chipStep : 'bg-[var(--color-surface-container-low)] text-[var(--color-text-disabled)] border-transparent'">
                         2 · Transfer
                     </div>
                     <!-- Step 2 chip — non-Transfer -->
                     <button v-else type="button" @click="resetToStep(2)"
-                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-2xs font-black uppercase tracking-widest transition-all active:scale-95 shrink-0"
-                        :class="formStep === 2 ? typeTheme.chipStep : 'bg-gray-800 text-gray-300 border border-white/10 ' + typeTheme.hover">
-                        <span v-if="formStep > 2 && selectedCategory">
-                            <AppIcon :icon="selectedCategory.icon" :class="['inline w-3.5 h-3.5', getCategoryIconColor(selectedCategory?.type?.name)]" />
-                            {{ selectedCategory.category_name }}
+                        class="min-w-0 flex items-center gap-1.5 h-8 px-3 rounded-full text-[11px] leading-4 font-semibold tracking-[0.04em] uppercase transition-colors active:scale-95 border"
+                        :class="formStep === 2 ? typeTheme.chipStep : 'bg-[var(--color-surface-container)] text-[var(--color-text-secondary)] border-transparent ' + typeTheme.hover">
+                        <span v-if="formStep > 2 && selectedCategory" class="inline-flex items-center gap-1.5 min-w-0">
+                            <AppIcon :icon="selectedCategory.icon" :class="['w-4 h-4 shrink-0', getCategoryIconColor(selectedCategory?.type?.name)]" />
+                            <span class="truncate">{{ selectedCategory.category_name }}</span>
                         </span>
                         <span v-else>2 · {{ $t('transaction.category') }}</span>
                     </button>
                     <template v-if="mainTab !== 'Transfer'">
-                        <svg v-if="formStep >= 3" class="w-3 h-3 text-gray-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                        <div v-if="formStep >= 3" class="px-3 py-1.5 rounded-full text-2xs font-black uppercase tracking-widest shrink-0" :class="typeTheme.chipStep">3 · {{ $t('transaction.amount') }}</div>
+                        <svg v-if="formStep >= 3" class="w-3.5 h-3.5 text-[var(--color-text-disabled)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <div v-if="formStep >= 3" class="flex items-center h-8 px-3 rounded-full text-[11px] leading-4 font-semibold tracking-[0.04em] uppercase shrink-0 border" :class="typeTheme.chipStep">3 · {{ $t('transaction.amount') }}</div>
                     </template>
                 </div>
             </div>
 
             <!-- STEP 1: GANTI TIPE -->
-            <Transition enter-active-class="transition-all duration-300 ease-out" enter-from-class="opacity-0 scale-95" enter-to-class="opacity-100 scale-100" leave-active-class="transition-all duration-200 ease-in" leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
-                <div v-if="formStep === 1" class="flex-1 flex flex-col items-center justify-center px-6 gap-4">
-                    <div class="text-center mb-2">
-                        <p class="text-2xs font-black text-purple-500 uppercase tracking-[0.25em] mb-1">{{ $t('transaction.stepOf', { step: 1, total: 3 }) }}</p>
-                        <h1 class="text-xl font-black text-white">{{ $t('transaction.selectType') }}</h1>
-                    </div>
-                    <div class="w-full sm:max-w-md grid grid-cols-1 gap-3">
-                        <button v-for="item in TYPE_ITEMS" :key="item.tab" type="button" @click="selectType(item.tab)"
-                            class="w-full flex items-center gap-4 px-5 py-4 rounded-2xl border transition-all active:scale-95 text-left"
-                            :class="['bg-gradient-to-r ' + item.color, item.border]">
-                            <AppIcon :icon="item.icon" iconClass="w-8 h-8 shrink-0" />
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-black text-white">{{ item.label }}</p>
-                                <p class="text-xs mt-0.5" :class="item.text">{{ item.desc }}</p>
-                            </div>
-                            <span v-if="item.tab === mainTab" class="w-5 h-5 rounded-full bg-purple-500 text-white text-[10px] flex items-center justify-center shrink-0">✓</span>
-                            <svg v-else class="w-4 h-4 shrink-0" :class="item.text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                        </button>
+            <Transition enter-active-class="transition-all duration-300 ease-out" enter-from-class="opacity-0 scale-[0.98]" enter-to-class="opacity-100 scale-100" leave-active-class="transition-all duration-200 ease-in" leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-[0.98]">
+                <div v-if="formStep === 1" class="flex-1 overflow-y-auto no-scrollbar flex flex-col justify-center px-4 py-6">
+                    <div class="w-full sm:max-w-md mx-auto">
+                        <div class="text-center mb-5">
+                            <h2 class="text-[24px] leading-8 font-bold tracking-tight text-[var(--color-text-primary)]">{{ $t('transaction.selectType') }}</h2>
+                        </div>
+                        <div class="grid grid-cols-1 gap-2.5">
+                            <button v-for="item in TYPE_ITEMS" :key="item.tab" type="button" @click="selectType(item.tab)"
+                                class="w-full flex items-center gap-3 p-3 rounded-[16px] bg-[var(--color-surface-raised)] border text-left active:scale-[0.99] transition-colors"
+                                :class="item.tab === mainTab ? 'border-[var(--color-primary)]' : 'border-[var(--color-border-subtle)] hover:border-[var(--color-outline-variant)]'">
+                                <span class="w-11 h-11 rounded-[12px] flex items-center justify-center shrink-0" :class="item.tile">
+                                    <AppIcon :icon="item.icon" iconClass="w-6 h-6" />
+                                </span>
+                                <span class="flex-1 min-w-0">
+                                    <span class="block text-[16px] leading-6 font-semibold text-[var(--color-text-primary)]">{{ item.label }}</span>
+                                    <span class="block text-[13px] leading-5 text-[var(--color-text-muted)] truncate">{{ item.desc }}</span>
+                                </span>
+                                <span v-if="item.tab === mainTab" class="w-5 h-5 rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] text-[10px] flex items-center justify-center shrink-0">✓</span>
+                                <svg v-else class="w-5 h-5 shrink-0 text-[var(--color-text-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </Transition>
@@ -415,197 +457,206 @@ const handleBack = () => router.visit(route('dashboard'))
 
                     <!-- Sub-tab Debt/Receivable -->
                     <div v-if="mainTab === 'Debt' || mainTab === 'Receivable'" class="shrink-0 px-4 pt-3 pb-2">
-                        <div class="flex gap-2 p-1 bg-gray-800/80 rounded-xl border border-white/5">
+                        <div class="grid grid-cols-2 gap-1 h-11 p-1 rounded-full bg-[var(--color-surface-container)]">
                             <button type="button" @click="setDebtSubTab(mainTab === 'Debt' ? 'income' : 'expense')"
-                                class="flex-1 py-2 rounded-lg text-2xs font-black uppercase tracking-widest transition-all"
-                                :class="debtSubTab === (mainTab === 'Debt' ? 'income' : 'expense') ? typeTheme.btnActive : 'text-gray-500'">
+                                class="w-full h-full rounded-full text-[12px] leading-4 font-semibold transition-colors"
+                                :class="debtSubTab === (mainTab === 'Debt' ? 'income' : 'expense') ? typeTheme.btnActive : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'">
                                 {{ mainTab === 'Debt' ? $t('transaction.debt.receive') : $t('transaction.receivable.give') }}
                             </button>
                             <button type="button" @click="setDebtSubTab(mainTab === 'Debt' ? 'expense' : 'income')"
-                                class="flex-1 py-2 rounded-lg text-2xs font-black uppercase tracking-widest transition-all"
-                                :class="debtSubTab === (mainTab === 'Debt' ? 'expense' : 'income') ? typeTheme.btnActive : 'text-gray-500'">
+                                class="w-full h-full rounded-full text-[12px] leading-4 font-semibold transition-colors"
+                                :class="debtSubTab === (mainTab === 'Debt' ? 'expense' : 'income') ? typeTheme.btnActive : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'">
                                 {{ mainTab === 'Debt' ? $t('transaction.debt.pay') : $t('transaction.receivable.collect') }}
                             </button>
                         </div>
                     </div>
 
-                    <!-- Transfer: form lengkap 2-step (wallet picker + nominal + catatan + tanggal) -->
+                    <!-- Transfer: form lengkap 2-step -->
                     <div v-if="mainTab === 'Transfer'" class="flex-1 flex flex-col min-h-0 overflow-hidden">
 
-                        <!-- Scrollable form area -->
                         <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-2 space-y-3">
 
                             <!-- Error banner -->
                             <div v-if="Object.keys(transferErrors).length || Object.keys(form.errors).length"
-                                class="p-3 bg-red-500/10 border border-red-500/30 rounded-xl">
+                                class="p-3 rounded-[12px] bg-[var(--color-error-container)] text-[var(--color-on-error-container)]">
                                 <p v-for="(err, key) in {...transferErrors, ...form.errors}" :key="key"
-                                    class="text-[var(--color-expense-text)] text-2xs font-bold">{{ err }}</p>
+                                    class="text-[12px] leading-4 font-medium">{{ err }}</p>
                             </div>
 
-                            <!-- Wallet Picker dengan swap -->
-                            <div class="bg-gray-800/60 border border-white/8 rounded-2xl p-4">
-                                <p class="text-2xs font-black text-gray-500 uppercase tracking-widest mb-3 text-center">{{ $t('transaction.transferFunds') }}</p>
+                            <!-- Wallet picker dengan swap -->
+                            <div class="bg-[var(--color-surface-raised)] border border-[var(--color-border-subtle)] rounded-[16px] p-4">
+                                <p class="text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-3 text-center">{{ $t('transaction.transferFunds') }}</p>
 
-                                <!-- Source wallet -->
                                 <button type="button" @click="openWalletModal('source')"
-                                    class="w-full flex items-center gap-3 bg-gray-900/80 border rounded-xl px-4 py-3 active:scale-[0.98] transition-transform text-left"
-                                    :class="transferErrors.source ? 'border-red-500/60' : selectedSourceWallet ? 'border-blue-500/40' : 'border-white/10 border-dashed'">
-                                    <AppIcon :icon="selectedSourceWallet?.icon" :fallback="selectedSourceWallet ? 'wallet' : 'circle-plus'" iconClass="w-7 h-7 shrink-0" :class="selectedSourceWallet ? typeTheme.accentText : 'text-gray-600'" />
-                                    <div class="flex-1 min-w-0">
-                                        <p class="text-2xs font-black text-blue-400 uppercase tracking-widest">{{ $t('transaction.detail.from') }}</p>
-                                        <p class="text-sm font-bold truncate" :class="selectedSourceWallet ? 'text-white' : 'text-gray-600'">
+                                    class="w-full flex items-center gap-3 bg-[var(--color-surface-container)] border rounded-[12px] px-3 py-3 active:scale-[0.99] transition-transform text-left"
+                                    :class="transferErrors.source ? 'border-[var(--color-error)]' : selectedSourceWallet ? 'border-[var(--color-transfer-border)]' : 'border-dashed border-[var(--color-outline-variant)]'">
+                                    <span class="w-10 h-10 rounded-[10px] bg-[var(--color-surface-raised)] flex items-center justify-center shrink-0" :class="selectedSourceWallet ? typeTheme.accentText : 'text-[var(--color-text-disabled)]'">
+                                        <AppIcon :icon="selectedSourceWallet?.icon" :fallback="selectedSourceWallet ? 'wallet' : 'circle-plus'" iconClass="w-5 h-5" />
+                                    </span>
+                                    <span class="flex-1 min-w-0">
+                                        <span class="block text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ $t('transaction.detail.from') }}</span>
+                                        <span class="block text-[15px] leading-6 font-semibold truncate" :class="selectedSourceWallet ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)]'">
                                             {{ selectedSourceWallet?.name || $t('transaction.chooseSourceWallet') }}
-                                        </p>
-                                        <p v-if="selectedSourceWallet" class="text-2xs text-gray-500 mt-0.5">
+                                        </span>
+                                        <span v-if="selectedSourceWallet" class="block text-[12px] leading-4 text-[var(--color-text-muted)] mt-0.5 tnum">
                                             Rp {{ parseInt(selectedSourceWallet.balance).toLocaleString('id-ID') }}
-                                        </p>
-                                    </div>
-                                    <svg class="w-4 h-4 text-gray-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                                        </span>
+                                    </span>
+                                    <svg class="w-5 h-5 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 </button>
 
-                                <!-- All-in checkbox -->
                                 <label v-if="selectedSourceWallet"
-                                    class="flex items-center gap-2 mt-2 px-1 cursor-pointer select-none">
+                                    class="flex items-center gap-2.5 mt-2.5 px-1 min-h-11 cursor-pointer select-none">
                                     <input type="checkbox" v-model="transferAll"
-                                        class="rounded bg-gray-700 border-white/10 text-blue-500 focus:ring-blue-500" />
-                                    <span class="text-2xs font-bold text-gray-400 uppercase tracking-widest">{{ $t('transaction.allBalance') }}</span>
+                                        class="w-5 h-5 rounded-[6px] border-[var(--color-outline)] bg-[var(--color-surface-raised)] text-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/30" />
+                                    <span class="text-[12px] leading-4 font-medium text-[var(--color-text-secondary)]">{{ $t('transaction.allBalance') }}</span>
                                 </label>
 
-                                <!-- Swap button -->
-                                <div class="flex items-center justify-center my-2">
+                                <div class="flex items-center justify-center my-1">
                                     <button type="button" @click="swapWallets"
-                                        class="w-9 h-9 rounded-full bg-gray-700 border border-white/10 flex items-center justify-center active:scale-90 transition-all hover:bg-gray-600 hover:border-blue-500/40"
+                                        class="w-10 h-10 rounded-full bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] flex items-center justify-center active:scale-90 transition-all hover:opacity-90"
                                         :class="isSwapping ? 'rotate-180' : ''"
                                         style="transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1)"
                                         aria-label="Tukar dompet asal dan tujuan">
-                                        <svg class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/>
                                         </svg>
                                     </button>
                                 </div>
 
-                                <!-- Destination wallet -->
                                 <button type="button" @click="openWalletModal('dest')"
-                                    class="w-full flex items-center gap-3 bg-gray-900/80 border rounded-xl px-4 py-3 active:scale-[0.98] transition-transform text-left"
-                                    :class="transferErrors.dest ? 'border-red-500/60' : selectedDestWallet ? typeTheme.accentBorder : 'border-white/10 border-dashed'">
-                                    <AppIcon :icon="selectedDestWallet?.icon" :fallback="selectedDestWallet ? 'wallet' : 'circle-plus'" iconClass="w-7 h-7 shrink-0" :class="selectedDestWallet ? typeTheme.accentText : 'text-gray-600'" />
-                                    <div class="flex-1 min-w-0">
-                                        <p class="text-2xs font-black uppercase tracking-widest" :class="typeTheme.accentText">{{ $t('transaction.detail.to') }}</p>
-                                        <p class="text-sm font-bold truncate" :class="selectedDestWallet ? 'text-white' : 'text-gray-600'">
+                                    class="w-full flex items-center gap-3 bg-[var(--color-surface-container)] border rounded-[12px] px-3 py-3 active:scale-[0.99] transition-transform text-left"
+                                    :class="transferErrors.dest ? 'border-[var(--color-error)]' : selectedDestWallet ? typeTheme.accentBorder : 'border-dashed border-[var(--color-outline-variant)]'">
+                                    <span class="w-10 h-10 rounded-[10px] bg-[var(--color-surface-raised)] flex items-center justify-center shrink-0" :class="selectedDestWallet ? typeTheme.accentText : 'text-[var(--color-text-disabled)]'">
+                                        <AppIcon :icon="selectedDestWallet?.icon" :fallback="selectedDestWallet ? 'wallet' : 'circle-plus'" iconClass="w-5 h-5" />
+                                    </span>
+                                    <span class="flex-1 min-w-0">
+                                        <span class="block text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ $t('transaction.detail.to') }}</span>
+                                        <span class="block text-[15px] leading-6 font-semibold truncate" :class="selectedDestWallet ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)]'">
                                             {{ selectedDestWallet?.name || $t('transaction.chooseDestWallet') }}
-                                        </p>
-                                        <p v-if="selectedDestWallet" class="text-2xs text-gray-500 mt-0.5">
+                                        </span>
+                                        <span v-if="selectedDestWallet" class="block text-[12px] leading-4 text-[var(--color-text-muted)] mt-0.5 tnum">
                                             Rp {{ parseInt(selectedDestWallet.balance).toLocaleString('id-ID') }}
-                                        </p>
-                                    </div>
-                                    <svg class="w-4 h-4 text-gray-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                                        </span>
+                                    </span>
+                                    <svg class="w-5 h-5 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                                 </button>
                             </div>
 
                             <!-- Catatan -->
-                            <div class="flex items-center gap-3 bg-gray-800 border border-white/8 rounded-xl px-4 py-3">
-                                <svg class="w-4 h-4 text-gray-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            <div class="flex items-center gap-3 bg-[var(--color-surface-raised)] border border-[var(--color-border-subtle)] rounded-[12px] px-4 h-[52px]">
+                                <svg class="w-5 h-5 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 <input v-model="form.notes" type="text" :placeholder="$t('transaction.notePlaceholder')"
-                                    class="flex-1 bg-transparent border-none focus:ring-0 text-sm text-white placeholder-gray-700 outline-none" />
+                                    class="flex-1 bg-transparent border-none text-[14px] leading-5 text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:ring-0 focus:outline-none" />
                             </div>
 
                         </div>
 
                         <!-- Nominal + action bar -->
-                        <div class="shrink-0 px-4 pb-2 pt-1 border-t border-white/5">
+                        <div class="shrink-0 px-4 pb-2 pt-1 border-t border-[var(--color-border-subtle)]">
                             <div class="text-center py-2">
-                                <p class="text-2xs font-black text-gray-600 uppercase tracking-widest mb-0.5">{{ $t('transaction.amount') }}</p>
-                                <p class="text-3xl font-black tracking-tight"
-                                    :class="transferErrors.amount ? 'text-[var(--color-expense-text)]' : 'text-white'">
-                                    <span class="text-lg text-gray-500 mr-1">Rp</span>{{ parseInt(rawAmount || 0).toLocaleString('id-ID') }}
+                                <p class="text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-0.5">{{ $t('transaction.amount') }}</p>
+                                <p class="tnum text-[32px] leading-10 font-bold tracking-tight"
+                                    :class="transferErrors.amount ? 'text-[var(--color-error)]' : 'text-[var(--color-text-primary)]'">
+                                    <span class="text-[18px] leading-7 font-semibold text-[var(--color-text-muted)] mr-1">Rp</span>{{ parseInt(rawAmount || 0).toLocaleString('id-ID') }}
                                 </p>
                             </div>
                             <div class="flex gap-2">
-                                <!-- Tanggal -->
                                 <button type="button" @click="dateModalTarget = 'transaction'; showDateModal = true"
-                                    class="flex-1 h-12 bg-gray-800 border border-white/8 rounded-xl flex items-center justify-center gap-2 text-2xs font-bold text-gray-400 active:scale-95 transition-transform">
-                                    <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                    class="flex-1 h-12 rounded-full bg-[var(--color-surface-raised)] border border-[var(--color-border-subtle)] flex items-center justify-center gap-2 text-[12px] leading-4 font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container)] active:scale-[0.98] transition-colors">
+                                    <svg class="w-4 h-4 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                     {{ isTodayDateOnly(form.date) ? $t('transaction.today') : formatDate(form.date, { day: 'numeric', month: 'short' }) }}
                                 </button>
-                                <!-- Toggle keypad -->
                                 <button type="button" @click="showKeypad = !showKeypad"
-                                    class="w-12 h-12 bg-gray-800 border border-white/8 rounded-xl flex items-center justify-center shrink-0 active:scale-95 transition-all"
-                                    :class="showKeypad ? typeTheme.keypadToggle : 'text-gray-500'">
-                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                    class="w-12 h-12 rounded-full border flex items-center justify-center shrink-0 active:scale-95 transition-colors"
+                                    :class="showKeypad ? typeTheme.keypadToggle : 'bg-[var(--color-surface-raised)] border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]'">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                                 </button>
-                                <!-- Simpan -->
                                 <button type="button" @click="submitTransfer" :disabled="form.processing"
-                                    class="flex-1 h-12 bg-blue-600 hover:bg-blue-500 rounded-xl flex items-center justify-center gap-1.5 text-white font-black text-2xs uppercase tracking-widest active:scale-95 transition-all shadow-lg shadow-blue-600/30 disabled:opacity-50">
-                                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    class="flex-1 h-12 rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-brand-hover)] flex items-center justify-center gap-2 text-[14px] leading-5 font-semibold active:scale-[0.99] transition-colors disabled:opacity-50">
+                                    <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                                     {{ $t('common.save') }}
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Keypad -->
-                        <div v-show="showKeypad" class="shrink-0 px-4 pb-2 pt-1">
+                        <div v-show="showKeypad" class="shrink-0 px-4 pb-3 pt-1">
                             <AmountKeypad @key="handleKeypad" />
                         </div>
                     </div>
 
                     <!-- Debt/Receivable: nama pihak -->
-                    <div v-else-if="['Debt', 'Receivable'].includes(mainTab)" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-4 space-y-4">
-                        <div class="text-center mb-2">
-                        <p class="text-2xs font-black uppercase tracking-[0.25em] mb-1" :class="typeTheme.stepLabel">{{ $t('transaction.stepOf', { step: 2, total: 3 }) }}</p>
-                        <h2 class="text-lg font-black text-white">{{ $t('transaction.relatedParty') }}</h2>
-                    </div>
-                    <input type="text" v-model="form.subject" :placeholder="$t('transaction.namePlaceholder')" @input="form.subject = $event.target.value.toUpperCase()" class="w-full bg-gray-800 border border-white/10 rounded-xl px-4 py-3 text-center text-lg font-bold text-white focus:ring-0 placeholder-gray-700 outline-none uppercase" :class="typeTheme.focusBorder" />
-                        <div v-if="activeSubjects?.length" class="flex flex-wrap gap-2 justify-center">
-                            <button v-for="sub in activeSubjects" :key="sub.name" type="button" @click="form.subject = sub.name" class="px-3 py-1.5 rounded-full text-2xs font-bold border transition-all active:scale-95 uppercase" :class="form.subject === sub.name ? typeTheme.activePill : 'bg-gray-800 text-gray-400 border-white/5'">{{ sub.name }} <span v-if="sub.balance" class="text-2xs text-gray-500 ml-1">Rp{{ parseInt(sub.balance).toLocaleString('id-ID') }}</span></button>
+                    <div v-else-if="['Debt', 'Receivable'].includes(mainTab)" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-6 space-y-4">
+                        <div class="text-center mb-1">
+                            <h2 class="text-[20px] leading-7 font-bold tracking-tight text-[var(--color-text-primary)]">{{ $t('transaction.relatedParty') }}</h2>
                         </div>
-                        <div v-if="(activeType === 'Debt' && debtSubTab === 'income') || (activeType === 'Receivable' && debtSubTab === 'expense')" class="p-4 bg-gray-800/60 rounded-xl border border-white/5 space-y-3">
-                            <div class="flex items-center gap-2">
-                                <input type="checkbox" id="has_due" :checked="form.due_date_type !== null" @change="form.due_date_type = $event.target.checked ? 'fixed' : null" class="rounded bg-gray-700 border-white/10" :class="typeTheme.focusRing" />
-                                <label for="has_due" class="text-2xs font-bold uppercase tracking-widest cursor-pointer" :class="typeTheme.accentText">{{ $t('transaction.hasDueDate') }}</label>
+                        <input type="text" v-model="form.subject" :placeholder="$t('transaction.namePlaceholder')" @input="form.subject = $event.target.value.toUpperCase()"
+                            class="w-full h-[52px] bg-[var(--color-surface-raised)] border border-[var(--color-outline-variant)] rounded-[12px] px-4 text-center text-[16px] font-semibold text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/25 uppercase" :class="typeTheme.focusBorder" />
+                        <div v-if="activeSubjects?.length" class="flex flex-wrap gap-2 justify-center">
+                            <button v-for="sub in activeSubjects" :key="sub.name" type="button" @click="form.subject = sub.name"
+                                class="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-[12px] leading-4 font-semibold border transition-colors active:scale-95"
+                                :class="form.subject === sub.name ? typeTheme.activePill : 'bg-[var(--color-surface-container)] text-[var(--color-text-secondary)] border-transparent hover:text-[var(--color-text-primary)]'">
+                                <span class="uppercase">{{ sub.name }}</span>
+                                <span v-if="sub.balance" class="text-[11px] font-medium text-[var(--color-text-muted)] tnum">Rp{{ parseInt(sub.balance).toLocaleString('id-ID') }}</span>
+                            </button>
+                        </div>
+                        <div v-if="(activeType === 'Debt' && debtSubTab === 'income') || (activeType === 'Receivable' && debtSubTab === 'expense')"
+                            class="p-4 bg-[var(--color-surface-raised)] rounded-[16px] border border-[var(--color-border-subtle)] space-y-3">
+                            <div class="flex items-center gap-2.5 min-h-11">
+                                <input type="checkbox" id="has_due" :checked="form.due_date_type !== null" @change="form.due_date_type = $event.target.checked ? 'fixed' : null"
+                                    class="w-5 h-5 rounded-[6px] border-[var(--color-outline)] bg-[var(--color-surface-raised)] text-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/30" />
+                                <label for="has_due" class="text-[13px] leading-5 font-semibold text-[var(--color-text-secondary)] cursor-pointer">{{ $t('transaction.hasDueDate') }}</label>
                             </div>
                             <template v-if="form.due_date_type !== null">
-                                <div class="flex gap-2">
-                                    <button type="button" @click="form.due_date_type = 'fixed'" class="flex-1 py-2 text-2xs font-bold uppercase rounded-lg transition-all" :class="form.due_date_type === 'fixed' ? typeTheme.bgActive : 'bg-gray-900 text-gray-500'">{{ $t('transaction.fixedDate') }}</button>
-                                    <button type="button" @click="form.due_date_type = 'monthly'" class="flex-1 py-2 text-2xs font-bold uppercase rounded-lg transition-all" :class="form.due_date_type === 'monthly' ? typeTheme.bgActive : 'bg-gray-900 text-gray-500'">{{ $t('transaction.everyMonth') }}</button>
-                                    <button type="button" @click="form.due_date_type = 'daily'" class="flex-1 py-2 text-2xs font-bold uppercase rounded-lg transition-all" :class="form.due_date_type === 'daily' ? typeTheme.bgActive : 'bg-gray-900 text-gray-500'">{{ $t('transaction.everyDay') }}</button>
+                                <div class="flex gap-1 p-1 rounded-full bg-[var(--color-surface-container)]">
+                                    <button type="button" @click="form.due_date_type = 'fixed'" class="flex-1 h-9 rounded-full text-[12px] leading-4 font-semibold transition-colors" :class="form.due_date_type === 'fixed' ? typeTheme.bgActive : 'text-[var(--color-text-secondary)]'">{{ $t('transaction.fixedDate') }}</button>
+                                    <button type="button" @click="form.due_date_type = 'monthly'" class="flex-1 h-9 rounded-full text-[12px] leading-4 font-semibold transition-colors" :class="form.due_date_type === 'monthly' ? typeTheme.bgActive : 'text-[var(--color-text-secondary)]'">{{ $t('transaction.everyMonth') }}</button>
+                                    <button type="button" @click="form.due_date_type = 'daily'" class="flex-1 h-9 rounded-full text-[12px] leading-4 font-semibold transition-colors" :class="form.due_date_type === 'daily' ? typeTheme.bgActive : 'text-[var(--color-text-secondary)]'">{{ $t('transaction.everyDay') }}</button>
                                 </div>
-                                <button v-if="form.due_date_type === 'fixed'" type="button" @click="dateModalTarget = 'due_date'; showDateModal = true" class="w-full py-2 bg-gray-900 border border-white/10 rounded-lg text-sm font-bold text-white flex items-center justify-center gap-2">
-                                    <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                <button v-if="form.due_date_type === 'fixed'" type="button" @click="dateModalTarget = 'due_date'; showDateModal = true"
+                                    class="w-full h-12 bg-[var(--color-surface-container)] border border-[var(--color-border-subtle)] rounded-[12px] text-[14px] leading-5 font-semibold text-[var(--color-text-primary)] flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4 text-[var(--color-text-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                     {{ form.due_date ? formatDate(form.due_date, { day: 'numeric', month: 'short', year: 'numeric' }) : $t('transaction.chooseDate') }}
                                 </button>
-                                <input v-if="form.due_date_type === 'monthly'" type="number" min="1" max="31" v-model="form.due_date_interval" :placeholder="$t('transaction.dayPlaceholder')" class="w-full bg-gray-900 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:ring-0 text-center" :class="typeTheme.focusBorder" />
-                                <input v-if="form.due_date_type === 'daily'" type="number" min="1" v-model="form.due_date_interval" :placeholder="$t('transaction.cyclePlaceholder')" class="w-full bg-gray-900 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:ring-0 text-center" :class="typeTheme.focusBorder" />
+                                <input v-if="form.due_date_type === 'monthly'" type="number" min="1" max="31" v-model="form.due_date_interval" :placeholder="$t('transaction.dayPlaceholder')" class="w-full h-12 bg-[var(--color-surface-container)] border border-[var(--color-border-subtle)] rounded-[12px] px-3 text-[14px] text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/25 text-center" :class="typeTheme.focusBorder" />
+                                <input v-if="form.due_date_type === 'daily'" type="number" min="1" v-model="form.due_date_interval" :placeholder="$t('transaction.cyclePlaceholder')" class="w-full h-12 bg-[var(--color-surface-container)] border border-[var(--color-border-subtle)] rounded-[12px] px-3 text-[14px] text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/25 text-center" :class="typeTheme.focusBorder" />
                             </template>
                         </div>
-                        <button type="button" @click="goToNominal" class="w-full py-4 rounded-2xl text-white text-sm font-black uppercase tracking-widest transition-all active:scale-95" :class="typeTheme.btnSolid">{{ $t('transaction.nextNominal') }}</button>
+                        <button type="button" @click="goToNominal" class="w-full h-12 rounded-full text-[14px] leading-5 font-semibold transition-colors active:scale-[0.99]" :class="typeTheme.btnSolid">{{ $t('transaction.nextNominal') }}</button>
                     </div>
 
                     <!-- Income/Expense: grid kategori -->
                     <div v-else class="flex-1 flex flex-col min-h-0 overflow-hidden">
-                        <div class="shrink-0 px-4 pt-3 pb-2 text-center">
-                            <p class="text-2xs font-black uppercase tracking-[0.25em] mb-0.5" :class="typeTheme.stepLabel">{{ $t('transaction.stepOf', { step: 2, total: 3 }) }}</p>
-                            <h2 class="text-base font-black text-white">{{ $t('transaction.chooseCategory') }}</h2>
+                        <div class="shrink-0 px-4 pt-4 pb-3 text-center">
+                            <h2 class="text-[20px] leading-7 font-bold tracking-tight text-[var(--color-text-primary)]">{{ $t('transaction.chooseCategory') }}</h2>
                         </div>
-                        <div class="flex-1 overflow-y-auto no-scrollbar px-4 pb-4">
+                        <div class="flex-1 overflow-y-auto no-scrollbar px-4 pb-6">
                             <div v-if="activeCategories.length" class="grid grid-cols-3 gap-2.5">
                                 <button v-for="cat in activeCategories" :key="cat.id" type="button" @click="selectCategory(cat); goToNominal()"
-                                    class="relative flex flex-col items-center justify-center p-3 rounded-2xl border transition-all active:scale-95 min-h-[90px]"
-                                    :class="form.category_id === cat.id ? typeTheme.selected : `bg-gray-800 border-white/8 ${typeTheme.hover}`">
-                                    <AppIcon :icon="cat.icon" fallback="folder" :class="['w-8 h-8 mb-2', getCategoryIconColor(cat.type?.name)]" />
-                                    <span class="text-2xs font-bold text-center leading-tight w-full line-clamp-2" :class="form.category_id === cat.id ? 'text-white' : 'text-gray-400'">{{ cat.category_name }}</span>
-                                    <span v-if="form.category_id === cat.id" class="absolute top-2 right-2 w-4 h-4 rounded-full text-white text-[9px] flex items-center justify-center"
+                                    class="relative flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-[12px] border transition-colors active:scale-[0.98] min-h-[92px]"
+                                    :class="form.category_id === cat.id ? typeTheme.selected : `bg-[var(--color-surface-raised)] border-[var(--color-border-subtle)] ${typeTheme.hover}`">
+                                    <span class="w-10 h-10 rounded-[10px] bg-[var(--color-surface-container)] flex items-center justify-center">
+                                        <AppIcon :icon="cat.icon" fallback="folder" :class="['w-5 h-5', getCategoryIconColor(cat.type?.name)]" />
+                                    </span>
+                                    <span class="text-[12px] leading-4 font-medium text-center w-full line-clamp-2" :class="form.category_id === cat.id ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-secondary)]'">{{ cat.category_name }}</span>
+                                    <span v-if="form.category_id === cat.id" class="absolute top-2 right-2 w-4 h-4 rounded-full text-[10px] flex items-center justify-center text-[var(--color-surface-base)]"
                                         :class="typeTheme.check">✓</span>
                                 </button>
                                 <Link v-if="['Expense','Income'].includes(mainTab)" :href="route('categories.create', { type: mainTab })"
-                                    class="flex flex-col items-center justify-center gap-2 p-3 rounded-2xl border border-dashed active:scale-95 min-h-[90px]"
+                                    class="flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-[12px] border border-dashed active:scale-[0.98] min-h-[92px] transition-colors"
                                     :class="typeTheme.add">
-                                    <span class="w-8 h-8 rounded-xl border border-white/10 flex items-center justify-center text-lg">+</span>
-                                    <span class="text-2xs font-black text-center leading-tight">{{ $t('transaction.addCategory') }}</span>
+                                    <span class="w-10 h-10 rounded-full border border-current flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+                                    </span>
+                                    <span class="text-[12px] leading-4 font-semibold text-center w-full line-clamp-2">{{ $t('transaction.addCategory') }}</span>
                                 </Link>
                             </div>
-                            <div v-else class="rounded-2xl border border-dashed border-white/10 bg-gray-800/50 p-8 text-center">
-                                <p class="text-sm font-bold text-gray-400 mb-2">{{ $t('transaction.noCategory') }}</p>
-                                <Link :href="route('categories.create', { type: mainTab })" class="text-2xs font-black uppercase tracking-wider" :class="typeTheme.categoryLink">+ {{ $t('transaction.addCategory') }}</Link>
+                            <div v-else class="rounded-[16px] border border-dashed border-[var(--color-outline-variant)] bg-[var(--color-surface-raised)] p-8 text-center">
+                                <p class="text-[14px] leading-5 font-medium text-[var(--color-text-secondary)] mb-2">{{ $t('transaction.noCategory') }}</p>
+                                <Link :href="route('categories.create', { type: mainTab })" class="inline-flex items-center gap-1 text-[13px] leading-5 font-semibold" :class="typeTheme.categoryLink">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+                                    {{ $t('transaction.addCategory') }}
+                                </Link>
                             </div>
                         </div>
                     </div>
@@ -615,54 +666,57 @@ const handleBack = () => router.visit(route('dashboard'))
 
             <!-- STEP 3: NOMINAL PANEL -->
             <Transition enter-active-class="transition-all duration-300 ease-out" enter-from-class="opacity-0 translate-y-8" enter-to-class="opacity-100 translate-y-0">
-                <form v-if="formStep >= 3 && mainTab !== 'Transfer'" @submit.prevent="submit" class="flex-1 flex flex-col min-h-0 overflow-hidden border-t border-white/5">
+                <form v-if="formStep >= 3 && mainTab !== 'Transfer'" @submit.prevent="submit" class="flex-1 flex flex-col min-h-0 overflow-hidden border-t border-[var(--color-border-subtle)]">
 
                     <!-- Error banner -->
-                    <div v-if="Object.keys(form.errors).length" class="shrink-0 mx-4 mt-3 p-3 bg-red-500/10 border border-red-500/30 rounded-xl">
-                        <p v-for="(err, key) in form.errors" :key="key" class="text-[var(--color-expense-text)] text-2xs font-bold">{{ err }}</p>
+                    <div v-if="Object.keys(form.errors).length" class="shrink-0 mx-4 mt-3 p-3 rounded-[12px] bg-[var(--color-error-container)] text-[var(--color-on-error-container)]">
+                        <p v-for="(err, key) in form.errors" :key="key" class="text-[12px] leading-4 font-medium">{{ err }}</p>
                     </div>
 
                     <!-- Scrollable: catatan + dompet -->
                     <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-2 space-y-3">
-                        <div class="flex items-center gap-3 bg-gray-800 border border-white/8 rounded-xl px-4 py-3">
-                            <svg class="w-4 h-4 text-gray-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                            <input v-model="form.notes" type="text" :placeholder="$t('transaction.notePlaceholder')" class="flex-1 bg-transparent border-none focus:ring-0 text-sm text-white placeholder-gray-700 outline-none" />
+                        <div class="flex items-center gap-3 bg-[var(--color-surface-raised)] border border-[var(--color-border-subtle)] rounded-[12px] px-4 h-[52px]">
+                            <svg class="w-5 h-5 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            <input v-model="form.notes" type="text" :placeholder="$t('transaction.notePlaceholder')" class="flex-1 bg-transparent border-none text-[14px] leading-5 text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:ring-0 focus:outline-none" />
                         </div>
-                        <button type="button" @click="openWalletModal(isMoneyIn ? 'dest' : 'source')" class="w-full flex items-center gap-3 bg-gray-800 border border-white/8 rounded-xl px-4 py-3 active:scale-95 transition-transform text-left">
-                            <AppIcon :icon="(isMoneyIn ? selectedDestWallet : selectedSourceWallet)?.icon" :fallback="(isMoneyIn ? selectedDestWallet : selectedSourceWallet) ? 'wallet' : 'circle-plus'" iconClass="w-7 h-7 shrink-0" :class="(isMoneyIn ? selectedDestWallet : selectedSourceWallet) ? typeTheme.accentText : 'text-gray-600'" />
-                            <div class="flex-1 min-w-0">
-                                <p class="text-2xs font-black text-gray-500 uppercase tracking-widest">{{ $t('transaction.wallet') }}</p>
-                                <p class="text-sm font-bold text-white truncate">{{ (isMoneyIn ? selectedDestWallet : selectedSourceWallet)?.name || $t('transaction.chooseWallet') }}</p>
-                            </div>
-                            <svg class="w-4 h-4 text-gray-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <button type="button" @click="openWalletModal(isMoneyIn ? 'dest' : 'source')" class="w-full flex items-center gap-3 bg-[var(--color-surface-raised)] border border-[var(--color-border-subtle)] rounded-[12px] px-3 py-2.5 active:scale-[0.99] transition-transform text-left">
+                            <span class="w-10 h-10 rounded-[10px] bg-[var(--color-surface-container)] flex items-center justify-center shrink-0" :class="(isMoneyIn ? selectedDestWallet : selectedSourceWallet) ? typeTheme.accentText : 'text-[var(--color-text-disabled)]'">
+                                <AppIcon :icon="(isMoneyIn ? selectedDestWallet : selectedSourceWallet)?.icon" :fallback="(isMoneyIn ? selectedDestWallet : selectedSourceWallet) ? 'wallet' : 'circle-plus'" iconClass="w-5 h-5" />
+                            </span>
+                            <span class="flex-1 min-w-0">
+                                <span class="block text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ $t('transaction.wallet') }}</span>
+                                <span class="block text-[15px] leading-6 font-semibold text-[var(--color-text-primary)] truncate">{{ (isMoneyIn ? selectedDestWallet : selectedSourceWallet)?.name || $t('transaction.chooseWallet') }}</span>
+                            </span>
+                            <svg class="w-5 h-5 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                         </button>
-                        <!-- Lunasi checkbox untuk Debt/Receivable -->
+
+                        <!-- Lunasi checkbox -->
                         <label v-if="['Debt', 'Receivable'].includes(mainTab) && debtBalance > 0"
-                            class="flex items-center gap-2 px-1 py-2 cursor-pointer select-none">
+                            class="flex items-center gap-2.5 px-1 min-h-11 cursor-pointer select-none">
                             <input type="checkbox" v-model="lunasi"
-                                class="rounded bg-gray-700 border-white/10 text-amber-500 focus:ring-amber-500" />
-                            <span class="text-2xs font-bold text-gray-400 uppercase tracking-widest">
+                                class="w-5 h-5 rounded-[6px] border-[var(--color-outline)] bg-[var(--color-surface-raised)] text-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/30" />
+                            <span class="text-[13px] leading-5 font-semibold text-[var(--color-text-secondary)]">
                                 {{ mainTab === 'Debt' ? $t('transaction.settle') : $t('transaction.collectAll') }}
                             </span>
-                            <span class="text-2xs font-bold text-amber-400 ml-auto">Rp {{ parseInt(debtBalance).toLocaleString('id-ID') }}</span>
+                            <span class="text-[13px] leading-5 font-semibold ml-auto tnum" :class="typeTheme.accentText">Rp {{ parseInt(debtBalance).toLocaleString('id-ID') }}</span>
                         </label>
 
                         <!-- Info khusus Edit: waktu dibuat & diperbarui -->
                         <div class="flex gap-2">
-                            <div class="flex-1 bg-gray-800/50 border border-white/5 rounded-xl px-3 py-2.5 flex items-center gap-2.5">
-                                <svg class="w-3.5 h-3.5 text-gray-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/><circle cx="12" cy="12" r="9" stroke-width="2"/></svg>
+                            <div class="flex-1 bg-[var(--color-surface-container-low)] border border-[var(--color-border-subtle)] rounded-[12px] px-3 py-2.5 flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
                                 <div class="min-w-0">
-                                    <p class="text-[9px] font-black text-gray-600 uppercase tracking-widest leading-none mb-0.5">{{ $t('transaction.created') }}</p>
-                                    <p class="text-2xs font-bold text-gray-400 truncate">
+                                    <p class="text-[10px] leading-3 font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.06em] mb-0.5">{{ $t('transaction.created') }}</p>
+                                    <p class="text-[12px] leading-4 font-medium text-[var(--color-text-secondary)] truncate">
                                         {{ transaction.created_at ? new Date(transaction.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '—' }}
                                     </p>
                                 </div>
                             </div>
-                            <div class="flex-1 bg-gray-800/50 border border-white/5 rounded-xl px-3 py-2.5 flex items-center gap-2.5">
-                                <svg class="w-3.5 h-3.5 text-gray-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            <div class="flex-1 bg-[var(--color-surface-container-low)] border border-[var(--color-border-subtle)] rounded-[12px] px-3 py-2.5 flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 <div class="min-w-0">
-                                    <p class="text-[9px] font-black text-gray-600 uppercase tracking-widest leading-none mb-0.5">{{ $t('transaction.updated') }}</p>
-                                    <p class="text-2xs font-bold text-gray-400 truncate">
+                                    <p class="text-[10px] leading-3 font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.06em] mb-0.5">{{ $t('transaction.updated') }}</p>
+                                    <p class="text-[12px] leading-4 font-medium text-[var(--color-text-secondary)] truncate">
                                         {{ transaction.updated_at ? new Date(transaction.updated_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '—' }}
                                     </p>
                                 </div>
@@ -673,28 +727,31 @@ const handleBack = () => router.visit(route('dashboard'))
                     <!-- Nominal + action row -->
                     <div class="shrink-0 px-4 pb-2 pt-1">
                         <div class="text-center py-2">
-                            <p class="text-2xs font-black text-gray-600 uppercase tracking-widest mb-0.5">{{ $t('transaction.amount') }}</p>
-                            <p class="text-3xl font-black text-white tracking-tight">
-                                <span class="text-lg text-gray-500 mr-1">Rp</span>{{ parseInt(rawAmount || 0).toLocaleString('id-ID') }}
+                            <p class="text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-0.5">{{ $t('transaction.amount') }}</p>
+                            <p class="tnum text-[32px] leading-10 font-bold tracking-tight text-[var(--color-text-primary)]">
+                                <span class="text-[18px] leading-7 font-semibold text-[var(--color-text-muted)] mr-1">Rp</span>{{ parseInt(rawAmount || 0).toLocaleString('id-ID') }}
                             </p>
                         </div>
                         <div class="flex gap-2">
-                            <button type="button" @click="dateModalTarget = 'transaction'; showDateModal = true" class="flex-1 h-12 bg-gray-800 border border-white/8 rounded-xl flex items-center justify-center gap-2 text-2xs font-bold text-gray-400 active:scale-95 transition-transform">
-                                <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                    {{ isTodayDateOnly(form.date) ? $t('transaction.today') : formatDate(form.date, { day: 'numeric', month: 'short' }) }}
+                            <button type="button" @click="dateModalTarget = 'transaction'; showDateModal = true"
+                                class="flex-1 h-12 rounded-full bg-[var(--color-surface-raised)] border border-[var(--color-border-subtle)] flex items-center justify-center gap-2 text-[12px] leading-4 font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container)] active:scale-[0.98] transition-colors">
+                                <svg class="w-4 h-4 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                {{ isTodayDateOnly(form.date) ? $t('transaction.today') : formatDate(form.date, { day: 'numeric', month: 'short' }) }}
                             </button>
-                            <button type="button" @click="showKeypad = !showKeypad" class="w-12 h-12 bg-gray-800 border border-white/8 rounded-xl flex items-center justify-center shrink-0 active:scale-95 transition-all" :class="showKeypad ? typeTheme.keypadToggle : 'text-gray-500'">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            <button type="button" @click="showKeypad = !showKeypad"
+                                class="w-12 h-12 rounded-full border flex items-center justify-center shrink-0 active:scale-95 transition-colors"
+                                :class="showKeypad ? typeTheme.keypadToggle : 'bg-[var(--color-surface-raised)] border-[var(--color-border-subtle)] text-[var(--color-text-secondary)]'">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                             </button>
-                            <button type="submit" :disabled="form.processing" class="flex-1 h-12 bg-[var(--color-income-text)] hover:bg-green-500 rounded-xl flex items-center justify-center gap-2 text-white font-black text-sm uppercase tracking-wider active:scale-95 transition-all shadow-lg shadow-green-600/30 disabled:opacity-50">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <button type="submit" :disabled="form.processing"
+                                class="flex-1 h-12 rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-brand-hover)] flex items-center justify-center gap-2 text-[14px] leading-5 font-semibold active:scale-[0.99] transition-colors disabled:opacity-50">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                                 {{ $t('common.save') }}
                             </button>
                         </div>
                     </div>
 
-                    <!-- Keypad -->
-                    <div v-show="showKeypad" class="shrink-0 px-4 pb-2 pt-1">
+                    <div v-show="showKeypad" class="shrink-0 px-4 pb-3 pt-1">
                         <AmountKeypad @key="handleKeypad" />
                     </div>
                 </form>
@@ -704,49 +761,53 @@ const handleBack = () => router.visit(route('dashboard'))
 
         <!-- MODAL: TANGGAL -->
         <Teleport to="body">
-            <div v-if="showDateModal" class="fixed inset-0 z-[200] flex flex-col justify-end bg-black/70 backdrop-blur-sm" @click.self="showDateModal = false">
-                <div class="w-full sm:max-w-xl mx-auto bg-gray-900 border border-white/10 rounded-t-2xl p-5 pb-8 animate-slide-up">
-                    <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4 cursor-pointer" @click="showDateModal = false"></div>
-                    <h3 class="text-sm font-black text-gray-400 mb-4 text-center tracking-widest uppercase">{{ $t('transaction.chooseDate') }}</h3>
+            <div v-if="showDateModal" class="fixed inset-0 z-[200] flex flex-col justify-end bg-black/50 backdrop-blur-sm" @click.self="showDateModal = false">
+                <div class="w-full sm:max-w-xl mx-auto bg-[var(--color-surface-raised)] rounded-t-[24px] px-4 pt-3 pb-8 animate-slide-up shadow-xl">
+                    <div class="w-10 h-1 rounded-full bg-[var(--color-outline-variant)] mx-auto mb-4 cursor-pointer" @click="showDateModal = false"></div>
+                    <h3 class="text-[16px] leading-6 font-semibold text-[var(--color-text-primary)] mb-4 text-center">{{ $t('transaction.chooseDate') }}</h3>
                     <div class="flex gap-2 mb-3">
-                        <button @click="setDate(0)" class="flex-1 p-3 bg-gray-800 border border-white/10 rounded-xl font-bold text-white active:scale-95 text-sm">{{ $t('transaction.today') }}</button>
-                        <button @click="setDate(-1)" class="flex-1 p-3 bg-gray-800 border border-white/10 rounded-xl font-bold text-white active:scale-95 text-sm">{{ $t('transaction.yesterday') }}</button>
+                        <button @click="setDate(0)" class="flex-1 h-11 rounded-full bg-[var(--color-surface-container)] text-[13px] leading-5 font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-container-high)] active:scale-95 transition-colors">{{ $t('transaction.today') }}</button>
+                        <button @click="setDate(-1)" class="flex-1 h-11 rounded-full bg-[var(--color-surface-container)] text-[13px] leading-5 font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-container-high)] active:scale-95 transition-colors">{{ $t('transaction.yesterday') }}</button>
                     </div>
-                    <div class="bg-gray-800 border border-white/10 rounded-xl p-4">
-                        <div class="flex justify-between items-center mb-4">
-                            <button type="button" @click="prevCalendarMonth" class="p-2 text-gray-400 hover:text-white rounded-lg active:scale-95">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    <div class="bg-[var(--color-surface-container-low)] border border-[var(--color-border-subtle)] rounded-[16px] p-4">
+                        <div class="flex justify-between items-center mb-3">
+                            <button type="button" @click="prevCalendarMonth" class="w-9 h-9 flex items-center justify-center rounded-full text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container)] active:scale-95 transition-colors">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                             </button>
-                            <span class="text-sm font-bold text-white">{{ monthNames[currentMonth] }} {{ currentYear }}</span>
-                            <button type="button" @click="nextCalendarMonth" class="p-2 text-gray-400 hover:text-white rounded-lg active:scale-95">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            <span class="text-[14px] leading-5 font-semibold text-[var(--color-text-primary)]">{{ monthNames[currentMonth] }} {{ currentYear }}</span>
+                            <button type="button" @click="nextCalendarMonth" class="w-9 h-9 flex items-center justify-center rounded-full text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container)] active:scale-95 transition-colors">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                             </button>
                         </div>
-                        <div class="grid grid-cols-7 mb-2">
-                            <span v-for="d in ['Sen','Sel','Rab','Kam','Jum','Sab','Min']" :key="d" class="text-center text-2xs font-black text-gray-500">{{ d }}</span>
+                        <div class="grid grid-cols-7 mb-1.5">
+                            <span v-for="d in ['Sen','Sel','Rab','Kam','Jum','Sab','Min']" :key="d" class="text-center text-[11px] leading-4 font-semibold text-[var(--color-text-muted)]">{{ d }}</span>
                         </div>
                         <div class="grid grid-cols-7 gap-1">
-                            <div v-for="n in firstDayOfMonth" :key="'e'+n" class="h-8"></div>
+                            <div v-for="n in firstDayOfMonth" :key="'e'+n" class="h-9"></div>
                             <button v-for="day in daysInMonth" :key="day" type="button" @click="selectSpecificDate(day)"
-                                class="h-8 w-full flex items-center justify-center text-sm font-bold rounded-lg transition-all active:scale-90"
-                                :class="(dateModalTarget === 'due_date' ? form.due_date : form.date) === [currentYear, String(currentMonth+1).padStart(2,'0'), String(day).padStart(2,'0')].join('-') ? typeTheme.dateSelected : 'text-gray-300 hover:bg-gray-700'">{{ day }}</button>
+                                class="h-9 w-full flex items-center justify-center text-[14px] leading-5 font-semibold rounded-full transition-colors active:scale-90"
+                                :class="(dateModalTarget === 'due_date' ? form.due_date : form.date) === [currentYear, String(currentMonth+1).padStart(2,'0'), String(day).padStart(2,'0')].join('-') ? typeTheme.dateSelected : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container)]'">{{ day }}</button>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- MODAL: DOMPET -->
-            <div v-if="showWalletModal" class="fixed inset-0 z-[200] flex flex-col justify-end bg-black/70 backdrop-blur-sm" @click.self="showWalletModal = false">
-                <div class="w-full sm:max-w-xl mx-auto bg-gray-900 border border-white/10 rounded-t-2xl p-5 pb-8 animate-slide-up">
-                    <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4 cursor-pointer" @click="showWalletModal = false"></div>
-                    <h3 class="text-sm font-black text-gray-400 mb-4 text-center tracking-widest uppercase">{{ $t('transaction.chooseWallet') }}</h3>
+            <div v-if="showWalletModal" class="fixed inset-0 z-[200] flex flex-col justify-end bg-black/50 backdrop-blur-sm" @click.self="showWalletModal = false">
+                <div class="w-full sm:max-w-xl mx-auto bg-[var(--color-surface-raised)] rounded-t-[24px] px-4 pt-3 pb-8 animate-slide-up shadow-xl">
+                    <div class="w-10 h-1 rounded-full bg-[var(--color-outline-variant)] mx-auto mb-4 cursor-pointer" @click="showWalletModal = false"></div>
+                    <h3 class="text-[16px] leading-6 font-semibold text-[var(--color-text-primary)] mb-4 text-center">{{ $t('transaction.chooseWallet') }}</h3>
                     <div class="overflow-y-auto no-scrollbar space-y-2 max-h-[55vh]">
-                        <div v-for="w in availableWallets" :key="w.id" @click="selectWallet(w)" class="bg-gray-800 border border-white/8 p-4 rounded-xl flex items-center gap-4 cursor-pointer active:scale-95 transition-all" :class="typeTheme.walletHover">
-                            <AppIcon :icon="w.icon" fallback="wallet" iconClass="w-8 h-8 shrink-0" :class="typeTheme.accentText" />
+                        <div v-for="w in availableWallets" :key="w.id" @click="selectWallet(w)"
+                            class="bg-[var(--color-surface-container)] border border-transparent p-3 rounded-[12px] flex items-center gap-3 cursor-pointer active:scale-[0.99] transition-colors hover:border-[var(--color-outline-variant)]" :class="typeTheme.walletHover">
+                            <span class="w-11 h-11 rounded-[12px] bg-[var(--color-surface-raised)] flex items-center justify-center shrink-0" :class="typeTheme.accentText">
+                                <AppIcon :icon="w.icon" fallback="wallet" iconClass="w-6 h-6" />
+                            </span>
                             <div class="flex-1 min-w-0">
-                                <p class="text-sm font-bold text-white truncate">{{ w.name }}</p>
-                                <p class="text-2xs font-bold mt-0.5" :class="typeTheme.accentText">Rp {{ new Intl.NumberFormat('id-ID').format(w.balance) }}</p>
+                                <p class="text-[15px] leading-6 font-semibold text-[var(--color-text-primary)] truncate">{{ w.name }}</p>
+                                <p class="text-[12px] leading-4 font-medium mt-0.5 tnum text-[var(--color-text-muted)]">Rp {{ new Intl.NumberFormat('id-ID').format(w.balance) }}</p>
                             </div>
+                            <svg class="w-5 h-5 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                         </div>
                     </div>
                 </div>
@@ -756,15 +817,15 @@ const handleBack = () => router.visit(route('dashboard'))
         <!-- MODAL: HAPUS -->
         <BaseModal :show="showDeleteConfirm" max-width="sm" @close="showDeleteConfirm = false">
             <div class="text-center px-1">
-                <div class="w-14 h-14 rounded-full bg-red-500/15 text-[var(--color-expense-text)] mx-auto flex items-center justify-center mb-4 border border-red-500/20">
-                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                <div class="w-14 h-14 rounded-full bg-[var(--color-error-container)] text-[var(--color-on-error-container)] mx-auto flex items-center justify-center mb-4">
+                    <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </div>
-                <h3 class="text-base font-black text-white mb-2 tracking-tight">{{ $t('transaction.deleteTitle') }}</h3>
-                <p class="text-sm text-red-200/80 leading-relaxed mb-6">{{ $t('transaction.deleteWarn') }}</p>
+                <h3 class="text-[18px] leading-7 font-semibold text-[var(--color-text-primary)] mb-2">{{ $t('transaction.deleteTitle') }}</h3>
+                <p class="text-[14px] leading-5 text-[var(--color-text-secondary)] mb-6">{{ $t('transaction.deleteWarn') }}</p>
             </div>
             <template #footer>
-                <button type="button" @click="showDeleteConfirm = false" class="flex-1 py-3 rounded-xl bg-gray-800 border border-white/10 text-gray-300 text-2xs font-bold uppercase tracking-widest hover:border-white/20 transition-all">{{ $t('btn.no') }}</button>
-                <button type="button" @click="confirmDelete" class="flex-1 py-3 rounded-xl bg-red-600 text-white text-2xs font-black uppercase tracking-widest hover:bg-red-500 transition-all active:scale-[0.98]">{{ $t('btn.yes') }}</button>
+                <button type="button" @click="showDeleteConfirm = false" class="flex-1 h-11 rounded-full bg-[var(--color-surface-container)] text-[var(--color-text-secondary)] text-[14px] leading-5 font-semibold hover:bg-[var(--color-surface-container-high)] transition-colors">{{ $t('btn.no') }}</button>
+                <button type="button" @click="confirmDelete" class="flex-1 h-11 rounded-full bg-[var(--color-error)] text-[var(--color-on-error)] text-[14px] leading-5 font-semibold hover:opacity-90 transition-all active:scale-[0.98]">{{ $t('btn.yes') }}</button>
             </template>
         </BaseModal>
 

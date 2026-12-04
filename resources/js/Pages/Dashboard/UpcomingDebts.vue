@@ -16,6 +16,7 @@
  */
 
 import { ref, computed, onMounted } from 'vue'
+import { Link } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
 import { formatNumber } from '@/utils/format.js'
 
@@ -102,38 +103,38 @@ const typeLabel = (type) => {
 <template>
     <div
         v-if="activeDebts.length > 0"
-        class="mb-4 sm:mb-8 animate-fade-in-up delay-300"
+        class="mb-4 animate-fade-in-up delay-300"
     >
         <!-- Section header -->
-        <div class="flex items-center mb-2 sm:mb-3 px-1 gap-2 sm:gap-3">
-            <h2 class="text-2xs font-bold text-[var(--color-text-secondary)] uppercase tracking-widest flex items-center gap-2 shrink-0">
+        <div class="flex items-center justify-between mb-2 px-1">
+            <h2 class="text-[16px] leading-6 font-semibold text-[var(--color-text-primary)] flex items-center gap-2 shrink-0">
                 <svg class="w-3 h-3 text-[var(--color-expense-text)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 {{ $t('upcomingDebts.title') }}
             </h2>
-            <div class="flex-1 h-px bg-gradient-to-r from-[var(--color-expense-border)] to-transparent" aria-hidden="true" />
+            <Link :href="route('loans.index', { type: 'debt' })" class="text-[13px] font-semibold text-[var(--color-primary)] hover:underline underline-offset-2">{{ $t('common.seeAll') }}</Link>
         </div>
 
         <!-- Subtitle -->
-        <p class="text-2xs text-[var(--color-text-muted)] px-1 mb-2 sm:mb-3">{{ $t('upcomingDebts.subtitle') }}</p>
+        <p class="text-[12px] leading-4 text-[var(--color-text-muted)] px-1 mb-2">{{ $t('upcomingDebts.subtitle') }}</p>
 
         <!-- Debt items -->
         <div class="flex flex-col gap-2 sm:gap-3" role="list" :aria-label="$t('upcomingDebts.title')">
             <div
                 v-for="debt in activeDebts"
                 :key="debt.subject + debt.type"
-                :class="['p-2.5 sm:p-3.5 rounded-lg sm:rounded-xl border relative overflow-hidden', cardClasses[urgencyKey(debt.days_until)]]"
+                :class="['p-3 rounded-[12px] border relative overflow-hidden', cardClasses[urgencyKey(debt.days_until)]]"
                 role="listitem"
             >
                 <!-- Row atas: nama + badge + dismiss -->
                 <div class="flex justify-between items-start mb-1">
-                    <h3 class="text-2xs font-bold text-[var(--color-text-primary)] tracking-widest truncate mr-2">
+                    <h3 class="text-[14px] leading-5 font-semibold text-[var(--color-text-primary)] truncate mr-2">
                         {{ typeLabel(debt.type) }} — {{ debt.subject }}
                     </h3>
                     <div class="flex items-center gap-2 shrink-0">
                         <span
-                            :class="['text-2xs px-2 py-0.5 rounded-full font-bold', badgeClasses[urgencyKey(debt.days_until)]]"
+                            :class="['text-[11px] leading-4 px-2 py-0.5 rounded-full font-semibold', badgeClasses[urgencyKey(debt.days_until)]]"
                             :aria-label="`${$t('upcomingDebts.dueIn')}: ${badgeLabel(debt.days_until)}`"
                         >
                             {{ badgeLabel(debt.days_until) }}
@@ -141,7 +142,7 @@ const typeLabel = (type) => {
                         <button
                             type="button"
                             @click.stop.prevent="dismiss(debt.subject + debt.type)"
-                            class="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] shrink-0 p-1 bg-[var(--color-surface-muted)]/50 rounded-full transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-brand)]"
+                            class="w-7 h-7 flex items-center justify-center text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-container)] shrink-0 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
                             aria-label="Sembunyikan notifikasi ini"
                         >
                             <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -152,12 +153,12 @@ const typeLabel = (type) => {
                 </div>
 
                 <!-- Row bawah: nominal + tanggal -->
-                <div class="flex justify-between items-center mt-1.5 sm:mt-2">
-                    <p :class="['text-sm font-bold tracking-tight', amountClasses[urgencyKey(debt.days_until)]]" aria-live="polite">
+                <div class="flex justify-between items-center mt-1">
+                    <p :class="['tnum text-[18px] leading-7 font-bold', amountClasses[urgencyKey(debt.days_until)]]" aria-live="polite">
                         <span class="text-2xs mr-1 opacity-70">Rp</span>
                         {{ isVisible ? formatNumber(debt.remaining) : '••••' }}
                     </p>
-                    <p class="text-2xs text-[var(--color-text-secondary)] font-medium">
+                    <p class="text-[12px] text-[var(--color-text-secondary)]">
                         {{ debt.next_due_date }}
                     </p>
                 </div>

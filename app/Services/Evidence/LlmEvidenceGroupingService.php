@@ -40,8 +40,10 @@ class LlmEvidenceGroupingService
             return ['success' => false, 'error_code' => 'OCR_EMPTY', 'message' => 'OCR belum selesai, coba lagi.'];
         }
 
-        // Build text untuk LLM: OCR + wallet hint + item filter hint (flex per user, tidak hardcode)
-        $text = $ocrText;
+        // Build text untuk LLM: OCR + wallet hint + item filter hint (flex per user, tidak hardcode).
+        // OCR + caption adalah data tidak terpercaya → dibungkus delimiter agar
+        // tidak diperlakukan sebagai instruksi (mitigasi prompt injection).
+        $text = '<<<USER_DATA>>>'."\n".$ocrText;
         $captionHint = trim($captionHint);
         $normalizedCaption = preg_replace('/\s+/', ' ', mb_strtolower($captionHint));
         $normalizedCaption = str_replace(['punya ku', 'milik ku'], ['punyaku', 'milikku'], $normalizedCaption);
@@ -113,6 +115,9 @@ class LlmEvidenceGroupingService
 
         // Enrichment draft: utamakan sumber. Caption tujuan saja tidak boleh jadi source wallet.
         $hintWallet = $walletRoles['source'] ?? ($ocrAddsSource ? $ocrWalletCandidate : null);
+
+        // Tutup blok data tidak terpercaya sebelum instruksi sistem (trusted).
+        $text .= "\n<<<END_USER_DATA>>>";
 
         // Instruksi PENTING: kelompok per kategori, jangan gabung semua jadi 1 (bug 5 item jadi 1)
         $text .= "\n\n[Instruksi PENTING: Kelompokkan HANYA per kategori user. Jika 5 item semua kategori 'Makanan' → jadi 1 transaksi dengan notes berisi semua nama dipisah koma (contoh: 'Ayam Goreng, Nasi, Es Teh'). Jika ada Es Jeruk kategori 'Minuman' dan Ayam Goreng kategori 'Makanan' → jadi 2 transaksi terpisah. Jangan buat 1 transaksi untuk semua jika beda kategori. Amount per transaksi = jumlah amount item dalam kategori tersebut. Notes = daftar nama barang dalam kategori itu (samakan dengan description). Jika ada filter user seperti 'punyaku cuma X', hanya buat transaksi untuk X yang disebutkan. Jangan gabung reference number (12+ digit) sebagai amount.]";

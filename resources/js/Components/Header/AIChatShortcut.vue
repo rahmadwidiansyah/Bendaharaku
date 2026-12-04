@@ -55,8 +55,8 @@ const handleClick = () => {
     <!-- Touch target wrapper: 44×44px -->
     <Link
         :href="route('chat.index')"
-        class="relative flex items-center justify-center shrink-0 rounded-2xl
-               active:scale-90 transition-transform duration-150
+        class="relative flex items-center justify-center shrink-0 rounded-full
+               active:scale-95 transition-transform duration-150
                focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]
                focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-surface-base)]"
         style="width: 44px; height: 44px;"
@@ -64,23 +64,22 @@ const handleClick = () => {
         :aria-current="isActive ? 'page' : undefined"
         @click="handleClick"
     >
-        <!-- Visual container: 36px -->
+        <!-- Visual container: 40px -->
         <span
-            class="relative w-9 h-9 rounded-2xl flex items-center justify-center overflow-hidden transition-colors duration-150"
+            class="relative w-10 h-10 rounded-full flex items-center justify-center overflow-hidden transition-colors duration-150"
             :class="[
                 isActive
-                    ? 'bg-purple-600/30 text-purple-300'
-                    : 'bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white'
+                    ? 'bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)]'
+                    : 'bg-[var(--color-surface-container)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container-high)] hover:text-[var(--color-text-primary)]'
             ]"
         >
             <!-- Chat bubble icon -->
             <svg
-                class="w-[18px] h-[18px] relative z-10"
-                :class="isActive ? 'text-purple-300' : 'text-gray-300'"
+                class="w-[22px] h-[22px]"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
-                stroke-width="2"
+                stroke-width="1.8"
                 aria-hidden="true"
             >
                 <path
@@ -93,7 +92,7 @@ const handleClick = () => {
             <!-- Ripple -->
             <span
                 v-if="isRippling"
-                class="absolute inset-0 rounded-2xl bg-white/15 animate-ripple pointer-events-none"
+                class="absolute inset-0 rounded-full bg-white/15 animate-ripple pointer-events-none"
                 aria-hidden="true"
             />
         </span>

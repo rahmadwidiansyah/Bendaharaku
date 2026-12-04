@@ -21,14 +21,24 @@ class OpenAiCompatibleAdapter extends BaseAdapter
         return (string) config('bendaharaku.ai.openai_compatible.base_url');
     }
 
-    protected function buildRequestBody(string $model, string $prompt): array
+    protected function buildRequestBody(string $model, string $prompt, ?array $responseSchema = null, ?int $maxOutputTokens = null): array
     {
-        return [
-            'model' => $model,
-            'messages' => [['role' => 'user', 'content' => $prompt]],
-            'response_format' => ['type' => 'json_object'],
-            'stream' => false,
-        ];
+        $body = $this->buildOpenAiBody($model, $prompt, $responseSchema, $maxOutputTokens);
+        $body['stream'] = false;
+
+        return $body;
+    }
+
+    protected function downgradeSchemaBody(array $body, string $model, string $prompt, ?int $maxOutputTokens): ?array
+    {
+        if (($body['response_format']['type'] ?? null) === 'json_schema') {
+            $downgraded = $this->buildOpenAiBody($model, $prompt, null, $maxOutputTokens);
+            $downgraded['stream'] = false;
+
+            return $downgraded;
+        }
+
+        return null;
     }
 
     protected function buildAgentRequestBody(AgentRequest $request): array

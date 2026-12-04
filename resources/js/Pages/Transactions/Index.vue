@@ -151,20 +151,14 @@ const getWalletName = (trx) => {
 	<AuthenticatedLayout :fullWidth="true">
 		<Head :title="t('transaction.title')" />
 
-		<div class="p-5 w-full lg:max-w-7xl mx-auto lg:px-8 relative animate-slide-up">
-			<header class="mb-4 pt-2">
-				<h1 class="text-2xl font-black text-[var(--color-text-primary)] tracking-tight leading-none">
-					{{ t('transaction.title') }}
-				</h1>
-			</header>
-
+		<div class="px-4 pt-4 sm:px-6 lg:px-8 w-full lg:max-w-5xl mx-auto relative animate-slide-up">
 			<!-- Filter -->
 			<div class="flex flex-col sm:flex-row gap-2 mb-4">
 				<input v-model="searchInput" @input="onSearchInput" type="search" enterkeyhint="search"
 					:placeholder="t('common.search')"
-					class="flex-1 px-3 py-2 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder-gray-500 focus:outline-none" />
+					class="flex-1 h-12 px-4 bg-[var(--color-surface-container)] border border-transparent rounded-full text-[14px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-brand)] focus:ring-2 focus:ring-[var(--color-brand)]/25" />
 				<select v-model="type" @change="applyFilters()" :aria-label="t('common.filter')"
-					class="px-3 py-2 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-xl text-sm text-[var(--color-text-primary)]">
+					class="h-12 px-4 bg-[var(--color-surface-container)] border border-transparent rounded-full text-[14px] text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-brand)]">
 					<option value="">{{ t('types.all') }}</option>
 					<option v-for="key in ['Income', 'Expense', 'Transfer', 'Debt', 'Receivable']" :key="key" :value="key">
 						{{ getTypeName(key) }}
@@ -172,20 +166,20 @@ const getWalletName = (trx) => {
 				</select>
 				<div class="flex gap-2">
 					<input v-model="from" @change="applyFilters()" type="date" :aria-label="t('common.from')"
-						class="px-3 py-2 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-xl text-sm text-[var(--color-text-primary)]" />
+						class="h-12 px-4 bg-[var(--color-surface-container)] border border-transparent rounded-full text-[14px] text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-brand)]" />
 					<input v-model="to" @change="applyFilters()" type="date" :aria-label="t('common.to')"
-						class="px-3 py-2 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-xl text-sm text-[var(--color-text-primary)]" />
+						class="h-12 px-4 bg-[var(--color-surface-container)] border border-transparent rounded-full text-[14px] text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-brand)]" />
 				</div>
 			</div>
 
 			<!-- Daftar grup tanggal -->
 			<div v-for="(group, dateKey) in groupedTransactions" :key="dateKey"
 				class="border-b border-[var(--color-border-subtle)] last:border-b-0 pb-1 sm:pb-2">
-				<div class="flex justify-between items-center py-2.5 px-1">
-					<h3 class="text-xs font-bold text-[var(--color-brand)] uppercase tracking-widest">
+				<div class="flex justify-between items-center min-h-[40px] px-1">
+					<h3 class="text-[13px] font-semibold text-[var(--color-text-secondary)]">
 						{{ group.date }}
 					</h3>
-					<div class="text-2xs font-bold flex gap-2.5 tracking-wide">
+					<div class="tnum text-[12px] font-semibold flex gap-2.5">
 						<span v-if="group.income > 0" class="text-[var(--color-income-text)]">+{{ masked(group.income) }}</span>
 						<span v-if="group.expense > 0" class="text-[var(--color-expense-text)]">-{{ masked(group.expense) }}</span>
 					</div>
@@ -193,23 +187,23 @@ const getWalletName = (trx) => {
 				<div>
 					<button v-for="trx in group.transactions" :key="(trx.is_draft ? 'd' : 't') + ':' + trx.id"
 						@click="openModal(trx)"
-						class="w-full text-left flex items-center gap-2.5 sm:gap-3 py-2.5 sm:py-3 px-1 hover:bg-[var(--color-surface-muted)]/40 border-b border-[var(--color-border-subtle)] last:border-b-0">
-						<div class="relative shrink-0">
+						class="w-full text-left flex items-center gap-3 min-h-[56px] py-2 px-1 rounded-[10px] hover:bg-[var(--color-surface-container)] transition-colors">
+						<div class="relative shrink-0 w-9 h-9 rounded-[10px] bg-[var(--color-surface-container)] flex items-center justify-center">
 							<AppIcon :icon="trx.category?.icon" fallback="file-text"
 								:class="['w-5 h-5', getCategoryIconColor(trx.type?.name)]" />
 							<span v-if="!trx.is_cleared"
 								class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--color-debt-text)] ring-2 ring-[var(--color-surface-raised)]" />
 						</div>
 						<div class="flex-1 min-w-0 leading-tight">
-							<p class="text-xs font-bold text-[var(--color-text-primary)] truncate">
+							<p class="text-[14px] leading-5 font-semibold text-[var(--color-text-primary)] truncate">
 								{{ trx.category?.category_name || t('types.transfer') }}
 							</p>
-							<p class="text-2xs text-[var(--color-text-muted)] truncate mt-[1px]">
+							<p class="text-[12px] leading-4 text-[var(--color-text-muted)] truncate">
 								{{ getWalletName(trx) }}
 							</p>
 						</div>
 						<div class="text-right shrink-0 flex flex-col items-end">
-							<p class="text-2xs font-black" :class="trx.type.name === 'Income' || (['Debt', 'Receivable'].includes(trx.type.name) && trx.source_wallet?.group_type === 'System')
+							<p class="tnum text-[14px] leading-5 font-semibold" :class="trx.type.name === 'Income' || (['Debt', 'Receivable'].includes(trx.type.name) && trx.source_wallet?.group_type === 'System')
 									? 'text-[var(--color-income-text)]'
 									: trx.type.name === 'Transfer' && !['Debt', 'Receivable'].includes(trx.type.name)
 										? 'text-[var(--color-transfer-text)]'
@@ -226,15 +220,16 @@ const getWalletName = (trx) => {
 									: '-'
 								}}{{ isBalanceVisible ? formatNumber(trx.amount) : '••••' }}
 							</p>
-							<span class="text-2xs text-[var(--color-text-disabled)] mt-[2px]">{{ trx.time }}</span>
+							<span class="text-[11px] text-[var(--color-text-disabled)]">{{ trx.time }}</span>
 						</div>
 					</button>
 				</div>
 			</div>
 
 			<div v-if="Object.keys(groupedTransactions).length === 0"
-				class="text-center py-8 sm:py-12 bg-[var(--color-surface-raised)] rounded-xl border border-[var(--color-border-default)]">
-				<p class="text-2xs font-bold text-[var(--color-text-muted)] uppercase tracking-widest">
+				class="flex flex-col items-center gap-2 text-center py-12 bg-[var(--color-surface-raised)] rounded-[16px] border border-dashed border-[var(--color-outline-variant)]">
+				<svg class="w-8 h-8 text-[var(--color-text-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+				<p class="text-[14px] text-[var(--color-text-muted)]">
 					{{ t('common.dataEmpty') }}
 				</p>
 			</div>
@@ -242,7 +237,7 @@ const getWalletName = (trx) => {
 			<!-- Muat lebih banyak -->
 			<div v-if="hasMore" class="flex flex-col items-center gap-2 py-4">
 				<button @click="loadMore" :disabled="isLoadingMore"
-					class="px-5 py-2.5 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] text-xs font-bold uppercase tracking-widest text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] disabled:opacity-50 active:scale-95 transition-all">
+					class="h-11 px-5 rounded-full border border-[var(--color-outline-variant)] text-[13px] font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container)] hover:text-[var(--color-text-primary)] disabled:opacity-50 active:scale-95 transition-colors">
 					{{ isLoadingMore ? t('common.loading') : t('common.loadMore') }}
 				</button>
 				<p v-if="loadError" class="text-2xs text-[var(--color-expense-text)]">{{ loadError }}</p>

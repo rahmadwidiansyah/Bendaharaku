@@ -16,6 +16,9 @@ use App\Exceptions\AiRateLimitException;
 use App\Exceptions\AiTimeoutException;
 use App\Exceptions\AiTokenLimitException;
 use App\Services\AI\Adapters\Contracts\LLMAdapterInterface;
+use App\Services\AI\Schema\StructuredOutputValidator;
+use App\Services\AI\Schema\TransactionMultiSchema;
+use App\Services\AI\Schema\TransactionSchema;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
@@ -24,11 +27,22 @@ use Throwable;
 
 abstract class BaseAdapter implements LLMAdapterInterface
 {
+    /**
+     * Usage dari panggilan terakhir. `generateText()` hanya mengembalikan
+     * string (kontrak lama), jadi usage dibaca lewat side-channel ini agar
+     * pemanggil lama tidak perlu diubah dan mock di tes tetap kompatibel.
+     *
+     * @var array{prompt:int,completion:int,total:int}
+     */
+    private array $lastUsage = [];
+
+    private ?StructuredOutputValidator $validator = null;
+
     abstract protected function getProviderName(): string;
 
     abstract protected function getBaseUrl(string $model): string;
 
-    abstract protected function buildRequestBody(string $model, string $prompt): array;
+    abstract protected function buildRequestBody(string $model, string $prompt, ?array $responseSchema = null, ?int $maxOutputTokens = null): array;
 
     abstract protected function extractResponseContent(array $responseData): ?string;
 
@@ -39,6 +53,9 @@ abstract class BaseAdapter implements LLMAdapterInterface
 
     /** Ekstrak content + tool calls dari response provider (provider-specific). */
     abstract protected function extractAgentTurn(array $responseData): AgentTurn;
+
+    /** Suffix retry saat JSON rusak: perintahkan model output ketat sekali lagi. */
+    public const STRICT_JSON_SUFFIX = 'The previous attempt produced malformed JSON. RESPON HARUS HANYA SATU OBJEK JSON VALID — TANPA narasi, TANPA markdown, TANPA code fence. (The response must be exactly ONE valid JSON object — no prose, no markdown, no code fences.)';
 
     protected function getSingleTimeout(): int
     {
@@ -57,6 +74,91 @@ abstract class BaseAdapter implements LLMAdapterInterface
         return 20;
     }
 
+    /**
+     * Batas output per task dari config (`bendaharaku.ai.max_output_tokens`).
+     * Null = provider default.
+     */
+    protected function maxOutputTokensFor(string $task): ?int
+    {
+        $config = config('bendaharaku.ai.max_output_tokens');
+        if (is_array($config) && array_key_exists($task, $config)) {
+            $value = (int) $config[$task];
+
+            return $value > 0 ? $value : null;
+        }
+
+        return null;
+    }
+
+    /** Timeout HTTP per task parse. */
+    private function parseTimeout(string $task): int
+    {
+        return match ($task) {
+            'multi' => $this->getMultiTimeout(),
+            'agent' => $this->getAgentTimeout(),
+            default => $this->getSingleTimeout(),
+        };
+    }
+
+    /**
+     * Body downgrade bila provider menolak parameter skema (mis. json_schema
+     * tidak didukung). Default: tidak ada downgrade. Adapter OpenAI/Gemini
+     * menimpa untuk mode JSON longgar.
+     */
+    protected function downgradeSchemaBody(array $body, string $model, string $prompt, ?int $maxOutputTokens): ?array
+    {
+        return null;
+    }
+
+    /**
+     * Body untuk keluarga OpenAI (OpenAI/DeepSeek/compatible):
+     * json_schema strict bila skema diberikan, downgrade ke json_object bila tidak.
+     */
+    protected function buildOpenAiBody(string $model, string $prompt, ?array $responseSchema = null, ?int $maxOutputTokens = null): array
+    {
+        $body = [
+            'model' => $model,
+            'messages' => [['role' => 'user', 'content' => $prompt]],
+        ];
+
+        if ($responseSchema !== null) {
+            $body['response_format'] = [
+                'type' => 'json_schema',
+                'json_schema' => [
+                    'name' => 'bendaharaku_parse',
+                    'strict' => true,
+                    'schema' => $responseSchema,
+                ],
+            ];
+        } else {
+            $body['response_format'] = ['type' => 'json_object'];
+        }
+
+        if ($maxOutputTokens !== null) {
+            $body['max_tokens'] = $maxOutputTokens;
+        }
+
+        return $body;
+    }
+
+    /** Deteksi respons 4xx yang menandakan parameter skema ditolak provider. */
+    protected function schemaRejected(Response $response): bool
+    {
+        if (! in_array($response->status(), [400, 404, 422], true)) {
+            return false;
+        }
+
+        $body = mb_strtolower($response->body());
+
+        return str_contains($body, 'json_schema')
+            || str_contains($body, 'json schema')
+            || str_contains($body, 'response_schema')
+            || str_contains($body, 'responseschema')
+            || str_contains($body, 'response_mime_type')
+            || str_contains($body, 'responseformat')
+            || str_contains($body, 'response_format');
+    }
+
     protected function sendRequest(string $url, string $apiKey, array $body, int $timeout): Response
     {
         return Http::timeout($timeout)
@@ -71,16 +173,18 @@ abstract class BaseAdapter implements LLMAdapterInterface
         ?int $timeoutSeconds = null,
     ): string {
         $responseData = [];
+        $this->lastUsage = [];
 
         try {
             $url = $this->getBaseUrl($model);
-            $body = $this->buildRequestBody($model, $prompt);
+            $body = $this->buildRequestBody($model, $prompt, null, $this->maxOutputTokensFor('assistant'));
 
             $response = $this->sendRequest($url, $apiKey, $body, $timeoutSeconds ?? $this->getSingleTimeout());
 
             $this->assertSuccessful($response);
 
             $responseData = $response->json() ?? [];
+            $this->lastUsage = $this->normalizeUsage($this->extractUsage($responseData));
             $content = $this->extractResponseContent($responseData);
 
             if (blank($content)) {
@@ -108,16 +212,22 @@ abstract class BaseAdapter implements LLMAdapterInterface
         $responseData = [];
 
         try {
-            $url = $this->getBaseUrl($model);
-            $body = $this->buildRequestBody($model, $prompt);
-
-            $response = $this->sendRequest($url, $apiKey, $body, $this->getSingleTimeout());
-
-            $this->assertSuccessful($response);
-
-            $responseData = $response->json() ?? [];
-            $jsonString = $this->extractResponseContent($responseData);
-            $aiRaw = $this->decodeJson((string) $jsonString);
+            $schema = TransactionSchema::jsonSchema();
+            [$aiRaw, $responseData] = $this->fetchParsePayload(
+                $this->getBaseUrl($model),
+                $apiKey,
+                $model,
+                $prompt,
+                $schema,
+                'single',
+                function (array $raw) {
+                    // Respons "bukan transaksi" itu sah (amount boleh tak ada) → skip validasi.
+                    if (($raw['is_transaction'] ?? true) === false) {
+                        return;
+                    }
+                    $this->outputValidator()->assertSingle($raw, $this->getProviderName());
+                },
+            );
 
             if (isset($aiRaw['is_transaction']) && $aiRaw['is_transaction'] === false) {
                 return AIParseResult::failure(
@@ -127,11 +237,7 @@ abstract class BaseAdapter implements LLMAdapterInterface
                 );
             }
 
-            if (! isset($aiRaw['amount']) || ! is_numeric($aiRaw['amount'])) {
-                throw new AiProviderException($this->getProviderName(), 'Response tidak mengandung format transaksi yang valid.');
-            }
-
-            $this->validateTransactionFields($aiRaw);
+            $aiRaw = $this->outputValidator()->normalizeSingle($aiRaw);
 
             return new AIParseResult(
                 success: true,
@@ -143,7 +249,7 @@ abstract class BaseAdapter implements LLMAdapterInterface
                 model: $model,
             );
 
-        } catch (AiRateLimitException|AiTimeoutException|AiProviderException $e) {
+        } catch (AiRateLimitException|AiTimeoutException|AiProviderException|AiTokenLimitException $e) {
             throw $e;
         } catch (ConnectionException $e) {
             Log::warning($this->getProviderName().' Connection Timeout', ['message' => $e->getMessage()]);
@@ -163,17 +269,22 @@ abstract class BaseAdapter implements LLMAdapterInterface
         $responseData = [];
 
         try {
-            $url = $this->getBaseUrl($model);
-            $body = $this->buildRequestBody($model, $prompt);
-            $headers = ['Authorization' => 'Bearer '.$apiKey];
-
-            $response = $this->sendRequest($url, $apiKey, $body, $this->getMultiTimeout());
-
-            $this->assertSuccessful($response);
-
-            $responseData = $response->json() ?? [];
-            $jsonString = $this->extractResponseContent($responseData);
-            $aiRaw = $this->decodeJson((string) $jsonString);
+            $schema = TransactionMultiSchema::jsonSchema();
+            [$aiRaw, $responseData] = $this->fetchParsePayload(
+                $this->getBaseUrl($model),
+                $apiKey,
+                $model,
+                $prompt,
+                $schema,
+                'multi',
+                function (array $raw) {
+                    // Respons "bukan transaksi" itu sah (array transactions kosong) → skip validasi.
+                    if (($raw['is_transaction'] ?? true) === false) {
+                        return;
+                    }
+                    $this->outputValidator()->assertMulti($raw, $this->getProviderName());
+                },
+            );
 
             if (isset($aiRaw['is_transaction']) && $aiRaw['is_transaction'] === false) {
                 return new AIParseResultMulti(
@@ -189,17 +300,7 @@ abstract class BaseAdapter implements LLMAdapterInterface
                 );
             }
 
-            if (! isset($aiRaw['transactions']) || ! is_array($aiRaw['transactions'])) {
-                throw new AiProviderException($this->getProviderName(), 'Response multi-transaksi tidak mengandung array "transactions".');
-            }
-
-            foreach ($aiRaw['transactions'] as $transaction) {
-                if (! is_array($transaction) || ! isset($transaction['amount']) || ! is_numeric($transaction['amount'])) {
-                    throw new AiProviderException($this->getProviderName(), 'Item response multi-transaksi tidak valid.');
-                }
-
-                $this->validateTransactionFields($transaction);
-            }
+            $aiRaw = $this->outputValidator()->normalizeMulti($aiRaw);
 
             return new AIParseResultMulti(
                 success: true,
@@ -211,7 +312,7 @@ abstract class BaseAdapter implements LLMAdapterInterface
                 model: $model,
             );
 
-        } catch (AiRateLimitException|AiTimeoutException|AiProviderException $e) {
+        } catch (AiRateLimitException|AiTimeoutException|AiProviderException|AiTokenLimitException $e) {
             throw $e;
         } catch (ConnectionException $e) {
             Log::warning($this->getProviderName().' Multi Connection Timeout', ['message' => $e->getMessage()]);
@@ -219,6 +320,73 @@ abstract class BaseAdapter implements LLMAdapterInterface
         } catch (Throwable $e) {
             $this->logProviderCrash($e, $model, $responseData);
             throw new AiProviderException($this->getProviderName(), $e->getMessage());
+        }
+    }
+
+    /**
+     * Fetch → decode → validasi untuk request parse, dengan dua lapisan
+     * ketahanan output:
+     *
+     *  1. **Downgrade skema** — bila provider menolak parameter skema
+     *     (json_schema / responseSchema tidak didukung, HTTP 4xx berisi
+     *     kata kunci skema), request ulang sekali tanpa skema (mode JSON
+     *     longgar) lewat `downgradeSchemaBody()`.
+     *  2. **Strict-JSON retry** — bila JSON rusak atau validasi gagal,
+     *     retry sekali dengan suffix `STRICT_JSON_SUFFIX`. Bila tetap
+     *     gagal, lempar `AiProviderException` agar executor lanjut ke
+     *     kandidat berikutnya.
+     *
+     * @param  callable  $validate  validasi terhadap payload mentah; lempar
+     *                              `AiProviderException` bila tidak sah.
+     * @return array{0: array<string,mixed>, 1: array<string,mixed>} [aiRaw, responseData]
+     */
+    protected function fetchParsePayload(
+        string $url,
+        string $apiKey,
+        string $model,
+        string $prompt,
+        ?array $responseSchema,
+        string $task,
+        callable $validate,
+    ): array {
+        $timeout = $this->parseTimeout($task);
+        $maxOutputTokens = $this->maxOutputTokensFor($task);
+        $currentPrompt = $prompt;
+        $retried = false;
+
+        while (true) {
+            $body = $this->buildRequestBody($model, $currentPrompt, $responseSchema, $maxOutputTokens);
+            $response = $this->sendRequest($url, $apiKey, $body, $timeout);
+
+            // Downgrade skema terjadi sekali: setelah downgrade, provider
+            // dianggap tidak mendukung skema untuk request ini.
+            if ($responseSchema !== null && $this->schemaRejected($response)) {
+                $downgraded = $this->downgradeSchemaBody($body, $model, $currentPrompt, $maxOutputTokens);
+                if ($downgraded !== null) {
+                    $responseSchema = null;
+                    $response = $this->sendRequest($url, $apiKey, $downgraded, $timeout);
+                }
+            }
+
+            $this->assertSuccessful($response);
+
+            $responseData = $response->json() ?? [];
+
+            try {
+                $aiRaw = $this->decodeJson((string) $this->extractResponseContent($responseData));
+                $validate($aiRaw);
+
+                return [$aiRaw, $responseData];
+            } catch (AiProviderException $e) {
+                if (! $retried) {
+                    $retried = true;
+                    $currentPrompt = $currentPrompt."\n\n".self::STRICT_JSON_SUFFIX;
+
+                    continue;
+                }
+
+                throw $e;
+            }
         }
     }
 
@@ -565,11 +733,34 @@ abstract class BaseAdapter implements LLMAdapterInterface
         $clean = trim(preg_replace('/\A\s*```(?:json)?\s*|\s*```\s*\z/i', '', $jsonString));
         $data = json_decode($clean, true);
 
+        if (is_array($data)) {
+            return $data;
+        }
+
+        // Reparasi ringan: beberapa model membungkus JSON dengan narasi atau
+        // meninggalkan koma trailing. Ekstrak blok {...} dan bersihkan, baru
+        // nyatakan gagal bila memang tidak ada JSON yang utuh.
+        $data = json_decode($this->repairJsonBlock($clean), true);
+
         if (! is_array($data)) {
             throw new AiProviderException($this->getProviderName(), 'Gagal decode JSON dari response LLM.');
         }
 
         return $data;
+    }
+
+    private function repairJsonBlock(string $raw): string
+    {
+        $start = strpos($raw, '{');
+        $end = strrpos($raw, '}');
+        if ($start === false || $end === false || $end <= $start) {
+            return $raw;
+        }
+
+        $block = substr($raw, $start, $end - $start + 1);
+        $block = (string) preg_replace('/,\s*([}\]])/s', '$1', $block);
+
+        return $block;
     }
 
     protected function buildParsedTransaction(array $raw, string $fallbackNotes): ParsedTransaction
@@ -593,17 +784,9 @@ abstract class BaseAdapter implements LLMAdapterInterface
         );
     }
 
-    private function validateTransactionFields(array $raw): void
+    protected function outputValidator(): StructuredOutputValidator
     {
-        foreach (['category_keyword', 'source_wallet_keyword', 'destination_wallet_keyword'] as $field) {
-            if (array_key_exists($field, $raw) && $raw[$field] !== null && ! is_string($raw[$field])) {
-                throw new AiProviderException($this->getProviderName(), 'Field '.$field.' harus berupa string atau null.');
-            }
-        }
-
-        if (array_key_exists('memory_candidates', $raw) && ! is_array($raw['memory_candidates'])) {
-            throw new AiProviderException($this->getProviderName(), 'Field memory_candidates harus berupa array.');
-        }
+        return $this->validator ??= new StructuredOutputValidator;
     }
 
     protected function buildMemoryCandidates(array $raw): array
@@ -648,6 +831,12 @@ abstract class BaseAdapter implements LLMAdapterInterface
         $total = array_sum(array_map(fn ($i) => (float) ($i['confidence'] ?? 0.85), $items));
 
         return round($total / count($items), 4);
+    }
+
+    /** @return array{prompt: int, completion: int, total: int} */
+    public function lastUsage(): array
+    {
+        return $this->lastUsage;
     }
 
     /** @return array{prompt: int, completion: int, total: int} */

@@ -7,6 +7,7 @@ namespace App\Services\AI\Discovery;
 use App\Enums\AiProvider;
 use App\Models\AiModelCatalog;
 use App\Models\AiProviderAccount;
+use App\Services\AI\Security\SafeEndpointValidator;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -192,11 +193,11 @@ class ModelDiscoveryService
             throw new \RuntimeException('Base URL OpenAI-compatible belum dikonfigurasi (gunakan konfigurasi manual).');
         }
         try {
-            $base = \App\Services\AI\Security\SafeEndpointValidator::normalizeBaseUrl($base);
+            $base = SafeEndpointValidator::normalizeBaseUrl($base);
         } catch (\InvalidArgumentException $e) {
             throw new \RuntimeException('Base URL tidak aman: '.$e->getMessage());
         }
-        $url = \App\Services\AI\Security\SafeEndpointValidator::deriveModelsUrl($base);
+        $url = SafeEndpointValidator::deriveModelsUrl($base);
         $apiKey = (string) $account->api_key;
         if (blank($apiKey)) {
             $apiKey = (string) config('bendaharaku.ai.openai_compatible.api_key');
@@ -267,6 +268,7 @@ class ModelDiscoveryService
                     'provider' => $providerValue,
                     'display_name' => $info['display_name'] ?? $modelId,
                     'supports_generate' => (bool) ($info['supports_generate'] ?? false),
+                    'supports_tools' => $info['supports_tools'] ?? null,
                     'category' => (string) ($info['category'] ?? 'other'),
                     'free_tier' => (string) ($info['free_tier'] ?? 'unknown'),
                     'free_tier_source' => (string) ($info['free_tier_source'] ?? 'local_policy'),

@@ -127,19 +127,19 @@ const ariaDescribedBy = computed(() => {
 
 const baseInputClasses = computed(() => [
     'w-full bg-[var(--color-surface-raised)]',
-    'text-[var(--color-text-primary)] rounded-xl transition-all duration-200',
-    'focus:outline-none focus:ring-1',
+    'text-[15px] leading-6 text-[var(--color-text-primary)] rounded-xl transition-colors duration-150',
+    'focus:outline-none focus:ring-2',
     'placeholder:text-[var(--color-text-muted)]',
     'disabled:opacity-50 disabled:cursor-not-allowed',
     // Padding — date pakai py lebih kecil karena browser menambah native chrome
-    isDate.value ? 'px-3 sm:px-4 py-2.5 sm:py-3 text-sm' : 'py-3 sm:py-4 px-3 sm:px-4 text-sm',
+    isDate.value ? 'px-3.5 h-[var(--size-field)] text-[15px]' : 'h-[var(--size-field)] px-3.5 text-[15px]',
     // Padding kiri/kanan tambahan jika ada icon (pakai !important agar tidak tertimpa p-3)
     props.$slots?.['icon-left'] ? '!pl-11' : '',
     props.$slots?.['icon-right'] ? '!pr-11' : '',
     // Error vs Normal border
     props.error
-        ? 'border border-[var(--color-expense-text)] focus:border-[var(--color-expense-text)] focus:ring-[var(--color-expense-text)]'
-        : 'border border-[var(--color-border-default)] focus:border-[var(--color-brand)] focus:ring-[var(--color-brand)]',
+        ? 'border border-[var(--color-error)] focus:border-[var(--color-error)] focus:ring-[var(--color-error)]/25'
+        : 'border border-[var(--color-outline-variant)] focus:border-[var(--color-brand)] focus:ring-[var(--color-brand)]/25',
 ].filter(Boolean).join(' '))
 
 const hasIconLeft = computed(() => false) // dihandle via slot check di template
@@ -173,16 +173,16 @@ const hasIconRight = computed(() => false)
                 :aria-required="required ? 'true' : undefined"
                 :class="[
                     'w-full bg-[var(--color-surface-raised)]',
-                    'text-[var(--color-text-primary)] rounded-xl transition-all duration-200 resize-none',
-                    'focus:outline-none focus:ring-1',
+                    'text-[15px] leading-6 text-[var(--color-text-primary)] rounded-xl transition-colors duration-150 resize-none',
+                    'focus:outline-none focus:ring-2',
                     'placeholder:text-[var(--color-text-muted)]',
                     'disabled:opacity-50 disabled:cursor-not-allowed',
-                    'py-3 sm:py-4 px-3 sm:px-4 text-sm',
+                    'min-h-[112px] py-3 px-3.5 text-[15px]',
                     $slots['icon-left'] ? '!pl-11' : '',
                     $slots['icon-right'] ? '!pr-11' : '',
                     error
-                        ? 'border border-[var(--color-expense-text)] focus:border-[var(--color-expense-text)] focus:ring-[var(--color-expense-text)]'
-                        : 'border border-[var(--color-border-default)] focus:border-[var(--color-brand)] focus:ring-[var(--color-brand)]',
+                        ? 'border border-[var(--color-error)] focus:border-[var(--color-error)] focus:ring-[var(--color-error)]/25'
+                        : 'border border-[var(--color-outline-variant)] focus:border-[var(--color-brand)] focus:ring-[var(--color-brand)]/25',
                 ].filter(Boolean).join(' ')"
                 @input="$emit('update:modelValue', $event.target.value)"
                 v-bind="$attrs"
@@ -204,16 +204,16 @@ const hasIconRight = computed(() => false)
                 :aria-required="required ? 'true' : undefined"
                 :class="[
                     'w-full bg-[var(--color-surface-raised)]',
-                    'text-[var(--color-text-primary)] rounded-xl transition-all duration-200',
-                    'focus:outline-none focus:ring-1',
+                    'text-[15px] leading-6 text-[var(--color-text-primary)] rounded-xl transition-colors duration-150',
+                    'focus:outline-none focus:ring-2',
                     'placeholder:text-[var(--color-text-muted)]',
                     'disabled:opacity-50 disabled:cursor-not-allowed',
-                    type === 'date' ? 'px-3 sm:px-4 py-2.5 sm:py-3 text-sm' : 'py-3 sm:py-4 px-3 sm:px-4 text-sm',
+                    'h-[var(--size-field)] px-3.5 text-[15px]',
                     $slots['icon-left'] ? '!pl-11' : '',
                     $slots['icon-right'] ? '!pr-11' : '',
                     error
-                        ? 'border border-[var(--color-expense-text)] focus:border-[var(--color-expense-text)] focus:ring-[var(--color-expense-text)]'
-                        : 'border border-[var(--color-border-default)] focus:border-[var(--color-brand)] focus:ring-[var(--color-brand)]',
+                        ? 'border border-[var(--color-error)] focus:border-[var(--color-error)] focus:ring-[var(--color-error)]/25'
+                        : 'border border-[var(--color-outline-variant)] focus:border-[var(--color-brand)] focus:ring-[var(--color-brand)]/25',
                 ].filter(Boolean).join(' ')"
                 @input="$emit('update:modelValue', $event.target.value)"
                 v-bind="$attrs"
@@ -233,7 +233,7 @@ const hasIconRight = computed(() => false)
         <p
             v-if="hint && !error"
             :id="hintId"
-            class="text-2xs text-[var(--color-text-muted)] mt-1 ml-1"
+            class="text-[12px] leading-4 text-[var(--color-text-muted)] mt-1.5 ml-1"
         >
             {{ hint }}
         </p>
@@ -243,7 +243,7 @@ const hasIconRight = computed(() => false)
             v-if="error"
             :id="errorId"
             role="alert"
-            class="text-2xs text-[var(--color-expense-text)] mt-1 ml-1 font-bold"
+            class="text-[12px] leading-4 text-[var(--color-error)] mt-1.5 ml-1 font-medium"
         >
             {{ error }}
         </p>

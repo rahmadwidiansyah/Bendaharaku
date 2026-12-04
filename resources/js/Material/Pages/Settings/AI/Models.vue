@@ -89,6 +89,22 @@ const toneForHealth = (status) => {
     return 'neutral'
 }
 
+const circuitLabel = (state) => {
+    const key = `settings.ai.status.health.circuit.${state}`
+    const label = t(key)
+    return label === key ? state : label
+}
+
+// Tampilkan tombol reset hanya bila ada yang perlu dipulihkan.
+const needsReset = (acc) =>
+    acc.id !== 0 &&
+    (acc.circuit_state !== 'closed' ||
+        acc.in_cooldown ||
+        (acc.consecutive_failures ?? 0) > 0 ||
+        acc.health_status === 'invalid' ||
+        acc.health_status === 'degraded' ||
+        acc.health_status === 'unavailable')
+
 const accountNotices = ref({})
 const routingNotice = ref(null)
 
@@ -208,6 +224,19 @@ async function refreshDiscovery(id) {
             lines: [message],
         })
         showToast(t('settings.ai.models.messages.refresh_failed'), 'error')
+    } finally {
+        busyAccountId.value = null
+    }
+}
+
+async function resetHealth(acc) {
+    busyAccountId.value = acc.id
+    try {
+        await axios.post(route('settings.ai.accounts.reset-health', { id: acc.id }))
+        showToast(t('settings.ai.models.messages.reset_health_ok'), 'success')
+        await refreshPool()
+    } catch (err) {
+        showToast(err.response?.data?.message || t('settings.ai.models.messages.reset_health_failed'), 'error')
     } finally {
         busyAccountId.value = null
     }
@@ -389,6 +418,9 @@ async function saveRouting() {
                             <span class="m3-models__badge" :class="`m3-models__badge--${healthKind(acc.health_status)}`">
                                 {{ healthLabel(acc.health_status) }}
                             </span>
+                            <span v-if="acc.circuit_state && acc.circuit_state !== 'closed'" class="m3-models__badge m3-models__badge--bad">
+                                {{ t('settings.ai.status.health.circuit.label') }} · {{ circuitLabel(acc.circuit_state) }}
+                            </span>
                             <span v-if="acc.in_cooldown" class="m3-models__badge m3-models__badge--neutral">
                                 {{ t('settings.ai.status.health.cooldown') }}
                             </span>
@@ -435,6 +467,20 @@ async function saveRouting() {
                                             {{ formatDateTime(acc.cooldown_until) }}
                                         </p>
                                     </div>
+                                    <div v-if="acc.success_rate != null || acc.circuit_state" class="m3-models__detail-block">
+                                        <span class="m3-models__detail-label">
+                                            {{ t('settings.ai.status.health.circuit.label') }}
+                                        </span>
+                                        <p class="m3-models__detail-value">
+                                            {{ circuitLabel(acc.circuit_state || 'closed') }}
+                                            <span v-if="acc.success_rate != null">
+                                                · {{ t('settings.ai.status.health.success_rate') }}: {{ acc.success_rate }}%
+                                            </span>
+                                        </p>
+                                        <p v-if="acc.avg_latency_ms != null" class="m3-models__detail-note">
+                                            ~{{ acc.avg_latency_ms }} ms
+                                        </p>
+                                    </div>
                                     <div
                                         v-if="noticeFor(acc.id)"
                                         class="m3-models__notice"
@@ -474,6 +520,15 @@ async function saveRouting() {
                                 @click="refreshDiscovery(acc.id)"
                             >
                                 {{ t('settings.ai.models.pool.actions.refresh') }}
+                            </M3Button>
+                            <M3Button
+                                v-if="needsReset(acc)"
+                                variant="text"
+                                size="sm"
+                                :disabled="busyAccountId === acc.id"
+                                @click="resetHealth(acc)"
+                            >
+                                {{ t('settings.ai.models.pool.actions.reset_health') }}
                             </M3Button>
                             <M3Button
                                 v-if="acc.id !== 0"

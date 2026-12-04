@@ -490,6 +490,10 @@ export default {
         viewReceivableDetail: 'Lihat Detail Piutang',
 
         // Group types
+        groupShort: {
+            liquid:     'Liquid',
+            asset:      'Aset',
+        },
         groupTypes: {
             liquid:     'Liquid (Tunai/Digital)',
             asset:      'Aset / Investasi',
@@ -926,8 +930,17 @@ categoryTab: {
                     invalid:      'Invalid',
                     disabled:     'Nonaktif',
                     rate_limited: 'Dibatasi',
+                    degraded:     'Degraded',
+                    unavailable:  'Tidak tersedia',
                     unknown:      'Belum diuji',
                     cooldown:     'Cooldown',
+                    success_rate: 'Tingkat sukses',
+                    circuit: {
+                        label:   'Circuit',
+                        closed:  'Tutup',
+                        open:    'Buka',
+                        half_open: 'Menengah',
+                    },
                 },
             },
             
@@ -978,6 +991,7 @@ categoryTab: {
                         refresh:        'Perbarui model',
                         deactivate:     'Nonaktifkan',
                         activate:       'Aktifkan',
+                        reset_health:   'Reset kesehatan',
                         remove:         'Hapus',
                         view_models:    'Lihat model',
                         reload_models:  'Muat ulang model',
@@ -1048,6 +1062,8 @@ categoryTab: {
                     models_load_failed: 'Gagal memuat model akun.',
                     routing_saved:      'Routing disimpan.',
                     routing_failed:     'Gagal menyimpan routing.',
+                    reset_health_ok:    'Kesehatan akun direset.',
+                    reset_health_failed:'Gagal mereset kesehatan akun.',
                 },
             },
             

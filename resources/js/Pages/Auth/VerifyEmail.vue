@@ -15,26 +15,28 @@ const logout = () => useForm().post(route('logout'));
 <template>
     <GuestLayout title="Verifikasi Email">
         <template #header>
-            <h1 class="text-2xl font-bold tracking-tight text-[var(--color-text-primary)]">Cek Email Anda</h1>
-            <p class="text-xs font-medium text-[var(--color-text-secondary)] mt-1.5">Verifikasi untuk melanjutkan</p>
+            <div class="mt-4">
+                <h1 class="text-[24px] leading-8 font-bold tracking-tight text-[var(--color-text-primary)]">Cek Email Anda</h1>
+                <p class="text-[12px] leading-4 text-[var(--color-text-secondary)] mt-1">Verifikasi untuk melanjutkan</p>
+            </div>
         </template>
 
-        <p class="text-xs text-[var(--color-text-secondary)] text-center mb-6 leading-relaxed">
+        <p class="text-[14px] leading-5 text-[var(--color-text-secondary)] mb-5">
             Terima kasih telah mendaftar! Silakan verifikasi email Anda melalui tautan yang kami kirim. Jika belum menerima, kami bisa kirim ulang.
         </p>
 
-        <div v-if="verificationLinkSent" role="alert" class="mb-5 p-3 rounded-xl bg-[var(--color-income-bg)] text-[var(--color-income-text)] border border-[var(--color-income-border)] text-xs font-medium text-center">
+        <div v-if="verificationLinkSent" role="alert" class="mb-5 px-4 py-3 rounded-[12px] bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] text-[13px] leading-5">
             Link verifikasi baru telah dikirim ke email Anda.
         </div>
 
-        <form @submit.prevent="submit" class="space-y-4">
+        <form @submit.prevent="submit">
             <Button type="submit" variant="primary" size="lg" fullWidth :loading="form.processing">
-                <template #icon-left><AppIcon icon="mail" iconClass="w-4 h-4" /></template>
+                <template #icon-left><AppIcon icon="mail" iconClass="w-[18px] h-[18px]" /></template>
                 Kirim Ulang Email
             </Button>
         </form>
 
-        <button @click="logout" class="w-full mt-3 text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] uppercase tracking-widest py-3 transition-colors">
+        <button @click="logout" class="w-full h-11 mt-3 text-[13px] leading-5 font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] rounded-full hover:bg-[var(--color-surface-container)] transition-colors">
             Keluar Akun
         </button>
     </GuestLayout>

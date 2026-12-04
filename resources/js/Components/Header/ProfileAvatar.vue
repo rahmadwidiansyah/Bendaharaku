@@ -81,16 +81,15 @@ const handleClick = (event) => {
         @click="handleClick"
     >
         <!--
-            Visual container: 36px, di-center di dalam touch target 44px.
-            overflow-hidden mengurung ripple agar tidak keluar avatar.
+            Visual container: 40px, di-center di dalam touch target 44px.
             Ring aktif saat menu terbuka.
         -->
         <span
-            class="relative w-9 h-9 rounded-full flex items-center justify-center overflow-hidden transition-all duration-150"
+            class="relative w-10 h-10 rounded-full flex items-center justify-center overflow-hidden transition-all duration-150"
             :class="[
                 isOpen
-                    ? 'ring-2 ring-purple-400 ring-offset-2 ring-offset-gray-900'
-                    : 'hover:ring-2 hover:ring-white/20 hover:ring-offset-1 hover:ring-offset-gray-900'
+                    ? 'ring-2 ring-[var(--color-primary)] ring-offset-2 ring-offset-[var(--color-surface-base)]'
+                    : 'hover:ring-2 hover:ring-[var(--color-outline-variant)] hover:ring-offset-1 hover:ring-offset-[var(--color-surface-base)]'
             ]"
         >
             <!-- Avatar -->
@@ -100,13 +99,13 @@ const handleClick = (event) => {
                 :name="user.name ?? 'U'"
                 size="sm"
                 :ring="false"
-                class="w-8 h-8 relative z-10"
+                class="w-10 h-10"
             />
 
             <!-- Placeholder saat user null (loading) -->
             <span
                 v-else
-                class="w-8 h-8 rounded-full bg-gray-800 border-2 border-purple-500/50 animate-pulse relative z-10"
+                class="w-10 h-10 rounded-full bg-[var(--color-surface-container-high)] animate-pulse"
                 aria-hidden="true"
             />
 

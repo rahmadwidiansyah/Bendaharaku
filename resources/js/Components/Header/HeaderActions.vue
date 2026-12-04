@@ -62,11 +62,11 @@ onUnmounted(() => document.removeEventListener('keydown', handleGlobalKey))
         role="toolbar"
         :aria-label="$t('header.actions')"
     >
-        <!-- 🔍 Search button (menggantikan notifikasi) -->
+        <!-- Search button -->
         <button
             type="button"
-            class="relative flex items-center justify-center shrink-0 rounded-2xl
-                   active:scale-90 transition-transform duration-150
+            class="relative flex items-center justify-center shrink-0 rounded-full
+                   active:scale-95 transition-transform duration-150
                    focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]
                    focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-surface-base)]"
             style="width: 44px; height: 44px;"
@@ -74,16 +74,17 @@ onUnmounted(() => document.removeEventListener('keydown', handleGlobalKey))
             @click="openSearch"
         >
             <span
-                class="relative w-9 h-9 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center justify-center overflow-hidden transition-colors duration-150"
-                :class="showSearch ? 'bg-purple-600/20' : ''"
+                class="w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-150"
+                :class="showSearch
+                    ? 'bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)]'
+                    : 'bg-[var(--color-surface-container)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container-high)] hover:text-[var(--color-text-primary)]'"
             >
                 <svg
-                    class="w-[18px] h-[18px] relative z-10 transition-colors"
-                    :class="showSearch ? 'text-purple-300' : 'text-gray-300'"
+                    class="w-[22px] h-[22px]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
-                    stroke-width="2"
+                    stroke-width="1.8"
                     aria-hidden="true"
                 >
                     <circle cx="11" cy="11" r="8" />

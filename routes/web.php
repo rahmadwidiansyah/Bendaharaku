@@ -1,5 +1,13 @@
 <?php
 
+use App\Http\Controllers\Admin\AiLogController as AdminAiLogController;
+use App\Http\Controllers\Admin\AiToolLogController as AdminAiToolLogController;
+use App\Http\Controllers\Admin\AuditLogController as AdminAuditLogController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\SearchController as AdminSearchController;
+use App\Http\Controllers\Admin\SupportController as AdminSupportController;
+use App\Http\Controllers\Admin\SystemController as AdminSystemController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AiAnalyticsController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\Api\V1\BudgetController;
@@ -7,14 +15,6 @@ use App\Http\Controllers\BudgetingController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ChatBotProfileController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\UserController as AdminUserController;
-use App\Http\Controllers\Admin\SupportController as AdminSupportController;
-use App\Http\Controllers\Admin\AiLogController as AdminAiLogController;
-use App\Http\Controllers\Admin\AiToolLogController as AdminAiToolLogController;
-use App\Http\Controllers\Admin\AuditLogController as AdminAuditLogController;
-use App\Http\Controllers\Admin\SearchController as AdminSearchController;
-use App\Http\Controllers\Admin\SystemController as AdminSystemController;
 use App\Http\Controllers\EvidenceController;
 use App\Http\Controllers\EvidenceDebugController;
 use App\Http\Controllers\EvidenceReviewController;
@@ -30,6 +30,7 @@ use App\Http\Controllers\Settings\PrivacyLogController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\WalletController;
 use App\Http\Controllers\WebChatController;
+use App\Services\AI\Assistant\PersonaDefaults;
 use App\Support\ActivityLogger;
 use App\Support\M3ColorScheme;
 use App\Support\SettingsChangeLogger;
@@ -468,7 +469,7 @@ Route::middleware(['auth'])->group(function () {
                 'botAvatar' => $user->bot_avatar
                     ? asset('storage/'.$user->bot_avatar)
                     : null,
-                'botPersona' => \App\Services\AI\Assistant\PersonaDefaults::merge($user->bot_persona),
+                'botPersona' => PersonaDefaults::merge($user->bot_persona),
             ];
 
             return $user->ui_theme === 'm3'
@@ -494,6 +495,7 @@ Route::middleware(['auth'])->group(function () {
         Route::patch('/accounts/{id}', [AiProviderAccountController::class, 'update'])->name('accounts.update');
         Route::delete('/accounts/{id}', [AiProviderAccountController::class, 'destroy'])->name('accounts.destroy');
         Route::post('/accounts/{id}/test', [AiProviderAccountController::class, 'test'])->name('accounts.test');
+        Route::post('/accounts/{id}/reset-health', [AiProviderAccountController::class, 'resetHealth'])->name('accounts.reset-health');
         Route::post('/accounts/{id}/refresh', [AiProviderAccountController::class, 'refresh'])->name('accounts.refresh');
         Route::get('/accounts/{id}/models', [AiProviderAccountController::class, 'models'])->name('accounts.models');
         Route::patch('/accounts/{id}/models/{model}', [AiProviderAccountController::class, 'toggleModel'])->where('model', '[A-Za-z0-9._:-]+')->name('accounts.models.toggle');

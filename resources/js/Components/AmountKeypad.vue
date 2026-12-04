@@ -24,13 +24,13 @@ const keys = [
 </script>
 
 <template>
-    <div class="grid grid-cols-3 gap-y-2 gap-x-4" role="group" aria-label="Keypad input nominal">
+    <div class="grid grid-cols-3 gap-2" role="group" aria-label="Keypad input nominal">
         <button
             v-for="k in keys"
             :key="k"
             type="button"
             :aria-label="k === 'del' ? 'Hapus digit terakhir' : k === '000' ? 'Tambah tiga nol' : `Digit ${k}`"
-            class="h-12 bg-gradient-to-br from-gray-900 to-gray-800 border border-[var(--color-border-default)] transition-colors rounded-xl flex items-center justify-center active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-purple-400"
+            class="h-12 rounded-[10px] bg-[var(--color-surface-container-low)] border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] flex items-center justify-center transition-colors hover:bg-[var(--color-surface-container)] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40"
             @click="$emit('key', k)"
         >
             <!-- Delete icon — backspace keyboard style -->
@@ -44,12 +44,12 @@ const keys = [
 
             <!-- 000 shortcut -->
             <template v-else-if="k === '000'">
-                <span class="text-sm font-bold text-purple-400">000</span>
+                <span class="text-[15px] leading-6 font-semibold text-[var(--color-text-secondary)]">000</span>
             </template>
 
             <!-- Digit biasa -->
             <template v-else>
-                <span class="text-lg font-bold text-gray-500">{{ k }}</span>
+                <span class="text-[20px] leading-7 font-semibold text-[var(--color-text-primary)]">{{ k }}</span>
             </template>
         </button>
     </div>

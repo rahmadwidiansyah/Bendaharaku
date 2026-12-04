@@ -69,7 +69,10 @@ class PromptRendererTest extends TestCase
         $result = $this->renderer->renderSingle($context);
 
         $payload = json_decode($result, true);
-        $this->assertSame('beli bakso 20rb', $payload['text']);
+        $this->assertSame(
+            '<<<USER_DATA>>>'."\n".'beli bakso 20rb'."\n".'<<<END_USER_DATA>>>',
+            $payload['text']
+        );
     }
 
     public function test_render_single_includes_historical_patterns_when_memories_exist(): void

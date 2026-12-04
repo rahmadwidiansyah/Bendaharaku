@@ -103,6 +103,7 @@ const handleError = () => {
         v-else-if="lucideComponent"
         :is="lucideComponent"
         :class="sizeClass"
+        stroke-width="1.8"
         aria-hidden="true"
     />
     <span v-else-if="renderAsText" :class="sizeClass">

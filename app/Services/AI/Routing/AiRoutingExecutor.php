@@ -9,6 +9,7 @@ use App\DTO\AIParseResult;
 use App\DTO\AIParseResultMulti;
 use App\Enums\AiProvider;
 use App\Exceptions\AiProviderException;
+use App\Exceptions\AiRoutingExhaustedException;
 use App\Models\AiModelCatalog;
 use App\Models\AiProviderAccount;
 use App\Models\AiRoutingPreference;
@@ -29,11 +30,31 @@ class AiRoutingExecutor
 {
     public const TOTAL_BUDGET_SECONDS = 70;
 
+    private ProviderConcurrencyGuard $concurrency;
+
     public function __construct(
         private AiProviderFactory $factory,
         private ProviderHealthTracker $health,
         private ModelResolver $resolver,
-    ) {}
+        ?ProviderConcurrencyGuard $concurrency = null,
+    ) {
+        $this->concurrency = $concurrency ?? new ProviderConcurrencyGuard;
+    }
+
+    /**
+     * Akuisisi slot konkurensi per akun untuk satu kandidat (termasuk retry same-pair).
+     * Akun virtual (id=0) selalu lolos; cap RPM proaktif dibaca dari metadata akun.
+     *
+     * @return int|null index slot; null bila akun sibuk / cap RPM tercapai.
+     */
+    private function acquireAccountSlot(AiProviderAccount $account): ?int
+    {
+        if (! $this->concurrency->rpmAllows($account)) {
+            return null;
+        }
+
+        return $this->concurrency->acquire($account, $this->concurrency->concurrencyLimit($account));
+    }
 
     /**
      * Eksekusi parseTransaction lintas kandidat.
@@ -62,7 +83,15 @@ class AiRoutingExecutor
         $maxCalls = $maxAttempts * 2;
 
         if ($candidates === []) {
-            throw new AiProviderException('ai-router', 'Tidak ada kandidat model yang layak (semua akun cooldown/invalid atau terfilter kebijakan).');
+            throw $this->exhausted(
+                'Tidak ada kandidat model yang layak (semua akun cooldown/invalid atau terfilter kebijakan).',
+                $traceId,
+                $attempts,
+                $failures,
+                $resolved['skipped'] ?? [],
+                $started,
+                'no_candidates',
+            );
         }
 
         foreach ($candidates as $index => $candidate) {
@@ -92,6 +121,13 @@ class AiRoutingExecutor
                 break;
             }
 
+            $slot = $this->acquireAccountSlot($account);
+            if ($slot === null) {
+                $attempts[] = $this->attemptRecord($provider, $account, $modelId, 0, 'CONCURRENCY', 'Akun sibuk (konkurensi penuh / cap RPM) — dicoba kandidat lain.', $index);
+                $skippedAccounts[$account->id] = true;
+
+                continue;
+            }
             $tried++;
             $accountCoolingDown = false;
             // Percobaan pertama + maksimal 1 retry same-pair untuk retryable.
@@ -100,6 +136,7 @@ class AiRoutingExecutor
             $attemptNo = 0;
             while (true) {
                 if ($calls >= $maxCalls || (microtime(true) - $started) > self::TOTAL_BUDGET_SECONDS) {
+                    $this->concurrency->release($account, $slot);
                     break 2;
                 }
                 $calls++;
@@ -111,7 +148,7 @@ class AiRoutingExecutor
                     $latency = (int) round((microtime(true) - $t0) * 1000);
                     $attempts[] = $this->attemptRecord($provider, $account, $modelId, $latency, 'OK', null, $index, $attemptNo);
                     if ($account->id > 0) {
-                        $this->health->recordSuccess($account->fresh(), $catalog?->exists ? $catalog->fresh() : null);
+                        $this->health->recordSuccess($account->fresh(), $catalog?->exists ? $catalog->fresh() : null, $latency);
                     }
                     $routingMeta = [
                         'trace_id' => $traceId,
@@ -122,15 +159,19 @@ class AiRoutingExecutor
                         'selection_method' => $candidate['source'] ?? 'unknown',
                         'resolver_method' => $resolved['method'] ?? 'unknown',
                         'attempt_count' => $calls,
-                        'fallback_from' => $index > 0 ? ($candidates[$index - 1]['provider']->value.'/'.$candidates[$index - 1]['model_id']) : null,
+                        'fallback_from' => isset($failures[count($failures) - 1])
+                            ? ($failures[count($failures) - 1]['provider'].'/'.$failures[count($failures) - 1]['model'])
+                            : null,
                         'fallback_to' => $provider->value.'/'.$modelId,
-                        'fallback_reason' => $index > 0 ? ($failures[count($failures) - 1]['category'] ?? null) : null,
+                        'fallback_reason' => $failures !== [] ? ($failures[count($failures) - 1]['category'] ?? null) : null,
                         'latency_ms' => (int) round((microtime(true) - $started) * 1000),
                         'attempts' => $attempts,
                         'failures' => $failures,
                         'skipped' => $resolved['skipped'] ?? [],
                         'final_status' => 'success',
                     ];
+
+                    $this->concurrency->release($account, $slot);
 
                     return ['result' => $result, 'routing' => $routingMeta];
                 } catch (\Throwable $e) {
@@ -162,7 +203,16 @@ class AiRoutingExecutor
 
                     if ($action === AiErrorClassifier::ACTION_PERMANENT) {
                         // Request invalid: hentikan semua, jangan habiskan kandidat.
-                        throw new AiProviderException($provider->value, $classified['safe_message'].' (tidak dicoba ke kandidat lain).');
+                        $this->concurrency->release($account, $slot);
+                        throw $this->exhausted(
+                            $classified['safe_message'].' (tidak dicoba ke kandidat lain).',
+                            $traceId,
+                            $attempts,
+                            $failures,
+                            $resolved['skipped'] ?? [],
+                            $started,
+                            'permanent',
+                        );
                     }
                     if ($action === AiErrorClassifier::ACTION_NEXT_PROVIDER) {
                         $skippedProviders[$provider->value] = true;
@@ -184,6 +234,7 @@ class AiRoutingExecutor
                 }
             }
 
+            $this->concurrency->release($account, $slot);
             if ($accountCoolingDown) {
                 $skippedAccounts[$account->id] = true;
             }
@@ -192,7 +243,14 @@ class AiRoutingExecutor
         $summary = implode('; ', array_map(fn ($f) => ($f['provider'] ?? '?').'/'.($f['model'] ?? '?').':'.$f['category'], array_slice($failures, 0, 5)));
         Log::error('AI routing: exhausted', ['trace_id' => $traceId, 'user_id' => $user->id, 'attempts' => $calls, 'failures' => $failures]);
 
-        throw new AiProviderException('ai-router', 'Semua kandidat AI gagal ('.$calls.' percobaan'.($summary !== '' ? ': '.$summary : '').').');
+        throw $this->exhausted(
+            'Semua kandidat AI gagal ('.$calls.' percobaan'.($summary !== '' ? ': '.$summary : '').').',
+            $traceId,
+            $attempts,
+            $failures,
+            $resolved['skipped'] ?? [],
+            $started,
+        );
     }
 
     /**
@@ -222,7 +280,15 @@ class AiRoutingExecutor
         $maxCalls = $maxAttempts * 2;
 
         if ($candidates === []) {
-            throw new AiProviderException('ai-router', 'Tidak ada kandidat model yang layak untuk multi-transaksi.');
+            throw $this->exhausted(
+                'Tidak ada kandidat model yang layak untuk multi-transaksi.',
+                $traceId,
+                $attempts,
+                $failures,
+                $resolved['skipped'] ?? [],
+                $started,
+                'no_candidates',
+            );
         }
 
         foreach ($candidates as $index => $candidate) {
@@ -237,12 +303,20 @@ class AiRoutingExecutor
             if ($tried >= $maxAttempts || (microtime(true) - $started) > self::TOTAL_BUDGET_SECONDS) {
                 break;
             }
+            $slot = $this->acquireAccountSlot($account);
+            if ($slot === null) {
+                $attempts[] = $this->attemptRecord($provider, $account, $modelId, 0, 'CONCURRENCY', 'Akun sibuk (konkurensi penuh / cap RPM) — dicoba kandidat lain.', $index);
+                $skippedAccounts[$account->id] = true;
+
+                continue;
+            }
             $tried++;
             $accountCoolingDown = false;
             $retriesLeft = 1;
             $attemptNo = 0;
             while (true) {
                 if ($calls >= $maxCalls || (microtime(true) - $started) > self::TOTAL_BUDGET_SECONDS) {
+                    $this->concurrency->release($account, $slot);
                     break 2;
                 }
                 $calls++;
@@ -253,8 +327,10 @@ class AiRoutingExecutor
                     $latency = (int) round((microtime(true) - $t0) * 1000);
                     $attempts[] = $this->attemptRecord($provider, $account, $modelId, $latency, 'OK', null, $index, $attemptNo);
                     if ($account->id > 0) {
-                        $this->health->recordSuccess($account->fresh(), $catalog?->exists ? $catalog->fresh() : null);
+                        $this->health->recordSuccess($account->fresh(), $catalog?->exists ? $catalog->fresh() : null, $latency);
                     }
+
+                    $this->concurrency->release($account, $slot);
 
                     return ['result' => $result, 'routing' => [
                         'trace_id' => $traceId,
@@ -265,9 +341,11 @@ class AiRoutingExecutor
                         'selection_method' => $candidate['source'] ?? 'unknown',
                         'resolver_method' => $resolved['method'] ?? 'unknown',
                         'attempt_count' => $calls,
-                        'fallback_from' => $index > 0 ? ($candidates[$index - 1]['provider']->value.'/'.$candidates[$index - 1]['model_id']) : null,
+                        'fallback_from' => isset($failures[count($failures) - 1])
+                            ? ($failures[count($failures) - 1]['provider'].'/'.$failures[count($failures) - 1]['model'])
+                            : null,
                         'fallback_to' => $provider->value.'/'.$modelId,
-                        'fallback_reason' => $index > 0 ? ($failures[count($failures) - 1]['category'] ?? null) : null,
+                        'fallback_reason' => $failures !== [] ? ($failures[count($failures) - 1]['category'] ?? null) : null,
                         'latency_ms' => (int) round((microtime(true) - $started) * 1000),
                         'attempts' => $attempts,
                         'failures' => $failures,
@@ -287,7 +365,16 @@ class AiRoutingExecutor
                         }
                     }
                     if ($classified['action'] === AiErrorClassifier::ACTION_PERMANENT) {
-                        throw new AiProviderException($provider->value, $classified['safe_message'].' (tidak dicoba ke kandidat lain).');
+                        $this->concurrency->release($account, $slot);
+                        throw $this->exhausted(
+                            $classified['safe_message'].' (tidak dicoba ke kandidat lain).',
+                            $traceId,
+                            $attempts,
+                            $failures,
+                            $resolved['skipped'] ?? [],
+                            $started,
+                            'permanent',
+                        );
                     }
                     if ($classified['action'] === AiErrorClassifier::ACTION_NEXT_PROVIDER) {
                         $skippedProviders[$provider->value] = true;
@@ -307,11 +394,19 @@ class AiRoutingExecutor
                 }
             }
 
+            $this->concurrency->release($account, $slot);
             if ($accountCoolingDown) {
                 $skippedAccounts[$account->id] = true;
             }
         }
-        throw new AiProviderException('ai-router', 'Semua kandidat multi-transaksi gagal ('.$calls.' percobaan).');
+        throw $this->exhausted(
+            'Semua kandidat multi-transaksi gagal ('.$calls.' percobaan).',
+            $traceId,
+            $attempts,
+            $failures,
+            $resolved['skipped'] ?? [],
+            $started,
+        );
     }
 
     /**
@@ -337,7 +432,15 @@ class AiRoutingExecutor
         $sleepFn ??= fn (float $s) => usleep((int) round($s * 1_000_000));
 
         if ($candidates === []) {
-            throw new AiProviderException('ai-router', 'Tidak ada kandidat model yang layak.');
+            throw $this->exhausted(
+                'Tidak ada kandidat model yang layak.',
+                $traceId,
+                $attempts,
+                $failures,
+                $resolved['skipped'] ?? [],
+                $started,
+                'no_candidates',
+            );
         }
 
         foreach ($candidates as $index => $candidate) {
@@ -350,12 +453,20 @@ class AiRoutingExecutor
             if ($tried >= $maxAttempts || (microtime(true) - $started) > self::TOTAL_BUDGET_SECONDS) {
                 break;
             }
+            $slot = $this->acquireAccountSlot($account);
+            if ($slot === null) {
+                $attempts[] = $this->attemptRecord($provider, $account, $modelId, 0, 'CONCURRENCY', 'Akun sibuk (konkurensi penuh / cap RPM) — dicoba kandidat lain.', $index);
+                $skippedAccounts[$account->id] = true;
+
+                continue;
+            }
             $tried++;
             $accountCoolingDown = false;
             $retriesLeft = 1;
             $attemptNo = 0;
             while (true) {
                 if ($calls >= $maxCalls || (microtime(true) - $started) > self::TOTAL_BUDGET_SECONDS) {
+                    $this->concurrency->release($account, $slot);
                     break 2;
                 }
                 $calls++;
@@ -368,6 +479,8 @@ class AiRoutingExecutor
                     if ($account->id > 0) {
                         $this->health->recordSuccess($account->fresh(), null);
                     }
+
+                    $this->concurrency->release($account, $slot);
 
                     return ['text' => $text, 'routing' => [
                         'trace_id' => $traceId,
@@ -393,7 +506,16 @@ class AiRoutingExecutor
                         }
                     }
                     if ($classified['action'] === AiErrorClassifier::ACTION_PERMANENT) {
-                        throw new AiProviderException($provider->value, $classified['safe_message']);
+                        $this->concurrency->release($account, $slot);
+                        throw $this->exhausted(
+                            $classified['safe_message'],
+                            $traceId,
+                            $attempts,
+                            $failures,
+                            $resolved['skipped'] ?? [],
+                            $started,
+                            'permanent',
+                        );
                     }
                     if ($classified['action'] === AiErrorClassifier::ACTION_NEXT_PROVIDER) {
                         $skippedProviders[$provider->value] = true;
@@ -413,11 +535,19 @@ class AiRoutingExecutor
                 }
             }
 
+            $this->concurrency->release($account, $slot);
             if ($accountCoolingDown) {
                 $skippedAccounts[$account->id] = true;
             }
         }
-        throw new AiProviderException('ai-router', 'Semua kandidat generateText gagal ('.$calls.' percobaan).');
+        throw $this->exhausted(
+            'Semua kandidat generateText gagal ('.$calls.' percobaan).',
+            $traceId,
+            $attempts,
+            $failures,
+            $resolved['skipped'] ?? [],
+            $started,
+        );
     }
 
     /**
@@ -451,7 +581,15 @@ class AiRoutingExecutor
         $maxCalls = $maxAttempts * 2;
 
         if ($candidates === []) {
-            throw new AiProviderException('ai-router', 'Tidak ada kandidat model yang mendukung tool-calling.');
+            throw $this->exhausted(
+                'Tidak ada kandidat model yang mendukung tool-calling.',
+                $traceId,
+                $attempts,
+                $failures,
+                $resolved['skipped'] ?? [],
+                $started,
+                'no_candidates',
+            );
         }
 
         foreach ($candidates as $index => $candidate) {
@@ -471,6 +609,13 @@ class AiRoutingExecutor
                 break;
             }
 
+            $slot = $this->acquireAccountSlot($account);
+            if ($slot === null) {
+                $attempts[] = $this->attemptRecord($provider, $account, $modelId, 0, 'CONCURRENCY', 'Akun sibuk (konkurensi penuh / cap RPM) — dicoba kandidat lain.', $index);
+                $skippedAccounts[$account->id] = true;
+
+                continue;
+            }
             $tried++;
             $accountCoolingDown = false;
             $retriesLeft = 1;
@@ -478,6 +623,7 @@ class AiRoutingExecutor
 
             while (true) {
                 if ($calls >= $maxCalls || (microtime(true) - $started) > self::TOTAL_BUDGET_SECONDS) {
+                    $this->concurrency->release($account, $slot);
                     break 2;
                 }
                 $calls++;
@@ -489,8 +635,10 @@ class AiRoutingExecutor
                     $latency = (int) round((microtime(true) - $t0) * 1000);
                     $attempts[] = $this->attemptRecord($provider, $account, $modelId, $latency, 'OK', null, $index, $attemptNo);
                     if ($account->id > 0) {
-                        $this->health->recordSuccess($account->fresh(), $catalog?->exists ? $catalog->fresh() : null);
+                        $this->health->recordSuccess($account->fresh(), $catalog?->exists ? $catalog->fresh() : null, $latency);
                     }
+
+                    $this->concurrency->release($account, $slot);
 
                     return ['turn' => $turn, 'routing' => [
                         'trace_id' => $traceId,
@@ -518,7 +666,16 @@ class AiRoutingExecutor
                     }
 
                     if ($classified['action'] === AiErrorClassifier::ACTION_PERMANENT) {
-                        throw new AiProviderException($provider->value, $classified['safe_message']);
+                        $this->concurrency->release($account, $slot);
+                        throw $this->exhausted(
+                            $classified['safe_message'],
+                            $traceId,
+                            $attempts,
+                            $failures,
+                            $resolved['skipped'] ?? [],
+                            $started,
+                            'permanent',
+                        );
                     }
                     if ($classified['action'] === AiErrorClassifier::ACTION_NEXT_PROVIDER) {
                         $skippedProviders[$provider->value] = true;
@@ -538,12 +695,43 @@ class AiRoutingExecutor
                 }
             }
 
+            $this->concurrency->release($account, $slot);
             if ($accountCoolingDown) {
                 $skippedAccounts[$account->id] = true;
             }
         }
 
-        throw new AiProviderException('ai-router', 'Semua kandidat agent gagal ('.$calls.' percobaan).');
+        throw $this->exhausted(
+            'Semua kandidat agent gagal ('.$calls.' percobaan).',
+            $traceId,
+            $attempts,
+            $failures,
+            $resolved['skipped'] ?? [],
+            $started,
+        );
+    }
+
+    private function exhausted(
+        string $message,
+        string $traceId,
+        array $attempts,
+        array $failures,
+        array $skipped,
+        float $started,
+        string $finalStatus = 'failed',
+    ): AiRoutingExhaustedException {
+        $lastFailure = $failures !== [] ? $failures[array_key_last($failures)] : [];
+
+        return new AiRoutingExhaustedException('ai-router', $message, [
+            'trace_id' => $traceId,
+            'attempts' => $attempts,
+            'failures' => $failures,
+            'skipped' => $skipped,
+            'fallback_from' => $lastFailure !== [] ? ($lastFailure['provider'].'/'.$lastFailure['model']) : null,
+            'fallback_reason' => $lastFailure['category'] ?? $finalStatus,
+            'latency_ms' => (int) round((microtime(true) - $started) * 1000),
+            'final_status' => $finalStatus,
+        ]);
     }
 
     private function backoffSeconds(int $attemptNo, ?float $retryAfter): float

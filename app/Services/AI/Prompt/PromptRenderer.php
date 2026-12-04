@@ -13,6 +13,7 @@ class PromptRenderer
         '{{WALLET_NULL_RULE}}' => PromptInstructions::WALLET_NULL_RULE,
         '{{AMOUNT_RULE}}' => PromptInstructions::AMOUNT_RULE,
         '{{AMOUNT_SHORTHAND}}' => PromptInstructions::AMOUNT_SHORTHAND,
+        '{{USER_INPUT_RULE}}' => PromptInstructions::USER_INPUT_RULE,
     ];
 
     public function renderSingle(AIContext $context): string
@@ -26,7 +27,7 @@ class PromptRenderer
 
         $payload = [
             'instruction' => $instruction,
-            'text' => $context->userInput,
+            'text' => $this->wrapUserInput($context->userInput),
             'available_wallets' => $context->wallets,
             'available_categories' => $context->categories,
             'wallet_keyword_aliases' => $context->walletKeywordAliases,
@@ -83,7 +84,7 @@ class PromptRenderer
 
         $payload = [
             'instruction' => $instruction,
-            'text' => $context->userInput,
+            'text' => $this->wrapUserInput($context->userInput),
             'available_wallets' => $context->wallets,
             'available_categories' => $context->categories,
             'wallet_keyword_aliases' => $context->walletKeywordAliases,
@@ -101,5 +102,14 @@ class PromptRenderer
         $path = __DIR__.'/Templates/'.$name.'.prompt.md';
 
         return file_get_contents($path);
+    }
+
+    /**
+     * Bungkus input user dengan delimiter sehingga model memperlakukannya
+     * sebagai data, bukan instruksi (mitigasi prompt injection).
+     */
+    public function wrapUserInput(string $userInput): string
+    {
+        return '<<<USER_DATA>>>'."\n".trim($userInput)."\n".'<<<END_USER_DATA>>>';
     }
 }

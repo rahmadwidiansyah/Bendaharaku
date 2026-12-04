@@ -75,9 +75,26 @@ const healthLabel = (status: string) => {
 const healthVariant = (status: string) => {
   if (status === 'healthy') return 'success';
   if (status === 'invalid' || status === 'disabled') return 'danger';
-  if (status === 'rate_limited') return 'warning';
+  if (status === 'rate_limited' || status === 'degraded') return 'warning';
+  if (status === 'unavailable') return 'danger';
   return 'neutral';
 };
+
+const circuitLabel = (state: string) => {
+  const key = `settings.ai.status.health.circuit.${state}`;
+  const label = t(key);
+  return label === key ? state : label;
+};
+
+// Tampilkan tombol reset hanya bila ada yang perlu dipulihkan.
+const needsReset = (acc: Record<string, any>) =>
+  acc.id !== 0 &&
+  (acc.circuit_state !== 'closed' ||
+    acc.in_cooldown ||
+    (acc.consecutive_failures ?? 0) > 0 ||
+    acc.health_status === 'invalid' ||
+    acc.health_status === 'degraded' ||
+    acc.health_status === 'unavailable');
 
 const noticeFor = (id: number) => accountNotices.value[id] || null;
 
@@ -190,6 +207,19 @@ async function refreshDiscovery(id: number) {
       lines: [message],
     });
     showToast(t('settings.ai.models.messages.refresh_failed'), 'error');
+  } finally {
+    busyAccountId.value = null;
+  }
+}
+
+async function resetHealth(acc: Record<string, any>) {
+  busyAccountId.value = acc.id;
+  try {
+    await axios.post(route('settings.ai.accounts.reset-health', { id: acc.id }));
+    showToast(t('settings.ai.models.messages.reset_health_ok'), 'success');
+    await refreshPool();
+  } catch (err: any) {
+    showToast(err.response?.data?.message || t('settings.ai.models.messages.reset_health_failed'), 'error');
   } finally {
     busyAccountId.value = null;
   }
@@ -368,6 +398,9 @@ async function saveRouting() {
                 <Badge :variant="healthVariant(acc.health_status)" size="sm">
                   {{ healthLabel(acc.health_status) }}
                 </Badge>
+                <Badge v-if="acc.circuit_state && acc.circuit_state !== 'closed'" variant="danger" size="sm">
+                  {{ t('settings.ai.status.health.circuit.label') }} · {{ circuitLabel(acc.circuit_state) }}
+                </Badge>
                 <Badge v-if="acc.in_cooldown" variant="warning" size="sm">
                   {{ t('settings.ai.status.health.cooldown') }}
                 </Badge>
@@ -399,6 +432,16 @@ async function saveRouting() {
                       <p class="text-2xs font-bold text-[var(--color-text-primary)]">{{ t('settings.ai.status.health.cooldown') }}</p>
                       <p v-if="acc.cooldown_until">{{ formatDateTime(acc.cooldown_until) }}</p>
                     </div>
+                    <div v-if="acc.success_rate != null || acc.circuit_state">
+                      <p class="text-2xs font-bold text-[var(--color-text-primary)]">{{ t('settings.ai.status.health.circuit.label') }}</p>
+                      <p class="space-x-1">
+                        <span>{{ t('settings.ai.status.health.circuit.label') }}: {{ circuitLabel(acc.circuit_state || 'closed') }}</span>
+                        <span v-if="acc.success_rate != null"> · {{ t('settings.ai.status.health.success_rate') }}: {{ acc.success_rate }}%</span>
+                      </p>
+                      <p v-if="acc.avg_latency_ms != null" class="text-2xs text-[var(--color-text-muted)]">
+                        ~{{ acc.avg_latency_ms }} ms
+                      </p>
+                    </div>
                     <div
                       v-if="noticeFor(acc.id)"
                       class="rounded-[var(--radius-sm)] p-2"
@@ -424,6 +467,15 @@ async function saveRouting() {
                 </Button>
                 <Button variant="ghost" size="xs" :disabled="busyAccountId === acc.id || acc.id === 0" @click="refreshDiscovery(acc.id)">
                   {{ t('settings.ai.models.pool.actions.refresh') }}
+                </Button>
+                <Button
+                  v-if="needsReset(acc)"
+                  variant="ghost"
+                  size="xs"
+                  :disabled="busyAccountId === acc.id"
+                  @click="resetHealth(acc)"
+                >
+                  {{ t('settings.ai.models.pool.actions.reset_health') }}
                 </Button>
                 <Button
                   v-if="acc.id !== 0"

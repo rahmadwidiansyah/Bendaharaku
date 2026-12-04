@@ -14,15 +14,17 @@ const submit = () => form.post(route('password.email'));
 <template>
     <GuestLayout title="Lupa Password">
         <template #header>
-            <h1 class="text-2xl font-bold tracking-tight text-[var(--color-text-primary)]">Lupa Password?</h1>
-            <p class="text-xs font-medium text-[var(--color-text-secondary)] mt-1.5">Kami bantu meresetnya</p>
+            <div class="mt-4">
+                <h1 class="text-[24px] leading-8 font-bold tracking-tight text-[var(--color-text-primary)]">Lupa Password?</h1>
+                <p class="text-[12px] leading-4 text-[var(--color-text-secondary)] mt-1">Kami bantu meresetnya</p>
+            </div>
         </template>
 
-        <p class="text-xs text-[var(--color-text-secondary)] text-center mb-6 leading-relaxed">
+        <p class="text-[14px] leading-5 text-[var(--color-text-secondary)] mb-5">
             Masukkan email Anda, kami akan mengirim tautan reset password.
         </p>
 
-        <div v-if="status" role="alert" class="mb-5 p-3 rounded-xl bg-[var(--color-income-bg)] text-[var(--color-income-text)] border border-[var(--color-income-border)] text-xs font-medium text-center">
+        <div v-if="status" role="alert" class="mb-5 px-4 py-3 rounded-[12px] bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] text-[13px] leading-5">
             {{ status }}
         </div>
 
@@ -30,15 +32,15 @@ const submit = () => form.post(route('password.email'));
             <div>
                 <FormLabel for="forgot-email" required>Email</FormLabel>
                 <TextInput id="forgot-email" v-model="form.email" type="email" placeholder="email@contoh.com" :error="form.errors.email" required autofocus autocomplete="email">
-                    <template #icon-left><AppIcon icon="mail" iconClass="w-4 h-4" /></template>
+                    <template #icon-left><AppIcon icon="mail" iconClass="w-5 h-5" /></template>
                 </TextInput>
             </div>
-            <Button type="submit" variant="primary" size="lg" fullWidth :loading="form.processing" class="mt-2">Kirim Link Reset</Button>
+            <Button type="submit" variant="primary" size="lg" fullWidth :loading="form.processing" class="!mt-6">Kirim Link Reset</Button>
         </form>
 
-        <p class="text-center text-xs text-[var(--color-text-muted)] mt-6">
-            Ingat password?
-            <Link :href="route('login')" class="font-semibold text-[var(--color-brand)] hover:text-[var(--color-brand-hover)]">Masuk di sini</Link>
-        </p>
+        <div class="flex items-center justify-center gap-1 min-h-[44px] mt-4 text-[12px] leading-4 text-[var(--color-text-secondary)]">
+            <span>Ingat password?</span>
+            <Link :href="route('login')" class="font-semibold text-[var(--color-primary)] hover:underline underline-offset-2">Masuk</Link>
+        </div>
     </GuestLayout>
 </template>

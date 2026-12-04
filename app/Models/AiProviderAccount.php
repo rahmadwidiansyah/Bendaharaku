@@ -29,6 +29,13 @@ class AiProviderAccount extends Model
         'cooldown_until',
         'health_status',
         'metadata',
+        'success_count',
+        'failure_count',
+        'last_success_at',
+        'last_failure_at',
+        'avg_latency_ms',
+        'circuit_state',
+        'circuit_opened_at',
     ];
 
     protected function casts(): array
@@ -44,6 +51,13 @@ class AiProviderAccount extends Model
             'consecutive_failures' => 'integer',
             'cooldown_until' => 'datetime',
             'metadata' => 'array',
+            'success_count' => 'integer',
+            'failure_count' => 'integer',
+            'last_success_at' => 'datetime',
+            'last_failure_at' => 'datetime',
+            'avg_latency_ms' => 'integer',
+            'circuit_state' => 'string',
+            'circuit_opened_at' => 'datetime',
         ];
     }
 
@@ -79,6 +93,22 @@ class AiProviderAccount extends Model
         return $this->cooldown_until !== null && $this->cooldown_until->isFuture();
     }
 
+    /** Rasio sukses dari total percobaan tercatat; null bila belum ada data. */
+    public function successRate(): ?float
+    {
+        $total = (int) $this->success_count + (int) $this->failure_count;
+        if ($total === 0) {
+            return null;
+        }
+
+        return round(((int) $this->success_count / $total) * 100, 1);
+    }
+
+    public function circuitState(): string
+    {
+        return (string) ($this->circuit_state ?? 'closed');
+    }
+
     /** Representasi aman untuk frontend/API (tanpa secret). */
     public function toSafeArray(): array
     {
@@ -101,6 +131,12 @@ class AiProviderAccount extends Model
             'consecutive_failures' => (int) $this->consecutive_failures,
             'cooldown_until' => $this->cooldown_until?->toIso8601String(),
             'in_cooldown' => $this->isInCooldown(),
+            'circuit_state' => $this->circuitState(),
+            'success_count' => (int) $this->success_count,
+            'failure_count' => (int) $this->failure_count,
+            'success_rate' => $this->successRate(),
+            'avg_latency_ms' => $this->avg_latency_ms,
+            'last_success_at' => $this->last_success_at?->toIso8601String(),
             'model_count' => $this->relationLoaded('models') ? $this->models->count() : $this->models()->count(),
         ];
     }

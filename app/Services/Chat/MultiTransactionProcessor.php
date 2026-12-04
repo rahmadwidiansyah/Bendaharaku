@@ -17,15 +17,16 @@ use App\Enums\TransactionSource;
 use App\Enums\WalletSide;
 use App\Exceptions\AiConfigurationException;
 use App\Exceptions\AiProviderException;
+use App\Exceptions\AiRoutingExhaustedException;
 use App\Exceptions\CategoryNotFoundException;
 use App\Exceptions\WalletNotFoundException;
 use App\Models\AiRoutingPreference;
-use App\Models\AiUsageLog;
 use App\Models\TransactionDraft;
 use App\Models\User;
 use App\Services\AI\AiFallbackActivityLogger;
 use App\Services\AI\AiParseLogService;
 use App\Services\AI\AiProviderFactory;
+use App\Services\AI\AiUsageLogger;
 use App\Services\AI\Routing\AiRoutingExecutor;
 use App\Services\AI\TransactionResolver;
 use App\Services\Wallet\WalletResolutionService;
@@ -75,8 +76,6 @@ class MultiTransactionProcessor
             }, $routingPref);
             $multiResult = $out['result'];
             $multiRouting = $out['routing'];
-            $preferenceProvider = $multiRouting['selected_provider'] ?? $multiResult->provider;
-            $preferenceModel = $multiRouting['selected_model'] ?? $multiResult->model;
         } catch (AiConfigurationException $e) {
             if (! $options->allowSingleFallback) {
                 return [
@@ -93,6 +92,10 @@ class MultiTransactionProcessor
             // Ini menyamakan semantik single vs multi untuk chat. Caller yang butuh semantik ketat
             // (Evidence grouping) menonaktifkan fallback ini agar tidak salah mengubah multi → single.
             Log::warning('MultiTx: pool exhausted', ['user_id' => $user->id, 'allow_single_fallback' => $options->allowSingleFallback, 'error' => $e->getMessage()]);
+
+            if ($e instanceof AiRoutingExhaustedException && ! $options->allowSingleFallback) {
+                $this->parseLogService->createFailureLog($user, $text, $e);
+            }
 
             if (! $options->allowSingleFallback) {
                 return $this->poolExhaustedResult();
@@ -126,22 +129,7 @@ class MultiTransactionProcessor
         }
 
         $usage = $multiResult->usage;
-        $totalTokens = (int) ($usage['total'] ?? 0);
-
-        if ($totalTokens > 0) {
-            AiUsageLog::create([
-                'user_id' => $user->id,
-                'provider' => $preferenceProvider ?? $multiResult->provider,
-                'model' => $preferenceModel ?? $multiResult->model,
-                'account_id' => ($multiRouting['selected_account_id'] ?? 0) > 0 ? $multiRouting['selected_account_id'] : null,
-                'trace_id' => $multiRouting['trace_id'] ?? null,
-                'attempt_count' => $multiRouting['attempt_count'] ?? 1,
-                'selection_method' => $multiRouting['selection_method'] ?? null,
-                'prompt_tokens' => $usage['prompt'] ?? 0,
-                'completion_tokens' => $usage['completion'] ?? 0,
-                'total_tokens' => $totalTokens,
-            ]);
-        }
+        app(AiUsageLogger::class)->log($user, $multiRouting, $usage);
 
         $autoClear = strtoupper($source) !== 'WEB';
         $results = [];

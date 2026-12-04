@@ -88,7 +88,7 @@ class ModelResolver
             $before = count($result['candidates']);
             $result['candidates'] = array_values(array_filter(
                 $result['candidates'],
-                fn ($candidate) => $this->modelSupportsTools((string) $candidate['model_id'])
+                fn ($candidate) => $this->modelSupportsTools($candidate['model'], (string) $candidate['model_id'])
             ));
 
             if (count($result['candidates']) < $before) {
@@ -126,21 +126,19 @@ class ModelResolver
     }
 
     /**
-     * Heuristik model non-chat / varian lama yang tidak aman diasumsikan
-     * mendukung function calling. Dokumentasi terbuka: daftar ini bisa
-     * diperluas saat discovery menyediakan capability flag eksplisit.
+     * Capability tool calling per model. Flag eksplisit dari katalog
+     * (diisi discovery) menang; baris pra-discovery / model seed memakai
+     * heuristik nama sebagai fallback.
+     *
+     * @param  AiModelCatalog|string  $model  entri katalog atau model seed (string)
      */
-    private function modelSupportsTools(string $modelId): bool
+    private function modelSupportsTools(AiModelCatalog|string $model, string $modelId): bool
     {
-        $lower = strtolower($modelId);
-
-        foreach (['embedding', 'whisper', 'tts', 'dall-e', 'moderation', 'image'] as $needle) {
-            if (str_contains($lower, $needle)) {
-                return false;
-            }
+        if ($model instanceof AiModelCatalog && $model->supports_tools !== null) {
+            return (bool) $model->supports_tools;
         }
 
-        return ! (bool) preg_match('/flash-lite|flash-8b|gemini-1\.0/', $lower);
+        return ModelNormalizer::supportsToolsByName($modelId);
     }
 
     private function resolveManual($usableAccounts, AiRoutingPreference $routing, array $providerPriority, string $freePolicy, bool $allowPaid, int $maxCandidates): array
@@ -317,6 +315,11 @@ class ModelResolver
             return $b['score'] <=> $a['score'];
         });
 
+        // Kuinta per akun: cegah satu akun mendominasi seluruh kandidat.
+        // $rows sudah terurut skor menurun, jadi yang dipotong selalu yang terendah per akun.
+        $maxPerAccount = max(1, (int) config('bendaharaku.ai.routing.max_candidates_per_account', 4));
+        $rows = $this->capPerAccount($rows, $maxPerAccount);
+
         // Sebar kandidat lintas akun: akun terbaik tetap pertama, lalu model terbaik akun berikutnya.
         // Ini mencegah satu akun menghabiskan seluruh max_attempts saat provider-nya sedang down.
         $candidates = $this->interleaveByAccount($rows); // ekspansi penuh; executor batasi via max_attempts.
@@ -465,6 +468,29 @@ class ModelResolver
     private function inferGeneration(AiModelCatalog $catalog): string
     {
         return ModelNormalizer::parseGeneration($catalog->model_id);
+    }
+
+    /**
+     * Batasi jumlah kandidat per akun (rows sudah terurut skor menurun,
+     * jadi potongan selalu berasal dari model terendah akun tsb).
+     *
+     * @param  list<array{account:AiProviderAccount, model_id:string}>  $rows
+     * @return list<array{account:AiProviderAccount, model_id:string}>
+     */
+    private function capPerAccount(array $rows, int $maxPerAccount): array
+    {
+        $counts = [];
+        $capped = [];
+        foreach ($rows as $row) {
+            $accountId = (int) $row['account']->id;
+            $counts[$accountId] = ($counts[$accountId] ?? 0) + 1;
+            if ($counts[$accountId] > $maxPerAccount) {
+                continue;
+            }
+            $capped[] = $row;
+        }
+
+        return $capped;
     }
 
     /** Akun virtual read-only dari .env agar instalasi lama tetap jalan tanpa migrasi manual. */

@@ -30,11 +30,13 @@ const submit = () => {
 <template>
     <GuestLayout title="Masuk">
         <template #header>
-            <h1 class="text-2xl font-bold tracking-tight text-[var(--color-text-primary)]">Masuk</h1>
-            <p class="text-xs font-medium text-[var(--color-text-secondary)] mt-1.5">Masuk untuk melanjutkan</p>
+            <div class="mt-4">
+                <h1 class="text-[24px] leading-8 font-bold tracking-tight text-[var(--color-text-primary)]">Masuk</h1>
+                <p class="text-[12px] leading-4 text-[var(--color-text-secondary)] mt-1">Masuk untuk melanjutkan</p>
+            </div>
         </template>
 
-        <div v-if="status" role="alert" class="mb-5 p-3 rounded-xl bg-[var(--color-income-bg)] text-[var(--color-income-text)] border border-[var(--color-income-border)] text-xs font-medium">
+        <div v-if="status" role="alert" class="mb-5 px-4 py-3 rounded-[12px] bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] text-[13px] leading-5">
             {{ status }}
         </div>
 
@@ -53,7 +55,7 @@ const submit = () => {
                     enterkeyhint="next"
                 >
                     <template #icon-left>
-                        <AppIcon icon="mail" iconClass="w-4 h-4" />
+                        <AppIcon icon="mail" iconClass="w-5 h-5" />
                     </template>
                 </TextInput>
             </div>
@@ -71,44 +73,45 @@ const submit = () => {
                     enterkeyhint="done"
                 >
                     <template #icon-left>
-                        <AppIcon icon="lock" iconClass="w-4 h-4" />
+                        <AppIcon icon="lock" iconClass="w-5 h-5" />
                     </template>
                     <template #icon-right>
-                        <button type="button" @click="showPassword = !showPassword" class="text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)] transition-colors p-1 -mr-1" :aria-label="showPassword ? 'Sembunyikan password' : 'Tampilkan password'" tabindex="-1">
-                            <AppIcon :icon="showPassword ? 'eye-off' : 'eye'" iconClass="w-4 h-4" />
+                        <button type="button" @click="showPassword = !showPassword" class="flex items-center justify-center w-8 h-8 rounded-full text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors" :aria-label="showPassword ? 'Sembunyikan password' : 'Tampilkan password'" tabindex="-1">
+                            <AppIcon :icon="showPassword ? 'eye-off' : 'eye'" iconClass="w-5 h-5" />
                         </button>
                     </template>
                 </TextInput>
             </div>
 
-            <div class="flex items-center justify-between px-1 pt-1">
-                <label for="login-remember" class="flex items-center gap-2 cursor-pointer group select-none">
+            <div class="flex items-center justify-between gap-2 min-h-[44px] px-0.5">
+                <label for="login-remember" class="flex items-center gap-2.5 cursor-pointer select-none pl-0.5">
                     <input
                         id="login-remember"
                         type="checkbox"
                         v-model="form.remember"
-                        class="w-4 h-4 rounded border-[var(--color-border-default)] bg-[var(--color-surface-raised)] text-[var(--color-brand)] focus:ring-[var(--color-brand)] focus:ring-2 focus:ring-offset-0 cursor-pointer"
+                        class="w-5 h-5 rounded-[6px] border-[var(--color-outline)] bg-[var(--color-surface-raised)] text-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/30 focus:ring-offset-0 cursor-pointer"
                     />
-                    <span class="text-xs font-medium text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-colors">
+                    <span class="text-[13px] leading-5 text-[var(--color-text-secondary)]">
                         Ingat Saya
                     </span>
                 </label>
-                <Link v-if="canResetPassword" :href="route('password.request')" class="text-xs font-semibold text-[var(--color-brand)] hover:text-[var(--color-brand-hover)] transition-colors">
-                    Lupa Password?
+                <Link v-if="canResetPassword" :href="route('password.request')" class="text-[12px] leading-4 font-semibold text-[var(--color-primary)] hover:underline underline-offset-2 py-2">
+                    Lupa password?
                 </Link>
             </div>
 
-            <Button type="submit" variant="primary" size="lg" fullWidth :loading="form.processing" class="mt-2">
+            <Button type="submit" variant="primary" size="lg" fullWidth :loading="form.processing">
                 {{ form.processing ? 'Memproses...' : 'Masuk' }}
             </Button>
         </form>
 
-        <div class="relative flex items-center justify-center my-6">
-            <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-[var(--color-border-default)]"></div></div>
-            <span class="relative bg-[var(--color-surface-base)] px-4 text-2xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">Atau</span>
+        <div class="flex items-center gap-3 my-6" aria-hidden="true">
+            <span class="flex-1 h-px bg-[var(--color-outline-variant)]"></span>
+            <span class="text-[10px] leading-3 font-bold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">Atau</span>
+            <span class="flex-1 h-px bg-[var(--color-outline-variant)]"></span>
         </div>
 
-        <a :href="route('google.login')" class="w-full flex items-center justify-center gap-3 bg-[var(--color-surface-raised)] text-[var(--color-text-primary)] border border-[var(--color-border-default)] font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl hover:border-[var(--color-brand-border)] hover:text-[var(--color-text-primary)] active:scale-[0.98] transition-all">
+        <a :href="route('google.login')" class="w-full flex items-center justify-center gap-3 min-h-[48px] px-4 rounded-[12px] bg-[var(--color-surface-raised)] text-[var(--color-text-primary)] border border-[var(--color-outline-variant)] text-[14px] font-semibold hover:bg-[var(--color-surface-container)] active:scale-[0.99] transition-colors">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                 <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -118,9 +121,9 @@ const submit = () => {
             Lanjut dengan Google
         </a>
 
-        <p class="text-center text-xs text-[var(--color-text-muted)] mt-6">
-            Belum punya akun?
-            <Link :href="route('register')" class="font-semibold text-[var(--color-brand)] hover:text-[var(--color-brand-hover)] transition-colors">Daftar di sini</Link>
-        </p>
+        <div class="flex items-center justify-center gap-1 min-h-[44px] mt-4 text-[12px] leading-4 text-[var(--color-text-secondary)]">
+            <span>Belum punya akun?</span>
+            <Link :href="route('register')" class="font-semibold text-[var(--color-primary)] hover:underline underline-offset-2">Daftar</Link>
+        </div>
     </GuestLayout>
 </template>

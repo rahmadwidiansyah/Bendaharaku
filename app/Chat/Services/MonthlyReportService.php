@@ -14,6 +14,7 @@ use App\Models\AiRoutingPreference;
 use App\Models\MonthlyReport;
 use App\Models\User;
 use App\Services\AI\AiProviderFactory;
+use App\Services\AI\AiUsageLogger;
 use App\Services\AI\Routing\AiRoutingExecutor;
 use App\Support\MoneyFormatter;
 use Illuminate\Support\Carbon;
@@ -463,7 +464,8 @@ class MonthlyReportService
                 'estimated_tokens' => $estimatedTokens,
             ]);
 
-            $out = $this->executor->executeText($user, function ($account, string $model, AiProvider $provider) use ($prompt) {
+            $usage = [];
+            $out = $this->executor->executeText($user, function ($account, string $model, AiProvider $provider) use ($prompt, &$usage) {
                 $apiKey = (string) ($account->id > 0 ? $account->api_key : config('bendaharaku.ai.openai_compatible.api_key'));
                 if (blank($apiKey)) {
                     throw new \RuntimeException('API key kosong.');
@@ -472,9 +474,18 @@ class MonthlyReportService
                     config()->set('bendaharaku.ai.openai_compatible.base_url', $account->base_url);
                 }
                 $adapter = $this->factory->make($provider);
+                $text = $adapter->generateText($prompt, $apiKey, $model);
+                if (method_exists($adapter, 'lastUsage')) {
+                    try {
+                        $usage = $adapter->lastUsage();
+                    } catch (\Throwable) {
+                        $usage = [];
+                    }
+                }
 
-                return $adapter->generateText($prompt, $apiKey, $model);
+                return $text;
             }, $routingPref);
+            $this->usageLogger()->log($user, $out['routing'] ?? [], $usage);
             $text = $out['text'];
             $model = $out['routing']['selected_model'] ?? 'unknown';
             $providerValue = $out['routing']['selected_provider'] ?? 'unknown';
@@ -499,5 +510,10 @@ class MonthlyReportService
 
             return null;
         }
+    }
+
+    private function usageLogger(): AiUsageLogger
+    {
+        return app(AiUsageLogger::class);
     }
 }

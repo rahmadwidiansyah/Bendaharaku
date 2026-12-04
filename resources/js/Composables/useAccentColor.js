@@ -2,12 +2,12 @@ const STYLE_TAG_ID = 'accent-color-override'
 
 const ACCENT_PALETTES = {
     teal: {
-        300: '#6BE5D0',
-        400: '#3DDFC0',
-        500: '#0BD5B0',
-        600: '#09AA8D',
-        700: '#07806A',
-        800: '#045546',
+        300: '#9EF2E6',
+        400: '#82D5CA',
+        500: '#4FC3B4',
+        600: '#2E9E90',
+        700: '#006A61',
+        800: '#005049',
     },
     blue: {
         300: '#93c5fd',
@@ -130,57 +130,72 @@ function resolvePalette(color) {
 }
 
 function getBrandColor(palette) {
-    return palette[500] || '#a855f7'
+    return palette[400] || '#82d5ca'
 }
 
 function hexToRgba(hex, alpha) {
     const rgb = hexToRgb(hex)
-    if (!rgb) return `rgba(168, 85, 247, ${alpha})`
+    if (!rgb) return `rgba(130, 213, 202, ${alpha})`
     return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`
 }
 
 function buildOverrideCSS(palette) {
+    // Dark mode: teal terang di atas surface gelap, teks on-primary gelap.
+    const darkPrimary = palette[400] || '#82d5ca'
+    const darkOnPrimary = mixColor(darkPrimary, -0.82)
+    const darkPrimaryContainer = palette[800] || '#005049'
+    const darkOnPrimaryContainer = palette[300] || '#9ef2e6'
+
+    // Light mode: shade 700 supaya AA di atas putih, teks putih.
+    const lightPrimary = palette[700] || '#006a61'
+    const lightPrimaryContainer = mixColor(palette[300] || '#9ef2e6', 0.45)
+    const lightOnPrimaryContainer = palette[800] || '#005049'
+
     const darkVars = Object.entries(palette)
         .map(([shade, hex]) => `  --color-purple-${shade}: ${hex};`)
         .join('\n')
 
     // Light mode: darken each shade ~18% so purple-* utilities (bg-purple-500,
-    // text-purple-400, ...) keep AA contrast on white surfaces. Dark values
-    // are tuned for dark backgrounds — reusing them on white is too bright.
+    // text-purple-400, ...) keep AA contrast on white surfaces.
     const lightVars = Object.entries(palette)
         .map(([shade, hex]) => `  --color-purple-${shade}: ${mixColor(hex, -0.18)};`)
         .join('\n')
 
-    const brand = getBrandColor(palette)
-    const lightBrand = mixColor(brand, -0.18)
-    const hover = palette[600] || mixColor(brand, -0.20)
-    const pressed = palette[700] || mixColor(brand, -0.40)
-    const lightHover = mixColor(lightBrand, -0.10)
-    const lightPressed = mixColor(lightBrand, -0.25)
-    const muted = palette[700] || '#7e22ce'
-    const border = hexToRgba(brand, 0.3)
-    const subtle = hexToRgba(brand, 0.1)
+    const hover = mixColor(darkPrimary, 0.2)
+    const pressed = mixColor(darkPrimary, -0.2)
+    const lightHover = mixColor(lightPrimary, -0.12)
+    const lightPressed = mixColor(lightPrimary, -0.28)
 
     return `:root {
 ${darkVars}
-  --color-brand: ${brand};
+  --color-primary: ${darkPrimary};
+  --color-on-primary: ${darkOnPrimary};
+  --color-primary-container: ${darkPrimaryContainer};
+  --color-on-primary-container: ${darkOnPrimaryContainer};
+  --color-brand: ${darkPrimary};
   --color-brand-hover: ${hover};
   --color-brand-pressed: ${pressed};
-  --color-brand-muted: ${muted};
-  --color-brand-subtle: ${subtle};
-  --color-brand-border: ${border};
-  --shadow-brand: 0 4px 24px -4px ${hexToRgba(brand, 0.25)};
+  --color-brand-on: ${darkOnPrimary};
+  --color-brand-muted: ${darkPrimaryContainer};
+  --color-brand-subtle: ${hexToRgba(darkPrimary, 0.12)};
+  --color-brand-border: ${hexToRgba(darkPrimary, 0.34)};
+  --shadow-brand: 0 4px 24px -4px ${hexToRgba(darkPrimary, 0.25)};
 }
 
-/* Light mode: darker shade scale + darker brand for AA contrast on white.
-   Overrides ALL --color-purple-*, not just alpha-brand vars. */
+/* Light mode: darker shade scale + darker primary for AA contrast on white. */
 .light {
 ${lightVars}
-  --color-brand: ${lightBrand};
+  --color-primary: ${lightPrimary};
+  --color-on-primary: #ffffff;
+  --color-primary-container: ${lightPrimaryContainer};
+  --color-on-primary-container: ${lightOnPrimaryContainer};
+  --color-brand: ${lightPrimary};
   --color-brand-hover: ${lightHover};
   --color-brand-pressed: ${lightPressed};
-  --color-brand-subtle: ${hexToRgba(brand, 0.08)};
-  --color-brand-border: ${hexToRgba(brand, 0.25)};
+  --color-brand-on: #ffffff;
+  --color-brand-muted: ${lightOnPrimaryContainer};
+  --color-brand-subtle: ${hexToRgba(lightPrimary, 0.08)};
+  --color-brand-border: ${hexToRgba(lightPrimary, 0.25)};
 }`
 }
 

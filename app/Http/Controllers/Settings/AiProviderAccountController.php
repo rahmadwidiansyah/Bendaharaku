@@ -12,7 +12,9 @@ use App\Http\Requests\UpdateAiAccountRequest;
 use App\Models\AiProviderAccount;
 use App\Models\AiRoutingPreference;
 use App\Services\AI\AiAccountManager;
+use App\Services\AI\Routing\AiErrorClassifier;
 use App\Services\AI\Routing\ModelResolver;
+use App\Services\AI\Routing\ProviderHealthTracker;
 use App\Services\AI\Security\SafeEndpointValidator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -22,6 +24,7 @@ class AiProviderAccountController extends Controller
     public function __construct(
         private AiAccountManager $accounts,
         private ModelResolver $resolver,
+        private ProviderHealthTracker $health,
     ) {}
 
     /** Daftar akun aman (tanpa secret) + routing + preview kandidat. */
@@ -135,7 +138,44 @@ class AiProviderAccountController extends Controller
         $account = AiProviderAccount::where('user_id', $request->user()->id)->findOrFail($id);
         $result = $this->accounts->testConnection($account->fresh(), $request->input('model'));
 
+        if ($account->id > 0) {
+            $this->recordHealthFromTest($account->fresh(), $result);
+        }
+
         return response()->json($result, $result['ok'] ? 200 : 422);
+    }
+
+    /** Reset kesehatan: kembalikan akun ke closed/unknown setelah pulih manual. */
+    public function resetHealth(Request $request, int $id): JsonResponse
+    {
+        $account = AiProviderAccount::where('user_id', $request->user()->id)->findOrFail($id);
+        $this->health->resetAccount($account->fresh());
+
+        return response()->json(['success' => true, 'account' => $account->fresh()->toSafeArray()]);
+    }
+
+    /**
+     * Sinkronkan hasil uji manual ke pelacak kesehatan (circuit/counter),
+     * agar tes "Uji Koneksi" juga memengaruhi routing otomatis.
+     *
+     * @param  array{ok:bool,error_code:?string,message:string,latency_ms:?int}  $result
+     */
+    private function recordHealthFromTest(AiProviderAccount $account, array $result): void
+    {
+        if ($result['ok']) {
+            $this->health->recordSuccess($account, null, isset($result['latency_ms']) ? (int) $result['latency_ms'] : null);
+
+            return;
+        }
+
+        $category = match ($result['error_code'] ?? null) {
+            'invalid_api_key' => AiErrorClassifier::CAT_AUTH,
+            'rate_limit' => AiErrorClassifier::CAT_QUOTA,
+            'timeout' => AiErrorClassifier::CAT_TIMEOUT,
+            'model_incompatible' => AiErrorClassifier::CAT_MODEL_NOT_FOUND,
+            default => AiErrorClassifier::CAT_UNKNOWN,
+        };
+        $this->health->recordFailure($account, null, ['category' => $category, 'retry_after_s' => null], (string) ($result['message'] ?? ''));
     }
 
     /** Refresh discovery katalog per akun (paksa live, fallback cache-stale). */

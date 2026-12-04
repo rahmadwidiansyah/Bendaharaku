@@ -62,7 +62,7 @@ const props = defineProps({
     variant: {
         type: String,
         default: 'primary',
-        validator: (v) => ['primary', 'secondary', 'danger', 'ghost', 'link'].includes(v),
+        validator: (v) => ['primary', 'tonal', 'secondary', 'outlined', 'danger', 'ghost', 'link'].includes(v),
     },
     size: {
         type: String,
@@ -106,58 +106,72 @@ const handleClick = (e) => {
 // ─── Variant classes ──────────────────────────────────────────────
 const variantClasses = computed(() => ({
     primary: [
-        'bg-gradient-to-br from-brand-deep to-brand-soft',
-        'text-white shadow-lg shadow-purple-500/20',
-        'hover:from-brand-mid hover:to-brand-tint',
+        'bg-[var(--color-primary)] text-[var(--color-on-primary)]',
+        'hover:bg-[var(--color-primary)]/90',
         'border border-transparent',
-        'disabled:opacity-70 disabled:cursor-not-allowed disabled:active:scale-100',
+        'disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100',
+    ].join(' '),
+
+    tonal: [
+        'bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)]',
+        'hover:bg-[var(--color-primary-container)]/80',
+        'border border-transparent',
+        'disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100',
     ].join(' '),
 
     secondary: [
-        'bg-[var(--color-surface-raised)]',
-        'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]',
+        'bg-[var(--color-surface-container)]',
+        'text-[var(--color-text-primary)]',
         'border border-[var(--color-border-default)] hover:border-[var(--color-border-strong)]',
         'disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100',
     ].join(' '),
 
+    outlined: [
+        'bg-transparent',
+        'text-[var(--color-text-primary)]',
+        'border border-[var(--color-outline)] hover:bg-[var(--color-surface-container)]',
+        'disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100',
+    ].join(' '),
+
     danger: [
-        'bg-gradient-to-br from-danger-mid to-danger-soft',
-        'text-white shadow-lg shadow-red-500/20',
-        'hover:from-danger-mid hover:to-danger-tint',
+        'bg-[var(--color-error)] text-[var(--color-on-error)]',
+        'hover:bg-[var(--color-error)]/90',
         'border border-transparent',
-        'disabled:opacity-70 disabled:cursor-not-allowed disabled:active:scale-100',
+        'disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100',
     ].join(' '),
 
     ghost: [
         'bg-transparent',
-        'text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]',
-        'border border-[var(--color-border-default)] hover:border-[var(--color-border-strong)]',
+        'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]',
+        'hover:bg-[var(--color-surface-container)]',
+        'border border-transparent',
         'disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100',
     ].join(' '),
 
     link: [
         'bg-transparent border-transparent',
-        'text-purple-400 hover:text-purple-300 underline-offset-2 hover:underline',
+        'text-[var(--color-primary)] hover:underline underline-offset-2',
         'disabled:opacity-50 disabled:cursor-not-allowed',
     ].join(' '),
 }[props.variant]))
 
-// ─── Size classes (responsive, touch-target aware) ─────────────────
-// xs stays compact for inline chips; sm/md/lg enforce 44px min touch target
+// ─── Size classes ─────────────────────────────────────────────────
+// Kontrak FigCraft: 44dp default, 48dp untuk CTA form. xs/sm hanya
+// untuk chip inline dan tetap punya hit area ≥ 36dp.
 const sizeClasses = computed(() => ({
-    xs: 'text-2xs px-2 py-1 gap-1 rounded-lg min-h-7',
-    sm: 'text-2xs px-3 py-2 gap-1.5 rounded-xl min-h-9 sm:min-h-10',
-    md: 'text-xs px-4 py-2.5 gap-2 rounded-xl min-h-11',
-    lg: 'text-sm px-5 py-3 gap-2 rounded-xl min-h-11 sm:min-h-12',
+    xs: 'text-[12px] leading-4 px-2.5 py-1 gap-1 rounded-full min-h-7',
+    sm: 'text-[13px] leading-5 px-3.5 py-1.5 gap-1.5 rounded-full min-h-9',
+    md: 'text-[14px] leading-5 px-4 py-2.5 gap-2 rounded-full min-h-[44px]',
+    lg: 'text-[14px] leading-5 font-semibold px-5 gap-2 rounded-[12px] min-h-[48px]',
 }[props.size]))
 
 // ─── Assembled classes ────────────────────────────────────────────
 const buttonClasses = computed(() => [
     // Base
     'inline-flex items-center justify-center',
-    'font-bold uppercase tracking-widest',
-    'transition-all duration-200',
-    'active:scale-95 focus:outline-none',
+    'font-semibold',
+    'transition-colors duration-150',
+    'active:scale-[0.98] focus:outline-none',
     'focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-surface-base)]',
     // Conditional
     props.fullWidth ? 'w-full' : '',

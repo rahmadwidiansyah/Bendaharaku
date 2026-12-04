@@ -61,32 +61,21 @@ const initials = computed(() => {
         .join('')
 })
 
-// Compute a deterministic pastel background color from the name
-const fallbackColor = computed(() => {
-    const str = props.name || ''
-    let hash = 0
-    for (let i = 0; i < str.length; i++) {
-        hash = str.charCodeAt(i) + ((hash << 5) - hash)
-    }
-    const h = Math.abs(hash) % 360
-    return `hsl(${h} 60% 30%)`
-})
-
 const initialsClass = computed(() => ({
-    sm: 'text-xs',
-    md: 'text-sm',
-    lg: 'text-base',
+    sm: 'text-[14px]',
+    md: 'text-[15px]',
+    lg: 'text-[24px]',
 }[props.size]))
 
 const sizeClasses = computed(() => ({
-    sm: 'w-8 h-8',
-    md: 'w-10 h-10',
-    lg: 'w-12 h-12',
+    sm: 'w-10 h-10',
+    md: 'w-11 h-11',
+    lg: 'w-[72px] h-[72px]',
 }[props.size]))
 
 const ringClasses = computed(() =>
     props.ring
-        ? 'border-2 border-purple-500 p-0.5'
+        ? 'border-2 border-[var(--color-primary)] p-0.5'
         : ''
 )
 
@@ -110,8 +99,7 @@ const wrapperClasses = computed(() =>
         <!-- Fallback inisial — tampil jika tidak ada src atau gambar gagal load -->
         <span
             v-else
-            :style="{ backgroundColor: fallbackColor }"
-            class="absolute inset-0 flex items-center justify-center rounded-full text-white font-extrabold select-none"
+            class="absolute inset-0 flex items-center justify-center rounded-full bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] font-semibold select-none"
             aria-hidden="true"
         >
             <span :class="initialsClass">{{ initials }}</span>

@@ -294,7 +294,7 @@ const calendarDayNames = computed(() => [
 
 		<Head title="Dashboard" />
 
-		<div class="p-3 sm:p-5 w-full lg:max-w-7xl mx-auto lg:px-8">
+		<div class="px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8 w-full lg:max-w-7xl mx-auto">
 			<!-- dual grid desktop view. (left: asset cards, right: transactions list) -->
 			<div :class="isDesktopLayout ? 'lg:flex lg:gap-8 lg:items-start' : ''">
 				<!-- left asset cards -->
@@ -304,44 +304,18 @@ const calendarDayNames = computed(() => [
 						:wallets="wallets" :total-hutang="totalHutang" :total-piutang="totalPiutang"
 						@toggle-visibility="toggleVisibility" />
 					<!-- MINI CASHFLOW -->
-					<div class="grid grid-cols-2 gap-3 sm:gap-4 mb-5 sm:mb-8 animate-fade-in-up delay-200">
-						<div
-							class="bg-[var(--color-surface-raised)] border border-[var(--color-border-default)] rounded-xl p-3 sm:p-4 flex items-center gap-3 relative overflow-hidden group">
-							<div
-								class="w-8 h-8 rounded-full bg-[var(--color-income-bg)] flex items-center justify-center text-[var(--color-income-text)] shrink-0">
-								<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-									stroke="currentColor" stroke-width="2.5">
-									<path stroke-linecap="round" stroke-linejoin="round"
-										d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-								</svg>
-							</div>
-							<div class="min-w-0">
-								<p class="text-2xs text-[var(--color-text-secondary)] font-bold uppercase tracking-widest">{{
-									$t('dashboard.income') }}</p>
-								<p class="text-sm font-bold text-[var(--color-text-primary)] tracking-tight mt-0.5 truncate">
-									<span class="text-2xs text-[var(--color-text-secondary)] mr-1">Rp</span><span class="text-[var(--color-income-text)]">{{
-										isBalanceVisible ? formatNumber(thisMonthIncome) : '••••' }}</span>
-								</p>
-							</div>
+					<div class="grid grid-cols-2 gap-3 mb-4 animate-fade-in-up delay-200">
+						<div class="@container bg-[var(--color-secondary-container)] rounded-[12px] p-4 min-h-[84px] flex flex-col justify-center">
+							<p class="text-[14px] leading-5 text-[var(--color-on-secondary-container)]/80">{{ $t('dashboard.income') }}</p>
+							<p class="tnum text-[clamp(0.9375rem,12cqw,1.25rem)] leading-6 font-bold text-[var(--color-on-secondary-container)] mt-0.5 truncate">
+								Rp {{ isBalanceVisible ? formatNumber(thisMonthIncome) : '••••' }}
+							</p>
 						</div>
-						<div
-							class="bg-[var(--color-surface-raised)] border border-[var(--color-border-default)] rounded-xl p-3 sm:p-4 flex items-center gap-3 relative overflow-hidden group">
-							<div
-								class="w-8 h-8 rounded-full bg-[var(--color-expense-bg)] flex items-center justify-center text-[var(--color-expense-text)] shrink-0">
-								<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-									stroke="currentColor" stroke-width="2.5">
-									<path stroke-linecap="round" stroke-linejoin="round"
-										d="M5 10l7-7m0 0l7 7m-7-7v18" />
-								</svg>
-							</div>
-							<div class="min-w-0">
-								<p class="text-2xs text-[var(--color-text-secondary)] font-bold uppercase tracking-widest">{{
-									$t('dashboard.expense') }}</p>
-								<p class="text-sm font-bold text-[var(--color-text-primary)] tracking-tight mt-0.5 truncate">
-									<span class="text-2xs text-[var(--color-text-secondary)] mr-1">Rp</span><span class="text-[var(--color-expense-text)]">{{
-										isBalanceVisible ? formatNumber(thisMonthExpense) : '••••' }}</span>
-								</p>
-							</div>
+						<div class="@container bg-[var(--color-error-container)] rounded-[12px] p-4 min-h-[84px] flex flex-col justify-center">
+							<p class="text-[14px] leading-5 text-[var(--color-on-error-container)]/80">{{ $t('dashboard.expense') }}</p>
+							<p class="tnum text-[clamp(0.9375rem,12cqw,1.25rem)] leading-6 font-bold text-[var(--color-on-error-container)] mt-0.5 truncate">
+								Rp {{ isBalanceVisible ? formatNumber(thisMonthExpense) : '••••' }}
+							</p>
 						</div>
 					</div>
 					<!-- UPCOMING DEBTS NOTIFICATION -->
@@ -354,56 +328,48 @@ const calendarDayNames = computed(() => [
 				<div
 					:class="isDesktopLayout ? 'lg:w-2/3 lg:bg-[var(--color-surface-muted)]/30 lg:p-6 lg:rounded-2xl lg:border lg:border-[var(--color-border-subtle)]' : 'mt-4 sm:mt-8'">
 					<!-- TRANSACTION HISTORY HEADER-->
-					<div class="mb-3 sm:mb-4 px-1 animate-fade-in-up delay-500">
-						<div class="flex items-center gap-2 mb-2">
-							<h2
-								class="text-xs font-bold text-[var(--color-text-primary)] uppercase tracking-widest flex items-center gap-2 shrink-0">
-								<span class="w-1.5 h-1.5 rounded-full bg-[var(--color-brand)]"></span>
-								{{ $t('dashboard.transactionHistory') }}
-							</h2>
-							<div class="flex-1 h-px bg-linear-to-r from-[var(--color-brand-border)] to-transparent"></div>
-						</div>
-						<div class="grid grid-cols-2 gap-1 p-1 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-raised)]/70 shadow-sm shadow-black/20">
+					<div class="mb-3 animate-fade-in-up delay-500">
+						<h2 class="text-[18px] leading-7 font-semibold text-[var(--color-text-primary)] mb-3">
+							{{ $t('dashboard.transactionHistory') }}
+						</h2>
+						<div class="grid grid-cols-2 gap-1 p-1 h-10 rounded-full bg-[var(--color-surface-container)]">
 							<button @click="activeHistoryTab = 'detail'"
-								:class="activeHistoryTab === 'detail' ? 'text-white bg-[var(--color-brand)] shadow-sm' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-muted)]'"
-								class="px-3 py-2 rounded-lg text-2xs font-bold uppercase tracking-widest transition-all text-center">
+								:class="activeHistoryTab === 'detail' ? 'bg-[var(--color-surface-raised)] text-[var(--color-text-primary)] shadow-sm' : 'text-[var(--color-on-surface-variant)] hover:text-[var(--color-text-primary)]'"
+								class="px-3 rounded-full text-[13px] font-semibold transition-colors text-center">
 								{{ $t('dashboard.detailTab') }}
 							</button>
 							<button @click="activeHistoryTab = 'calendar'"
-								:class="activeHistoryTab === 'calendar' ? 'text-white bg-[var(--color-brand)] shadow-sm' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-muted)]'"
-								class="px-3 py-2 rounded-lg text-2xs font-bold uppercase tracking-widest transition-all text-center">
+								:class="activeHistoryTab === 'calendar' ? 'bg-[var(--color-surface-raised)] text-[var(--color-text-primary)] shadow-sm' : 'text-[var(--color-on-surface-variant)] hover:text-[var(--color-text-primary)]'"
+								class="px-3 rounded-full text-[13px] font-semibold transition-colors text-center">
 								{{ $t('dashboard.calendarTab') }}
 							</button>
 						</div>
 					</div>
 					<!-- Month Navigation & Filter Type-->
-					<div class="grid grid-cols-[1fr_auto] gap-2 mb-3 sm:mb-4 animate-fade-in-up delay-500 px-1 items-center">
-						<div class="flex items-center justify-between gap-2 min-w-0 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-raised)]/70 px-2 py-1.5 shadow-sm shadow-black/20">
+					<div class="grid grid-cols-[1fr_auto] gap-2 mb-3 animate-fade-in-up delay-500 items-center">
+						<div class="flex items-center justify-between gap-2 min-w-0 rounded-full border border-[var(--color-outline-variant)] px-1 py-1">
 							<button @click="prevMonth" :aria-label="$t('btn.prev')"
-								class="p-1.5 rounded-lg bg-[var(--color-surface-muted)]/50 border border-[var(--color-border-default)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors active:scale-95 shrink-0">
-								<svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24"
-									stroke="currentColor" stroke-width="2.5">
+								class="w-9 h-9 flex items-center justify-center rounded-full text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container)] hover:text-[var(--color-text-primary)] transition-colors active:scale-95 shrink-0">
+								<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
 									<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
 								</svg>
 							</button>
 							<p class="min-w-0 flex-1 text-center">
-								<span class="block text-[10px] font-bold text-[var(--color-brand)] uppercase tracking-[0.18em]">{{ $t('dashboard.periodLabel') }}</span>
-								<span class="block text-sm font-bold text-[var(--color-text-primary)] tracking-tight leading-tight truncate">{{ formattedPeriod }}</span>
+								<span class="block text-[11px] leading-4 font-medium text-[var(--color-text-muted)]">{{ $t('dashboard.periodLabel') }}</span>
+								<span class="block text-[14px] leading-5 font-semibold text-[var(--color-text-primary)] truncate">{{ formattedPeriod }}</span>
 							</p>
 							<button @click="nextMonth" :disabled="!canGoNextMonth" :aria-label="$t('btn.next')"
-								class="p-1.5 rounded-lg border transition-colors active:scale-95 shrink-0"
-								:class="canGoNextMonth ? 'bg-[var(--color-surface-muted)]/50 border-[var(--color-border-default)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]' : 'bg-[var(--color-surface-muted)]/20 border-[var(--color-border-subtle)] text-[var(--color-text-muted)] cursor-not-allowed'">
-								<svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24"
-									stroke="currentColor" stroke-width="2.5">
+								class="w-9 h-9 flex items-center justify-center rounded-full transition-colors active:scale-95 shrink-0"
+								:class="canGoNextMonth ? 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container)] hover:text-[var(--color-text-primary)]' : 'text-[var(--color-text-disabled)] cursor-not-allowed'">
+								<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
 									<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
 								</svg>
 							</button>
 						</div>
 						<button type="button" @click="showSortModal = true"
-							class="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-raised)]/70 px-3 py-2 text-2xs font-bold uppercase tracking-widest active:scale-95 transition-all shadow-sm shadow-black/20"
-							:class="type ? 'text-[var(--color-brand)] border-[var(--color-brand-border)]' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'">
-							<svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-								stroke-width="2.5">
+							class="flex items-center justify-center gap-1.5 h-11 rounded-full border px-3.5 text-[13px] font-semibold active:scale-95 transition-colors"
+							:class="type ? 'text-[var(--color-primary)] border-[var(--color-brand-border)] bg-[var(--color-brand-subtle)]' : 'text-[var(--color-text-secondary)] border-[var(--color-outline-variant)] hover:bg-[var(--color-surface-container)]'">
+							<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
 								<path stroke-linecap="round" stroke-linejoin="round"
 									d="M3 4.5h14.25M3 9h9.75M3 13.5h9.75m4.5-4.5v12m0 0l-3.75-3.75M17.25 21L21 17.25" />
 							</svg>
@@ -414,23 +380,23 @@ const calendarDayNames = computed(() => [
 					<!-- Kalender Tab Active -->
 					<div v-if="activeHistoryTab === 'calendar'" class="animate-fade-in-up delay-500 mb-4 sm:mb-8 px-1">
 						<div
-							class="bg-[var(--color-surface-raised)] p-2.5 sm:p-4 rounded-xl border border-[var(--color-border-default)] mb-3 sm:mb-5 shadow-lg shadow-black/20 w-full">
+							class="bg-[var(--color-surface-raised)] p-3 rounded-[16px] border border-[var(--color-border-subtle)] mb-3 w-full">
 							<!-- Pemasukan, Total, Pengeluaran filter -->
 							<div class="flex justify-center mb-2.5 sm:mb-3">
-								<div class="flex w-full bg-[var(--color-surface-muted)] rounded-xl border border-[var(--color-border-default)] p-0.5">
+								<div class="flex w-full h-10 bg-[var(--color-surface-container)] rounded-full p-1">
 									<button @click="calendarFilter = 'income'"
-										:class="calendarFilter === 'income' ? 'bg-[var(--color-income-bg)] text-[var(--color-income-text)] border border-[var(--color-income-border)]' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] border border-transparent'"
-										class="flex-1 px-2 py-2.5 rounded-lg text-2xs font-bold uppercase tracking-widest transition-all text-center">
+										:class="calendarFilter === 'income' ? 'bg-[var(--color-income-bg)] text-[var(--color-income-text)]' : 'text-[var(--color-on-surface-variant)] hover:text-[var(--color-text-primary)]'"
+										class="flex-1 px-2 rounded-full text-[12px] font-semibold transition-colors text-center">
 										{{ $t('dashboard.calendarFilter.income') }}
 									</button>
 									<button @click="calendarFilter = 'total'"
-										:class="calendarFilter === 'total' ? 'text-white border bg-[var(--color-brand)] border-[var(--color-brand)]' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] border border-transparent'"
-										class="flex-1 px-2 py-2.5 rounded-lg text-2xs font-bold uppercase tracking-widest transition-all text-center">
+										:class="calendarFilter === 'total' ? 'bg-[var(--color-surface-raised)] text-[var(--color-text-primary)] shadow-sm' : 'text-[var(--color-on-surface-variant)] hover:text-[var(--color-text-primary)]'"
+										class="flex-1 px-2 rounded-full text-[12px] font-semibold transition-colors text-center">
 										{{ $t('dashboard.calendarFilter.total') }}
 									</button>
 									<button @click="calendarFilter = 'expense'"
-										:class="calendarFilter === 'expense' ? 'bg-[var(--color-expense-bg)] text-[var(--color-expense-text)] border border-[var(--color-expense-border)]' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] border border-transparent'"
-										class="flex-1 px-2 py-2.5 rounded-lg text-2xs font-bold uppercase tracking-widest transition-all text-center">
+										:class="calendarFilter === 'expense' ? 'bg-[var(--color-expense-bg)] text-[var(--color-expense-text)]' : 'text-[var(--color-on-surface-variant)] hover:text-[var(--color-text-primary)]'"
+										class="flex-1 px-2 rounded-full text-[12px] font-semibold transition-colors text-center">
 										{{ $t('dashboard.calendarFilter.expense') }}
 									</button>
 								</div>
@@ -438,15 +404,15 @@ const calendarDayNames = computed(() => [
 							<!-- Day name headers -->
 							<div class="grid grid-cols-7 gap-1 text-center mb-1.5">
 								<div v-for="day in calendarDayNames" :key="day"
-									class="text-[9px] sm:text-2xs font-bold text-[var(--color-text-muted)] uppercase tracking-widest py-1">
+									class="text-[11px] font-medium text-[var(--color-text-muted)] py-1">
 									{{ day }}
 								</div>
 							</div>
 							<!-- Calendar Grid -->
 							<div class="grid grid-cols-7 gap-1">
-								<div v-for="(day, index) in calendarDays" :key="index" class="h-[2.875rem] sm:h-14">
+								<div v-for="(day, index) in calendarDays" :key="index" class="h-[46px] sm:h-14">
 									<button v-if="!day.empty" @click="selectDate(day.dateStr)"
-										class="w-full h-full rounded-md flex flex-col items-center justify-center p-0.5 border transition-all relative overflow-visible"
+										class="w-full h-full rounded-[10px] flex flex-col items-center justify-center p-0.5 border transition-colors relative overflow-visible"
 										:class="[
 											selectedCalendarDate === day.dateStr ? 'bg-[var(--color-brand-subtle)] border-[var(--color-brand)] z-10' : 'bg-[var(--color-surface-muted)]/50 border-transparent hover:bg-[var(--color-surface-muted)] z-0 hover:z-10',
 											day.dateStr === todayYMD && selectedCalendarDate !== day.dateStr ? 'border-[var(--color-border-strong)]' : '',
@@ -469,7 +435,7 @@ const calendarDayNames = computed(() => [
 					</div>
 
 					<!-- HISTORY LIST -->
-					<div class="space-y-2 sm:space-y-4 animate-fade-in-up delay-500 mb-4 sm:mb-8">
+					<div class="space-y-1 animate-fade-in-up delay-500 mb-4">
 						<!-- Calendar Tab: Grid Selection Group History-->
 						<div v-if="activeHistoryTab === 'calendar'" class="flex items-center gap-2 mb-2 sm:mb-3 px-1">
 							<svg class="w-4 h-4 text-[var(--color-brand)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -477,7 +443,7 @@ const calendarDayNames = computed(() => [
 								<path stroke-linecap="round" stroke-linejoin="round"
 									d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
 							</svg>
-							<h3 class="text-xs font-bold text-[var(--color-text-secondary)] uppercase tracking-widest">
+							<h3 class="text-[13px] font-semibold text-[var(--color-text-secondary)]">
 								{{ selectedDateFormatted }}
 							</h3>
 						</div>
@@ -490,7 +456,7 @@ const calendarDayNames = computed(() => [
 									activeHistoryTab === 'detail' ? 'cursor-pointer' : '',
 								]">
 								<h3
-									class="text-xs font-bold text-[var(--color-brand)] uppercase tracking-widest flex items-center gap-1.5 transition-colors group-hover/header:opacity-90">
+									class="text-[13px] font-semibold text-[var(--color-text-secondary)] flex items-center gap-1.5 transition-colors group-hover/header:text-[var(--color-text-primary)]">
 									<svg v-if="activeHistoryTab === 'detail'"
 										class="w-3.5 h-3.5 transition-transform duration-300"
 										:class="!collapsedDates[dateKey] ? 'rotate-90' : ''" fill="none"
@@ -499,7 +465,7 @@ const calendarDayNames = computed(() => [
 									</svg>
 									{{ group.date }}
 								</h3>
-								<div class="text-2xs font-bold flex gap-2.5 tracking-wide">
+								<div class="tnum text-[12px] font-semibold flex gap-2.5">
 									<span v-if="group.income > 0" class="text-[var(--color-income-text)]">+{{ masked(group.income) }}</span>
 									<span v-if="group.expense > 0" class="text-[var(--color-expense-text)]">-{{ masked(group.expense) }}</span>
 								</div>
@@ -513,8 +479,8 @@ const calendarDayNames = computed(() => [
 									:class="activeHistoryTab === 'detail' && collapsedDates[dateKey] ? 'opacity-0' : 'opacity-100'">
 									<div>
 										<button v-for="(trx, trxIdx) in group.transactions" :key="(trx.is_draft ? 'd' : 't') + ':' + trx.id" @click="openModal(trx)"
-											class="w-full text-left flex items-center gap-2.5 sm:gap-3 py-2.5 sm:py-3 px-1 transition-colors hover:bg-[var(--color-surface-muted)]/40 active:bg-[var(--color-surface-muted)]/60 border-b border-[var(--color-border-subtle)] last:border-b-0">
-											<div class="relative shrink-0">
+											class="w-full text-left flex items-center gap-3 min-h-[56px] py-2 px-1 rounded-[10px] transition-colors hover:bg-[var(--color-surface-container)] active:bg-[var(--color-surface-container-high)]">
+											<div class="relative shrink-0 w-9 h-9 rounded-[10px] bg-[var(--color-surface-container)] flex items-center justify-center">
 												<AppIcon :icon="trx.category?.icon" fallback="file-text"
 													:class="['w-5 h-5', getCategoryIconColor(trx.type?.name)]" />
 												<span v-if="!trx.is_cleared"
@@ -522,16 +488,16 @@ const calendarDayNames = computed(() => [
 											</div>
 
 											<div class="flex-1 min-w-0 leading-tight">
-												<p class="text-xs font-bold text-[var(--color-text-primary)] truncate">
+												<p class="text-[14px] leading-5 font-semibold text-[var(--color-text-primary)] truncate">
 													{{ trx.category?.category_name || t('types.transfer') }}
 												</p>
-												<p class="text-2xs text-[var(--color-text-muted)] truncate mt-[1px]">
+												<p class="text-[12px] leading-4 text-[var(--color-text-muted)] truncate">
 													{{ getWalletName(trx) }}
 												</p>
 											</div>
 
 											<div class="text-right shrink-0 flex flex-col items-end">
-												<p class="text-2xs font-black" :class="trx.type.name === 'Income' || (['Debt', 'Receivable'].includes(trx.type.name) && trx.source_wallet?.group_type === 'System')
+												<p class="tnum text-[14px] leading-5 font-semibold" :class="trx.type.name === 'Income' || (['Debt', 'Receivable'].includes(trx.type.name) && trx.source_wallet?.group_type === 'System')
 														? 'text-[var(--color-income-text)]'
 														: trx.type.name === 'Transfer' && !['Debt', 'Receivable'].includes(trx.type.name)
 															? 'text-[var(--color-transfer-text)]'
@@ -548,7 +514,7 @@ const calendarDayNames = computed(() => [
 														: '-'
 													}}{{ isBalanceVisible ? formatNumber(trx.amount) : '••••' }}
 												</p>
-												<span class="text-2xs text-[var(--color-text-disabled)] mt-[2px]">{{ trx.time }}</span>
+												<span class="text-[11px] text-[var(--color-text-disabled)]">{{ trx.time }}</span>
 											</div>
 										</button>
 									</div>
@@ -559,7 +525,7 @@ const calendarDayNames = computed(() => [
 						<!-- Muat lebih banyak -->
 						<div v-if="hasMore && activeHistoryTab === 'detail'" class="flex flex-col items-center gap-2 py-3">
 							<button @click="loadMore" :disabled="isLoadingMore"
-								class="px-5 py-2.5 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] text-xs font-bold uppercase tracking-widest text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] disabled:opacity-50 active:scale-95 transition-all">
+								class="h-11 px-5 rounded-full border border-[var(--color-outline-variant)] bg-transparent text-[13px] font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container)] hover:text-[var(--color-text-primary)] disabled:opacity-50 active:scale-95 transition-colors">
 								{{ isLoadingMore ? $t('common.loading') : $t('common.loadMore') }}
 							</button>
 							<p v-if="loadError" class="text-2xs text-[var(--color-expense-text)]">{{ loadError }}</p>
@@ -567,8 +533,8 @@ const calendarDayNames = computed(() => [
 
 						<!-- Empty state -->
 						<div v-if="Object.keys(visibleTransactions).length === 0"
-							class="text-center py-8 sm:py-12 bg-[var(--color-surface-raised)] rounded-xl border border-[var(--color-border-default)] relative overflow-hidden group">
-							<p class="text-2xs font-bold text-[var(--color-text-muted)] uppercase tracking-widest relative z-10">
+							class="text-center py-10 bg-[var(--color-surface-raised)] rounded-[16px] border border-dashed border-[var(--color-outline-variant)]">
+							<p class="text-[14px] text-[var(--color-text-muted)]">
 								{{ activeHistoryTab === 'calendar' ? $t('dashboard.noTransactions') :
 									$t('common.dataEmpty') }}
 							</p>
@@ -583,7 +549,7 @@ const calendarDayNames = computed(() => [
 				class="fixed inset-0 z-60 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
 				@click.self="showSortModal = false">
 				<div
-					class="w-full max-w-md sm:max-w-lg md:max-w-xl bg-[var(--color-surface-raised)] rounded-lg sm:rounded-xl border border-[var(--color-border-default)] p-4 sm:p-6 animate-pop-in relative">
+					class="w-full max-w-md bg-[var(--color-surface-raised)] rounded-[16px] border border-[var(--color-border-subtle)] p-5 animate-pop-in relative">
 					<button type="button" @click="showSortModal = false"
 						class="absolute top-3 sm:top-4 right-3 sm:right-4 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors">
 						<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -593,18 +559,18 @@ const calendarDayNames = computed(() => [
 					</button>
 
 					<h3
-						class="text-xs sm:text-sm font-bold text-[var(--color-text-primary)] mb-4 sm:mb-6 text-center uppercase tracking-widest">
+						class="text-[18px] leading-7 font-semibold text-[var(--color-text-primary)] mb-4 text-center">
 						{{ $t('dashboard.filterType') }}</h3>
 					<div class="grid grid-cols-2 gap-2 sm:gap-3">
 						<button @click="setType('')"
-							class="col-span-2 py-2.5 sm:py-3 rounded-lg sm:rounded-xl border border-[var(--color-border-default)] text-2xs font-bold uppercase tracking-widest transition-all"
-							:class="!type ? 'bg-[var(--color-brand)] text-white' : 'bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)]'">
+							class="col-span-2 h-11 rounded-full border border-[var(--color-outline-variant)] text-[13px] font-semibold transition-colors"
+							:class="!type ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)] border-transparent' : 'bg-[var(--color-surface-container)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container-high)]'">
 							{{ $t('types.all') }}
 						</button>
 						<button v-for="key in ['Income', 'Expense', 'Transfer', 'Debt', 'Receivable']" :key="key"
 							@click="setType(key)"
-							class="py-2.5 sm:py-3 rounded-lg sm:rounded-xl border border-[var(--color-border-default)] text-2xs font-bold uppercase tracking-widest transition-all"
-							:class="type === key ? 'bg-[var(--color-brand)] text-white' : 'bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)]'">
+							class="h-11 rounded-full border border-[var(--color-outline-variant)] text-[13px] font-semibold transition-colors"
+							:class="type === key ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)] border-transparent' : 'bg-[var(--color-surface-container)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-container-high)]'">
 							{{ getTypeName(key) }}
 						</button>
 					</div>

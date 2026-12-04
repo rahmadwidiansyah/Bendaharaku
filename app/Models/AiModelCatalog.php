@@ -19,6 +19,7 @@ class AiModelCatalog extends Model
         'model_id',
         'display_name',
         'supports_generate',
+        'supports_tools',
         'category',
         'free_tier',
         'free_tier_source',
@@ -38,6 +39,7 @@ class AiModelCatalog extends Model
         return [
             'provider' => AiProvider::class,
             'supports_generate' => 'boolean',
+            'supports_tools' => 'boolean',
             'input_token_limit' => 'integer',
             'output_token_limit' => 'integer',
             'is_eligible' => 'boolean',
@@ -67,6 +69,8 @@ class AiModelCatalog extends Model
             'model_id' => $this->model_id,
             'display_name' => $this->display_name ?? $this->model_id,
             'supports_generate' => (bool) $this->supports_generate,
+            // null = belum diketahui (baris pra-discovery); resolver pakai heuristik nama.
+            'supports_tools' => $this->supports_tools === null ? null : (bool) $this->supports_tools,
             'category' => (string) $this->category,
             'free_tier' => (string) $this->free_tier,
             'free_tier_source' => (string) $this->free_tier_source,

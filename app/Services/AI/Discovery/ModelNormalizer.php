@@ -29,7 +29,7 @@ class ModelNormalizer
     public const ELIGIBLE = ['text_generation', 'multimodal'];
 
     /**
-     * @return array{id:string,display_name:string,supports_generate:bool,family:string,generation:string,variant:string,release_channel:string,is_preview:bool,is_experimental:bool,is_latest_alias:bool,category:string,free_tier:string,free_tier_source:string,eligible:bool,input_token_limit:?int,output_token_limit:?int,version:string,description:string}
+     * @return array{id:string,display_name:string,supports_generate:bool,supports_tools:bool,family:string,generation:string,variant:string,release_channel:string,is_preview:bool,is_experimental:bool,is_latest_alias:bool,category:string,free_tier:string,free_tier_source:string,eligible:bool,input_token_limit:?int,output_token_limit:?int,version:string,description:string}
      */
     public static function normalizeGemini(array $raw): array
     {
@@ -65,6 +65,7 @@ class ModelNormalizer
             'id' => $modelId,
             'display_name' => (string) ($raw['displayName'] ?? $modelId),
             'supports_generate' => $supportsGc && ! $interactionsOnly,
+            'supports_tools' => self::supportsToolsByName($modelId),
             'family' => str_starts_with(strtolower($modelId), 'gemini') ? 'gemini' : 'other',
             'generation' => $generation,
             'variant' => $variant,
@@ -92,6 +93,24 @@ class ModelNormalizer
         return str_contains(strtolower($modelId), 'antigravity');
     }
 
+    /**
+     * Heuristik nama: model yang hampir pasti TIDAK mendukung tool calling.
+     * Dipakai saat discovery mengisi flag dan sebagai fallback resolver saat
+     * flag belum tertulis di katalog.
+     */
+    public static function supportsToolsByName(string $modelId): bool
+    {
+        $lower = strtolower($modelId);
+
+        foreach (['embedding', 'whisper', 'tts', 'dall-e', 'moderation', 'image'] as $needle) {
+            if (str_contains($lower, $needle)) {
+                return false;
+            }
+        }
+
+        return ! (bool) preg_match('/flash-lite|flash-8b|gemini-1\.0/', $lower);
+    }
+
     /** Normalisasi generik untuk OpenAI-compatible /v1/models (id + created). */
     public static function normalizeOpenAiCompatible(string $modelId, AiProvider $provider, ?string $displayName = null): array
     {
@@ -115,6 +134,7 @@ class ModelNormalizer
             'id' => $modelId,
             'display_name' => $displayName ?? $modelId,
             'supports_generate' => $eligible,
+            'supports_tools' => self::supportsToolsByName($modelId),
             'family' => $provider->value,
             'generation' => $generation,
             'variant' => $variant,

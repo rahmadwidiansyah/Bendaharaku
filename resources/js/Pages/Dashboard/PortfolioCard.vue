@@ -44,10 +44,9 @@ const displayLocal = (n, visible) => visible ? formatNumber(n) : '••••�
 </script>
 
 <template>
-<div class="relative bg-gradient-to-br from-[var(--color-surface-overlay)] to-[var(--color-surface-raised)] rounded-xl border border-[var(--color-border-default)] overflow-hidden mb-3 sm:mb-5 group animate-fade-in-up delay-200 shadow-card">
-        <div class="absolute inset-0 bg-[var(--color-surface-muted)]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" aria-hidden="true" />
+<div class="relative bg-[var(--color-surface-raised)] rounded-[16px] border border-[var(--color-border-subtle)] overflow-hidden mb-4 animate-fade-in-up delay-200 shadow-card">
 
-        <div class="absolute inset-x-0 bottom-0 opacity-20 pointer-events-none h-24" aria-hidden="true">
+        <div class="absolute inset-x-0 bottom-0 opacity-30 pointer-events-none h-20" aria-hidden="true">
             <svg viewBox="0 0 400 150" preserveAspectRatio="none" class="w-full h-full">
                 <defs>
                     <linearGradient id="portfolioChartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -60,14 +59,11 @@ const displayLocal = (n, visible) => visible ? formatNumber(n) : '••••�
             </svg>
         </div>
 
-<div class="relative z-10 p-3 sm:p-5">
-    <div class="flex justify-between items-center mb-4">
-            <div class="flex items-center gap-2">
-                <div class="w-1.5 h-1.5 rounded-full bg-[var(--color-brand)]" aria-hidden="true" />
-                <p class="text-2xs text-[var(--color-text-secondary)] font-bold uppercase tracking-[0.18em]">{{ $t('portfolio.title') }}</p>
-            </div>
+<div class="relative z-10 p-4">
+    <div class="flex justify-between items-center mb-1">
+            <p class="text-[16px] leading-6 text-[var(--color-text-secondary)]">{{ $t('portfolio.title') }}</p>
         <button type="button" @click="$emit('toggle-visibility')"
-            class="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors p-1 -m-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-brand)] rounded"
+            class="w-8 h-8 -mr-1 flex items-center justify-center rounded-full text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-container)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
             :aria-label="$t('header.toggleBalance')">
                     <svg v-if="isVisible" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -79,27 +75,27 @@ const displayLocal = (n, visible) => visible ? formatNumber(n) : '••••�
                 </button>
             </div>
 
-    <div class="flex items-baseline gap-1.5 mb-4">
-        <span class="text-sm sm:text-lg font-medium text-[var(--color-text-muted)]">Rp</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--color-text-primary)] tracking-tight" aria-live="polite">
+    <div class="flex items-baseline gap-1.5 mb-2">
+        <span class="text-[18px] leading-7 font-semibold text-[var(--color-text-muted)]">Rp</span>
+        <h2 class="tnum text-[36px] leading-[44px] font-bold text-[var(--color-text-primary)] tracking-tight" aria-live="polite">
             {{ displayAmount(totalPortfolio) }}
         </h2>
     </div>
 
     <!-- Wallet List Section -->
-    <div v-if="wallets && wallets.length > 0" class="pt-3 border-t border-[var(--color-border-default)]">
+    <div v-if="wallets && wallets.length > 0" class="pt-1 border-t border-[var(--color-border-subtle)]">
         <button @click="toggleSection('wallets')"
-            class="w-full flex items-center justify-between py-2 text-left group/section">
+            class="w-full flex items-center justify-between min-h-[44px] py-2 text-left group/section">
             <div class="flex items-center gap-2">
                 <svg class="w-3.5 h-3.5 text-[var(--color-text-secondary)] transition-transform duration-200"
                     :class="!collapsedSections.wallets ? 'rotate-90' : ''"
                     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
-                <span class="text-2xs font-bold text-[var(--color-text-secondary)] uppercase tracking-widest">
+                <span class="text-[13px] font-semibold text-[var(--color-text-secondary)]">
                     {{ $t('wallet.title') }}
                 </span>
-                <span class="text-2xs text-[var(--color-text-muted)] font-bold">({{ wallets.length }})</span>
+                <span class="text-[12px] text-[var(--color-text-muted)]">({{ wallets.length }})</span>
                     </div>
                 </button>
 
@@ -110,21 +106,23 @@ const displayLocal = (n, visible) => visible ? formatNumber(n) : '••••�
                 <div class="space-y-2 pt-2 pb-1">
                     <Link v-for="wallet in wallets" :key="wallet.id"
                         :href="route('wallets.show', wallet.id)"
-                        class="flex items-center justify-between p-2 rounded-lg bg-[var(--color-surface-muted)]/50 hover:bg-[var(--color-surface-muted)] transition-colors active:scale-[0.98]">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <AppIcon :icon="wallet.icon" fallback="wallet"
-                                :class="['w-4 h-4 shrink-0', getWalletIconColor()]" />
-                            <span class="text-2xs font-bold text-[var(--color-text-secondary)] uppercase tracking-widest truncate">
+                        class="flex items-center justify-between min-h-[48px] px-2 rounded-[10px] hover:bg-[var(--color-surface-container)] transition-colors active:scale-[0.99]">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-9 h-9 rounded-full bg-[var(--color-surface-container)] flex items-center justify-center shrink-0">
+                                <AppIcon :icon="wallet.icon" fallback="wallet"
+                                    :class="['w-5 h-5', getWalletIconColor()]" />
+                            </span>
+                            <span class="text-[14px] leading-5 font-medium text-[var(--color-text-primary)] truncate">
                                 {{ wallet.name }}
                             </span>
                         </div>
-                        <span class="text-xs font-bold tracking-tight shrink-0"
+                        <span class="tnum text-[14px] leading-5 font-semibold shrink-0"
                             :class="parseFloat(wallet.balance) < 0 ? 'text-[var(--color-expense-text)]' : 'text-[var(--color-text-primary)]'">
                             <span class="text-2xs text-[var(--color-text-muted)] mr-0.5">Rp</span>{{ isVisible ? formatNumber(wallet.balance) : '••••' }}
                         </span>
                     </Link>
                     <Link :href="route('wallets.create')"
-                        class="flex items-center justify-center gap-1.5 p-2 rounded-lg border border-dashed border-[var(--color-border-subtle)] hover:border-[var(--color-brand-border)] text-[var(--color-text-muted)] hover:text-[var(--color-brand)] transition-colors text-2xs font-bold uppercase tracking-widest">
+                        class="flex items-center justify-center gap-1.5 h-11 rounded-[10px] border border-dashed border-[var(--color-outline-variant)] hover:border-[var(--color-brand-border)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors text-[13px] font-medium">
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                         </svg>
@@ -136,21 +134,21 @@ const displayLocal = (n, visible) => visible ? formatNumber(n) : '••••�
             </div>
 
     <!-- Hutang Section -->
-    <div v-if="totalHutang > 0" class="border-t border-[var(--color-border-default)]">
+    <div v-if="totalHutang > 0" class="border-t border-[var(--color-border-subtle)]">
         <button @click="toggleSection('hutang')"
-            class="w-full flex items-center justify-between py-2 text-left group/section">
+            class="w-full flex items-center justify-between min-h-[44px] py-2 text-left group/section">
             <div class="flex items-center gap-2">
                 <svg class="w-3.5 h-3.5 text-[var(--color-text-secondary)] transition-transform duration-200"
                     :class="!collapsedSections.hutang ? 'rotate-90' : ''"
                     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
-                <span class="text-2xs font-bold text-[var(--color-text-secondary)] uppercase tracking-widest">
+                <span class="text-[13px] font-semibold text-[var(--color-text-secondary)]">
                     {{ $t('wallet.totalDebt') }}
                 </span>
             </div>
             <div class="flex items-center gap-1">
-                <span class="text-xs font-bold text-[var(--color-debt-text)] tracking-tight">
+                <span class="tnum text-[14px] font-semibold text-[var(--color-debt-text)]">
                     <span class="text-2xs text-[var(--color-text-muted)] mr-0.5">Rp</span>{{ displayLocal(totalHutang, hutangVisible) }}
                 </span>
                 <button type="button" @click.stop="hutangVisible = !hutangVisible"
@@ -173,8 +171,8 @@ const displayLocal = (n, visible) => visible ? formatNumber(n) : '••••�
                 :class="collapsedSections.hutang ? 'opacity-0' : 'opacity-100'">
                 <div class="pt-2 pb-1">
                     <Link :href="route('loans.index', { type: 'hutang' })"
-                        class="flex items-center justify-between p-2 rounded-lg bg-[var(--color-debt-bg)] hover:bg-[var(--color-debt-bg-hover)] transition-colors active:scale-[0.98] border border-[var(--color-debt-border)]">
-                        <span class="text-2xs font-bold text-[var(--color-debt-text)] uppercase tracking-widest">
+                        class="flex items-center justify-between min-h-[44px] px-3 rounded-[10px] bg-[var(--color-debt-bg)] hover:bg-[var(--color-debt-bg-hover)] transition-colors active:scale-[0.99] border border-[var(--color-debt-border)]">
+                        <span class="text-[13px] font-semibold text-[var(--color-debt-text)]">
                             {{ $t('wallet.viewDebtDetail') }}
                         </span>
                         <svg class="w-3.5 h-3.5 text-[var(--color-debt-text)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -187,21 +185,21 @@ const displayLocal = (n, visible) => visible ? formatNumber(n) : '••••�
             </div>
 
     <!-- Piutang Section -->
-    <div v-if="totalPiutang > 0" class="border-t border-[var(--color-border-default)]">
+    <div v-if="totalPiutang > 0" class="border-t border-[var(--color-border-subtle)]">
         <button @click="toggleSection('piutang')"
-            class="w-full flex items-center justify-between py-2 text-left group/section">
+            class="w-full flex items-center justify-between min-h-[44px] py-2 text-left group/section">
             <div class="flex items-center gap-2">
                 <svg class="w-3.5 h-3.5 text-[var(--color-text-secondary)] transition-transform duration-200"
                     :class="!collapsedSections.piutang ? 'rotate-90' : ''"
                     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
-                <span class="text-2xs font-bold text-[var(--color-text-secondary)] uppercase tracking-widest">
+                <span class="text-[13px] font-semibold text-[var(--color-text-secondary)]">
                     {{ $t('wallet.totalReceivable') }}
                 </span>
             </div>
             <div class="flex items-center gap-1">
-                <span class="text-xs font-bold text-[var(--color-receivable-text)] tracking-tight">
+                <span class="tnum text-[14px] font-semibold text-[var(--color-receivable-text)]">
                     <span class="text-2xs text-[var(--color-text-muted)] mr-0.5">Rp</span>{{ displayLocal(totalPiutang, piutangVisible) }}
                 </span>
                 <button type="button" @click.stop="piutangVisible = !piutangVisible"
@@ -224,8 +222,8 @@ const displayLocal = (n, visible) => visible ? formatNumber(n) : '••••�
                 :class="collapsedSections.piutang ? 'opacity-0' : 'opacity-100'">
                 <div class="pt-2 pb-1">
                     <Link :href="route('loans.index', { type: 'piutang' })"
-                        class="flex items-center justify-between p-2 rounded-lg bg-[var(--color-receivable-bg)] hover:bg-[var(--color-receivable-bg-hover)] transition-colors active:scale-[0.98] border border-[var(--color-receivable-border)]">
-                        <span class="text-2xs font-bold text-[var(--color-receivable-text)] uppercase tracking-widest">
+                        class="flex items-center justify-between min-h-[44px] px-3 rounded-[10px] bg-[var(--color-receivable-bg)] hover:bg-[var(--color-receivable-bg-hover)] transition-colors active:scale-[0.99] border border-[var(--color-receivable-border)]">
+                        <span class="text-[13px] font-semibold text-[var(--color-receivable-text)]">
                             {{ $t('wallet.viewReceivableDetail') }}
                         </span>
                         <svg class="w-3.5 h-3.5 text-[var(--color-receivable-text)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">

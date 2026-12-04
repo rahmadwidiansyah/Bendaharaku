@@ -19,13 +19,18 @@ class DeepSeekAdapter extends BaseAdapter
         return 'https://api.deepseek.com/chat/completions';
     }
 
-    protected function buildRequestBody(string $model, string $prompt): array
+    protected function buildRequestBody(string $model, string $prompt, ?array $responseSchema = null, ?int $maxOutputTokens = null): array
     {
-        return [
-            'model' => $model,
-            'messages' => [['role' => 'user', 'content' => $prompt]],
-            'response_format' => ['type' => 'json_object'],
-        ];
+        return $this->buildOpenAiBody($model, $prompt, $responseSchema, $maxOutputTokens);
+    }
+
+    protected function downgradeSchemaBody(array $body, string $model, string $prompt, ?int $maxOutputTokens): ?array
+    {
+        if (($body['response_format']['type'] ?? null) === 'json_schema') {
+            return $this->buildOpenAiBody($model, $prompt, null, $maxOutputTokens);
+        }
+
+        return null;
     }
 
     protected function buildAgentRequestBody(AgentRequest $request): array

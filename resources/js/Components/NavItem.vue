@@ -48,38 +48,35 @@ const props = defineProps({
 })
 
 const linkClasses = computed(() => {
-    const base = 'flex items-center gap-1 transition-all duration-300 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-surface-base)] rounded-xl'
+    const base = 'flex items-center transition-colors duration-150 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-surface-base)]'
 
     if (props.isDesktop) {
-        const desktopBase = 'flex-row w-full px-3 py-2.5'
+        const desktopBase = 'flex-row gap-3 w-full min-h-[44px] px-3 py-2.5 rounded-[12px] text-[13px] font-medium'
         if (props.active) {
-            return `${base} ${desktopBase} text-purple-400 bg-purple-500/10 border border-purple-500/20`
+            return `${base} ${desktopBase} text-[var(--color-on-primary-container)] bg-[var(--color-primary-container)]`
         }
-        return `${base} ${desktopBase} text-gray-500 hover:text-gray-300 hover:bg-white/5 border border-transparent`
+        return `${base} ${desktopBase} text-[var(--color-on-surface-variant)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-container)]`
     }
 
-    // Mobile: centered and full-height link
-    return `${base} flex-col items-center justify-center flex-1 h-12 relative`
+    // Mobile: ikon 24 + label 12, center di dalam pill nav.
+    return `${base} flex-col justify-center gap-0.5 flex-1 h-full min-w-0`
 })
 
 const iconWrapperClasses = computed(() => {
     if (props.isDesktop) return 'w-5 h-5 shrink-0'
-    // Mobile active state: scale up and color; ikon digeser naik agar
-    // tidak berdempet dengan label yang kini selalu tampil
-    if (props.active) {
-        return 'w-6 h-6 p-0.5 rounded-lg bg-purple-500/10 shrink-0 transform scale-110 text-purple-400 transition-all duration-300'
-    }
-    return 'w-6 h-6 shrink-0 transform -translate-y-1 text-gray-500 transition-all duration-300'
+    return props.active
+        ? 'w-6 h-6 shrink-0 text-[var(--color-primary)]'
+        : 'w-6 h-6 shrink-0 text-[var(--color-on-surface-variant)]'
 })
 
 const labelClasses = computed(() => {
     if (props.isDesktop) {
         if (!props.sidebarOpen) return 'hidden'
-        return 'text-2xs font-bold tracking-wider uppercase'
+        return 'text-[13px] font-medium leading-5'
     }
-    // Mobile: label selalu tampil di bawah ikon (paritas M3 navbar);
-    // 11px — sebelumnya 9px + tersembunyi saat nonaktif (hasil audit mobile)
-    return 'text-[11px] font-bold tracking-wider uppercase leading-none transition-all duration-300'
+    return props.active
+        ? 'text-[12px] font-semibold leading-4 text-[var(--color-primary)]'
+        : 'text-[12px] font-medium leading-4 text-[var(--color-on-surface-variant)]'
 })
 </script>
 
@@ -93,29 +90,10 @@ const labelClasses = computed(() => {
         :aria-label="label"
         :title="label"
     >
-        <!-- Icon wrapper with lift-up animation on mobile active -->
-        <span
-            :class="[
-                iconWrapperClasses,
-                !isDesktop && active ? '-translate-y-1.5' : 'translate-y-0'
-            ]"
-            class="transition-all duration-300"
-            aria-hidden="true"
-        >
+        <span :class="iconWrapperClasses" aria-hidden="true">
             <slot name="icon" />
         </span>
 
-        <!-- Label selalu tampil (warna/weight berubah saat aktif) -->
-        <span
-            v-if="!isDesktop"
-            :class="[
-                labelClasses,
-                active ? 'text-purple-400' : 'text-gray-500'
-            ]"
-            class="absolute bottom-0.5"
-        >
-            {{ label }}
-        </span>
-        <span v-else :class="labelClasses">{{ label }}</span>
+        <span :class="labelClasses">{{ label }}</span>
     </Link>
 </template>

@@ -1,7 +1,7 @@
 <script setup>
 /**
  * Material/Welcome — halaman pembuka dengan desain M3 Expressive.
- * Dirender saat ui_theme = 'm3' (default aplikasi); pasangan Default UI
+ * Dirender saat ui_theme = 'm3' (tema alternatif); pasangan Default UI
  * ada di Pages/Welcome.vue. Salinan teks sengaja statis (bahasa
  * Indonesia) mengikuti halaman Welcome Default.
  */

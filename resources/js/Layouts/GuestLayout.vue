@@ -12,14 +12,23 @@ defineProps({
 
 <template>
     <Head :title="title" />
-    <div class="min-h-screen bg-[var(--color-surface-base)] text-[var(--color-text-primary)] font-sans antialiased selection:bg-[var(--color-brand)] selection:text-white flex flex-col items-center justify-center px-4 sm:px-6 py-10">
-        <div class="w-full max-w-md animate-slide-up">
-            <div class="text-center mb-8">
-                <ApplicationLogo class="w-14 h-14 rounded-xl mx-auto mb-4 shadow-sm" />
-                <slot name="header" />
+    <div class="min-h-screen bg-[var(--color-surface-base)] text-[var(--color-text-primary)] font-sans antialiased selection:bg-[var(--color-primary-container)] selection:text-[var(--color-on-primary-container)]">
+        <div class="w-full max-w-[420px] mx-auto min-h-screen flex flex-col px-4 sm:px-6 pt-6 pb-6">
+            <!-- Brand row: tile 32 + wordmark 15 -->
+            <div class="flex items-center gap-2.5 h-10 shrink-0">
+                <ApplicationLogo class="w-8 h-8 text-[17px]" />
+                <span class="text-[15px] leading-5 font-bold tracking-tight text-[var(--color-text-primary)]">
+                    Bendaharaku
+                </span>
             </div>
-            <slot />
-            <p class="text-center text-2xs text-[var(--color-text-muted)] mt-8">
+
+            <slot name="header" />
+
+            <div class="mt-6">
+                <slot />
+            </div>
+
+            <p class="mt-auto pt-10 text-center text-[12px] leading-4 text-[var(--color-text-muted)]">
                 &copy; {{ new Date().getFullYear() }} Bendaharaku
             </p>
         </div>

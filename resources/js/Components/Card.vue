@@ -85,15 +85,15 @@ const props = defineProps({
 
 const paddingClasses = computed(() => ({
     none: '',
-    sm:   'p-3 sm:p-4',
-    md:   'p-3 sm:p-5',
-    lg:   'p-4 sm:p-6',
-    xl:   'p-4 sm:p-6 lg:p-7',
+    sm:   'p-3',
+    md:   'p-4',
+    lg:   'p-5 sm:p-6',
+    xl:   'p-6 lg:p-7',
 }[props.padding]))
 
 const radiusClasses = computed(() => ({
-    xl:  'rounded-xl',
-    '2xl': 'rounded-2xl',
+    xl:  'rounded-[12px]',
+    '2xl': 'rounded-[16px]',
 }[props.radius]))
 
 const overflowClasses = computed(() => ({
@@ -103,9 +103,9 @@ const overflowClasses = computed(() => ({
 }[props.overflow]))
 
 const cardClasses = computed(() => [
-    'bg-[var(--color-surface-raised)] border border-[var(--color-border-default)] shadow-card',
+    'bg-[var(--color-surface-raised)] border border-[var(--color-border-subtle)] shadow-card',
     'relative',
-    props.hover ? 'group' : '',
+    props.hover ? 'group transition-shadow duration-200 hover:shadow-card-hover' : '',
     paddingClasses.value,
     radiusClasses.value,
     overflowClasses.value,
@@ -121,7 +121,7 @@ const cardClasses = computed(() => [
         <!-- Hover overlay — hanya render jika hover=true -->
         <div
             v-if="hover"
-            class="absolute inset-0 bg-white/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+            class="absolute inset-0 bg-[var(--color-on-surface)]/[0.03] opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
             aria-hidden="true"
         />
 
