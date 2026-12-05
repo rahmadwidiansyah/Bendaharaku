@@ -48,9 +48,9 @@ const weightLabel = (w: number) => {
 };
 
 const weightColor = (w: number) => {
-  if (w < 1) return 'bg-yellow-500/20 text-yellow-400';
-  if (w < 3) return 'bg-blue-500/20 text-blue-400';
-  return 'bg-green-500/20 text-green-400';
+  if (w < 1) return 'bg-[var(--color-status-warning)]/20 text-[var(--color-status-warning)]';
+  if (w < 3) return 'bg-[var(--color-status-info)]/20 text-[var(--color-status-info)]';
+  return 'bg-[var(--color-status-success)]/20 text-[var(--color-status-success)]';
 };
 
 const data = ref(props.memories?.data || []);
@@ -88,7 +88,7 @@ const links = ref(props.memories?.links || []);
           <input
             v-model="search"
             :placeholder="t('settings.ai.memory.manage.search_placeholder')"
-            class="w-full pl-10 pr-4 py-2.5 bg-[var(--color-surface-raised)] border border-[var(--color-border-default)] rounded-lg text-sm text-[var(--color-text-primary)] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)] focus:border-transparent transition-all"
+            class="w-full pl-10 pr-4 py-2.5 bg-[var(--color-surface-raised)] border border-[var(--color-border-default)] rounded-lg text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)] focus:border-transparent transition-all"
           />
         </div>
 
@@ -100,7 +100,7 @@ const links = ref(props.memories?.links || []);
             :class="[
               'px-3.5 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap transition-colors shrink-0',
               activeFilter === f.value
-                ? 'bg-[var(--color-brand)] text-[var(--color-text-primary)]'
+                ? 'bg-[var(--color-brand)] text-[var(--color-brand-on)]'
                 : 'bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-muted)]',
             ]"
           >
@@ -122,10 +122,10 @@ const links = ref(props.memories?.links || []);
               <p v-if="item.normalized_subject && item.normalized_subject !== item.keyword" class="text-xs text-[var(--color-text-muted)] truncate mt-0.5">{{ item.raw_subject }}</p>
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-[var(--color-text-secondary)]">
                 <span v-if="item.category">
-                  <span class="text-gray-600">#</span> {{ item.category }}
+                  <span class="text-[var(--color-text-muted)]">#</span> {{ item.category }}
                 </span>
                 <span v-if="item.wallet">
-                  <svg class="inline w-3 h-3 mr-0.5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="inline w-3 h-3 mr-0.5 text-[var(--color-text-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                   </svg>
                   {{ item.wallet }}
@@ -160,10 +160,10 @@ const links = ref(props.memories?.links || []);
 
       <!-- Empty State -->
       <div v-else class="text-center py-16">
-        <svg class="w-16 h-16 mx-auto text-gray-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-16 h-16 mx-auto text-[var(--color-text-muted)] mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
         </svg>
-        <h3 class="text-lg font-semibold text-gray-300">{{ t('settings.ai.memory.manage.empty_title') }}</h3>
+        <h3 class="text-lg font-semibold text-[var(--color-text-secondary)]">{{ t('settings.ai.memory.manage.empty_title') }}</h3>
         <p class="text-sm text-[var(--color-text-muted)] mt-2 max-w-sm mx-auto">{{ t('settings.ai.memory.manage.empty_description') }}</p>
       </div>
 
@@ -174,7 +174,7 @@ const links = ref(props.memories?.links || []);
             v-if="link.url"
             :href="link.url"
             v-html="link.label"
-            :class="['px-3 py-1 text-sm rounded-md', link.active ? 'bg-[var(--color-brand)] text-[var(--color-text-primary)] font-bold' : 'bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)] border border-[var(--color-border-default)] hover:text-[var(--color-text-primary)]']"
+            :class="['px-3 py-1 text-sm rounded-md', link.active ? 'bg-[var(--color-brand)] text-[var(--color-brand-on)] font-bold' : 'bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)] border border-[var(--color-border-default)] hover:text-[var(--color-text-primary)]']"
           />
           <span v-else v-html="link.label" class="px-3 py-1 text-sm rounded-md bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)] border border-[var(--color-border-default)]" />
         </template>

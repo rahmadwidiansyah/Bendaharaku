@@ -8,7 +8,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-    <M3SkeletonPage width="content" gap="lg" title subtitle :aria-label="t('common.loading')">
+    <M3SkeletonPage width="content" gap="md" title subtitle :aria-label="t('common.loading')">
         <M3Card variant="outlined" padding="md" class="m3-tx-skel__filters">
             <div class="m3-tx-skel__search">
                 <M3SkeletonBlock height="var(--m3-size-text-field)" radius="var(--m3-radius-xs)" />

@@ -66,7 +66,7 @@ const types = [
                 'flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-2xs font-bold uppercase tracking-wider transition-all whitespace-nowrap overflow-hidden',
                 modelValue === t.key
                     ? 'bg-gray-800 text-purple-500 border border-white/10 flex-1 px-3'
-                    : 'text-gray-500 hover:text-white px-3 border border-transparent',
+                    : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] px-3 border border-transparent',
             ]"
             @click="$emit('update:modelValue', t.key)"
         >

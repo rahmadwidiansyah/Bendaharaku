@@ -541,7 +541,7 @@ const handleBack = () => router.visit(route('dashboard'))
 
                             <!-- Wallet picker dengan tombol swap -->
                             <div class="bg-[var(--color-surface-raised)] border border-[var(--color-border-subtle)] rounded-[16px] p-4">
-                                <p class="text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-3 text-center">{{ t('transaction.transferFunds') }}</p>
+                                <p class="text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-3 text-center">{{ t('transaction.transferFunds') }}</p>
 
                                 <!-- Source wallet -->
                                 <button type="button" @click="openWalletModal('source')"
@@ -551,7 +551,7 @@ const handleBack = () => router.visit(route('dashboard'))
                                         <AppIcon :icon="selectedSourceWallet?.icon" :fallback="selectedSourceWallet ? 'wallet' : 'circle-plus'" iconClass="w-5 h-5" />
                                     </span>
                                     <span class="flex-1 min-w-0">
-                                        <span class="block text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ t('transaction.detail.from') }}</span>
+                                        <span class="block text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ t('transaction.detail.from') }}</span>
                                         <span class="block text-[15px] leading-6 font-semibold truncate" :class="selectedSourceWallet ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)]'">
                                             {{ selectedSourceWallet?.name || t('transaction.chooseSourceWallet') }}
                                         </span>
@@ -591,7 +591,7 @@ const handleBack = () => router.visit(route('dashboard'))
                                         <AppIcon :icon="selectedDestWallet?.icon" :fallback="selectedDestWallet ? 'wallet' : 'circle-plus'" iconClass="w-5 h-5" />
                                     </span>
                                     <span class="flex-1 min-w-0">
-                                        <span class="block text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ t('transaction.detail.to') }}</span>
+                                        <span class="block text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ t('transaction.detail.to') }}</span>
                                         <span class="block text-[15px] leading-6 font-semibold truncate" :class="selectedDestWallet ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)]'">
                                             {{ selectedDestWallet?.name || t('transaction.chooseDestWallet') }}
                                         </span>
@@ -615,7 +615,7 @@ const handleBack = () => router.visit(route('dashboard'))
                         <!-- Nominal + action bar -->
                         <div class="shrink-0 px-4 pb-2 pt-1 border-t border-[var(--color-border-subtle)]">
                             <div class="text-center py-2">
-                                <p class="text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-0.5">{{ t('transaction.amount') }}</p>
+                                <p class="text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-0.5">{{ t('transaction.amount') }}</p>
                                 <p class="tnum text-[32px] leading-10 font-bold tracking-tight"
                                     :class="transferErrors.amount ? 'text-[var(--color-error)]' : 'text-[var(--color-text-primary)]'">
                                     <span class="text-[18px] leading-7 font-semibold text-[var(--color-text-muted)] mr-1">Rp</span>{{ parseInt(rawAmount || 0).toLocaleString('id-ID') }}
@@ -784,7 +784,7 @@ const handleBack = () => router.visit(route('dashboard'))
                                 <AppIcon :icon="(isMoneyIn ? selectedDestWallet : selectedSourceWallet)?.icon" :fallback="(isMoneyIn ? selectedDestWallet : selectedSourceWallet) ? 'wallet' : 'circle-plus'" iconClass="w-5 h-5" />
                             </span>
                             <span class="flex-1 min-w-0">
-                                <span class="block text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ t('transaction.wallet') }}</span>
+                                <span class="block text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ t('transaction.wallet') }}</span>
                                 <span class="block text-[15px] leading-6 font-semibold text-[var(--color-text-primary)] truncate">{{ (isMoneyIn ? selectedDestWallet : selectedSourceWallet)?.name || t('transaction.chooseWallet') }}</span>
                             </span>
                             <svg class="w-5 h-5 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -805,7 +805,7 @@ const handleBack = () => router.visit(route('dashboard'))
                     <!-- Nominal + action bar -->
                     <div class="shrink-0 px-4 pb-2 pt-1">
                         <div class="text-center py-2">
-                            <p class="text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-0.5">{{ t('transaction.amount') }}</p>
+                            <p class="text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-0.5">{{ t('transaction.amount') }}</p>
                             <p class="tnum text-[32px] leading-10 font-bold tracking-tight text-[var(--color-text-primary)]">
                                 <span class="text-[18px] leading-7 font-semibold text-[var(--color-text-muted)] mr-1">Rp</span>{{ parseInt(rawAmount || 0).toLocaleString('id-ID') }}
                             </p>

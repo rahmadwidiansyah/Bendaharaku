@@ -109,7 +109,7 @@ onUnmounted(() => {
         <button
           @click="handleSave"
           :disabled="saving"
-          class="px-4 py-2 bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] disabled:bg-surface-muted disabled:cursor-not-allowed text-[var(--color-text-primary)] rounded-lg text-sm font-medium transition-colors"
+          class="px-4 py-2 bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] disabled:bg-surface-muted disabled:cursor-not-allowed text-[var(--color-brand-on)] rounded-lg text-sm font-medium transition-colors"
         >
           {{ saving ? t('common.saving') : t('common.save') }}
         </button>

@@ -45,10 +45,10 @@ const label = computed(() => {
 
 const colorClass = computed(() => {
   switch (providerType.value) {
-    case 'gemini': return 'text-blue-400 bg-blue-500/8 border-blue-500/20'
-    case 'openai': return 'text-emerald-400 bg-emerald-500/8 border-emerald-500/20'
-    case 'deepseek': return 'text-cyan-400 bg-cyan-500/8 border-cyan-500/20'
-    case 'python': return 'text-yellow-400 bg-yellow-500/8 border-yellow-500/20'
+    case 'gemini': return 'text-[var(--color-provider-gemini-text)] bg-[var(--color-provider-gemini)]/8 border-[var(--color-provider-gemini)]/20'
+    case 'openai': return 'text-[var(--color-provider-openai-text)] bg-[var(--color-provider-openai)]/8 border-[var(--color-provider-openai)]/20'
+    case 'deepseek': return 'text-[var(--color-provider-deepseek-text)] bg-[var(--color-provider-deepseek)]/8 border-[var(--color-provider-deepseek)]/20'
+    case 'python': return 'text-[var(--color-provider-python-text)] bg-[var(--color-provider-python)]/8 border-[var(--color-provider-python)]/20'
     default: return 'text-[var(--color-text-secondary)] bg-gray-500/8 border-gray-500/20'
   }
 })

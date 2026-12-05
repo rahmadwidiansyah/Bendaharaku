@@ -176,7 +176,7 @@ onUnmounted(() => document.removeEventListener('click', closePhotoMenu));
                 </svg>
                 {{ t('settings.ai.bot.avatar.upload_button') }}
               </button>
-              <button v-if="botAvatarUrl" type="button" @click="deleteBotAvatar" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-red-400 hover:bg-white/10 transition-colors border-t border-white/5">
+              <button v-if="botAvatarUrl" type="button" @click="deleteBotAvatar" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-[var(--color-status-danger)] hover:bg-white/10 transition-colors border-t border-white/5">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                 </svg>
@@ -196,7 +196,7 @@ onUnmounted(() => document.removeEventListener('click', closePhotoMenu));
               v-model="form.bot_name"
               type="text"
               :placeholder="t('settings.ai.bot.name.placeholder')"
-              class="w-full px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-lg sm:rounded-xl text-[var(--color-text-primary)] placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all text-sm"
+              class="w-full px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-lg sm:rounded-xl text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-purple-500 transition-all text-sm"
             />
 
             <!-- Name Suggestion Chips -->
@@ -252,9 +252,9 @@ onUnmounted(() => document.removeEventListener('click', closePhotoMenu));
                 rows="2"
                 maxlength="500"
                 :placeholder="t('chatBot.persona.custom.placeholder')"
-                class="w-full px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-lg sm:rounded-xl text-[var(--color-text-primary)] placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all text-sm resize-none"
+                class="w-full px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-lg sm:rounded-xl text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-purple-500 transition-all text-sm resize-none"
               ></textarea>
-              <p v-if="form.errors['bot_persona.custom_instructions']" class="text-2xs text-red-400">{{ form.errors['bot_persona.custom_instructions'] }}</p>
+              <p v-if="form.errors['bot_persona.custom_instructions']" class="text-2xs text-[var(--color-status-danger)]">{{ form.errors['bot_persona.custom_instructions'] }}</p>
             </div>
 
             <button
@@ -272,7 +272,7 @@ onUnmounted(() => document.removeEventListener('click', closePhotoMenu));
           <button
             type="submit"
             :disabled="form.processing"
-            class="px-4 py-2 sm:px-6 sm:py-3 bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] disabled:bg-[var(--color-surface-muted)] disabled:cursor-not-allowed text-[var(--color-text-primary)] rounded-lg sm:rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-purple-900/20"
+            class="px-4 py-2 sm:px-6 sm:py-3 bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] disabled:bg-[var(--color-surface-muted)] disabled:cursor-not-allowed text-[var(--color-brand-on)] rounded-lg sm:rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-purple-900/20"
           >
             <span v-if="form.processing" class="flex items-center gap-2">
               <svg class="animate-spin w-3.5 h-3.5" fill="none" viewBox="0 0 24 24">

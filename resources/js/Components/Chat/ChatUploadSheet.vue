@@ -97,8 +97,8 @@ function onFileSelected(event) {
                 @click="openGallery"
                 class="w-full flex items-center gap-4 py-3.5 hover:bg-white/5 active:bg-white/8 transition-colors text-left"
             >
-                <div class="w-11 h-11 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <div class="w-11 h-11 rounded-2xl bg-[var(--color-status-info)]/10 border border-[var(--color-status-info)]/20 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-[var(--color-status-info)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                 </div>

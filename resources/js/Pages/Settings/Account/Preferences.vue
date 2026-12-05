@@ -85,7 +85,7 @@ const handleSave = async () => {
           <button
             type="submit"
             :disabled="saving"
-            class="px-4 py-2 sm:px-6 sm:py-3 bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] disabled:bg-[var(--color-surface-muted)] disabled:cursor-not-allowed text-[var(--color-text-primary)] rounded-lg sm:rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-purple-900/20"
+            class="px-4 py-2 sm:px-6 sm:py-3 bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] disabled:bg-[var(--color-surface-muted)] disabled:cursor-not-allowed text-[var(--color-brand-on)] rounded-lg sm:rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-purple-900/20"
           >
             <span v-if="saving" class="flex items-center gap-2">
               <svg class="animate-spin w-3.5 h-3.5" fill="none" viewBox="0 0 24 24">

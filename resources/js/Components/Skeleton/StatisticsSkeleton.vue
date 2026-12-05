@@ -1,5 +1,5 @@
 <template>
-    <div class="p-4 sm:p-5 space-y-4 sm:space-y-5 animate-pulse">
+    <div class="px-4 pt-3 sm:px-6 lg:px-8 pb-40 w-full lg:max-w-7xl mx-auto space-y-4 sm:space-y-5 animate-pulse">
         <!-- Header -->
         <div class="flex items-end justify-between gap-3">
             <div class="space-y-1.5">

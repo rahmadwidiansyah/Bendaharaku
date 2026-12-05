@@ -331,7 +331,7 @@ const saveAppearance = () => {
                 class="flex-1 bg-transparent border-none text-sm text-text-primary font-mono placeholder-text-muted focus:ring-0 focus:outline-none"
               />
             </div>
-            <p v-if="customHex && !customHexValid" class="mt-1 text-2xs text-expense-text ml-1">
+            <p v-if="customHex && !customHexValid" class="mt-1 text-2xs text-[var(--color-status-danger)] ml-1">
               Format HEX tidak valid. Gunakan format #RRGGBB atau #RGB.
             </p>
           </div>

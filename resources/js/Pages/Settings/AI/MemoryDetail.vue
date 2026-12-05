@@ -18,22 +18,22 @@ const { t } = useI18n();
 const { showToast } = useToast();
 
 const weightColor = (w: number) => {
-  if (w < 1) return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30';
-  if (w < 3) return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
-  return 'bg-green-500/20 text-green-400 border-green-500/30';
+  if (w < 1) return 'bg-[var(--color-status-warning)]/20 text-[var(--color-status-warning)] border-[var(--color-status-warning)]/30';
+  if (w < 3) return 'bg-[var(--color-status-info)]/20 text-[var(--color-status-info)] border-[var(--color-status-info)]/30';
+  return 'bg-[var(--color-status-success)]/20 text-[var(--color-status-success)] border-[var(--color-status-success)]/30';
 };
 
 const actionBadge = (action: string) => {
   const badges: Record<string, string> = {
-    CREATED: 'bg-green-600/20 text-green-400 border-green-600/30',
-    REWARDED: 'bg-blue-600/20 text-blue-400 border-blue-600/30',
-    DECAYED: 'bg-yellow-600/20 text-yellow-400 border-yellow-600/30',
-    PRUNED: 'bg-red-600/20 text-red-400 border-red-600/30',
-    UPDATED: 'bg-[var(--color-brand)]/20 text-purple-400 border-purple-600/30',
-    DELETED: 'bg-red-600/20 text-red-400 border-red-600/30',
-    CONFLICT: 'bg-orange-600/20 text-orange-400 border-orange-600/30',
-    MERGE: 'bg-cyan-600/20 text-cyan-400 border-cyan-600/30',
-    REBUILT: 'bg-cyan-600/20 text-cyan-400 border-cyan-600/30',
+    CREATED: 'bg-[var(--color-status-success)]/20 text-[var(--color-status-success)] border-[var(--color-status-success)]/30',
+    REWARDED: 'bg-[var(--color-status-info)]/20 text-[var(--color-status-info)] border-[var(--color-status-info)]/30',
+    DECAYED: 'bg-[var(--color-status-warning)]/20 text-[var(--color-status-warning)] border-[var(--color-status-warning)]/30',
+    PRUNED: 'bg-[var(--color-status-danger)]/20 text-[var(--color-status-danger)] border-[var(--color-status-danger)]/30',
+    UPDATED: 'bg-[var(--color-brand)]/20 text-[var(--color-brand)] border-[var(--color-brand)]/30',
+    DELETED: 'bg-[var(--color-status-danger)]/20 text-[var(--color-status-danger)] border-[var(--color-status-danger)]/30',
+    CONFLICT: 'bg-[var(--color-status-warning)]/20 text-[var(--color-status-warning)] border-[var(--color-status-warning)]/30',
+    MERGE: 'bg-[var(--color-status-info)]/20 text-[var(--color-status-info)] border-[var(--color-status-info)]/30',
+    REBUILT: 'bg-[var(--color-status-info)]/20 text-[var(--color-status-info)] border-[var(--color-status-info)]/30',
   };
   return badges[action] || 'bg-gray-600/20 text-[var(--color-text-secondary)] border-gray-600/30';
 };
@@ -88,7 +88,7 @@ function toggleMeta(id: number) {
           <button
             type="button"
             @click="showDelete = true"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-expense-bg border border-expense-border text-expense-text hover:bg-expense-bg-hover text-xs font-bold transition-colors shrink-0"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--color-status-danger)]/10 border border-[var(--color-status-danger)]/25 text-[var(--color-status-danger)] hover:bg-[var(--color-status-danger)]/15 text-xs font-bold transition-colors shrink-0"
           >
             <AppIcon icon="trash-2" iconClass="w-3.5 h-3.5" />
             {{ t('settings.ai.memory.detail.delete_button') }}
@@ -141,7 +141,7 @@ function toggleMeta(id: number) {
             <AppIcon icon="wallet" iconClass="w-3 h-3 text-[var(--color-text-muted)]" />
             {{ memory.wallet }}
           </span>
-          <span v-if="memory.contributions_count !== undefined" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium">
+          <span v-if="memory.contributions_count !== undefined" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--color-status-info)]/10 border border-[var(--color-status-info)]/20 text-[var(--color-status-info)] text-xs font-medium">
             {{ memory.contributions_count }} {{ t('settings.ai.memory.detail.contributions_count') }}
           </span>
         </div>
@@ -213,8 +213,8 @@ function toggleMeta(id: number) {
         <h3 class="text-sm font-semibold text-gray-300 mb-4">{{ t('settings.ai.memory.detail.contributions_title') }} <span class="text-[var(--color-text-muted)] font-normal">({{ memory.contributions.length }})</span></h3>
         <div class="divide-y divide-[var(--color-border-subtle)]">
           <div v-for="c in memory.contributions" :key="c.id" class="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-            <div class="w-8 h-8 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
-              <AppIcon :icon="c.target_type === 'wallet' ? 'wallet' : 'tag'" iconClass="w-4 h-4 text-blue-400" />
+            <div class="w-8 h-8 rounded-full bg-[var(--color-status-info)]/10 border border-[var(--color-status-info)]/20 flex items-center justify-center shrink-0">
+              <AppIcon :icon="c.target_type === 'wallet' ? 'wallet' : 'tag'" iconClass="w-4 h-4 text-[var(--color-status-info)]" />
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
@@ -280,7 +280,7 @@ function toggleMeta(id: number) {
                 {{ log.reason }}
               </div>
 
-              <div v-if="log.source" class="text-xs text-gray-600 mt-1">
+              <div v-if="log.source" class="text-xs text-[var(--color-text-muted)] mt-1">
                 {{ log.source }}
               </div>
 
@@ -301,8 +301,8 @@ function toggleMeta(id: number) {
       </div>
 
       <!-- Danger Zone -->
-      <div class="bg-expense-bg/30 border border-expense-border rounded-2xl p-5">
-        <h3 class="text-sm font-bold text-expense-text flex items-center gap-2">
+      <div class="bg-[var(--color-status-danger)]/5 border border-[var(--color-status-danger)]/25 rounded-2xl p-5">
+        <h3 class="text-sm font-bold text-[var(--color-status-danger)] flex items-center gap-2">
           <AppIcon icon="triangle-alert" iconClass="w-4 h-4" />
           {{ t('settings.ai.memory.detail.danger_title') }}
         </h3>
@@ -310,7 +310,7 @@ function toggleMeta(id: number) {
         <button
           type="button"
           @click="showDelete = true"
-          class="mt-3 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-expense-bg border border-expense-border text-expense-text hover:bg-expense-bg-hover text-xs font-bold transition-colors"
+          class="mt-3 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--color-status-danger)]/10 border border-[var(--color-status-danger)]/25 text-[var(--color-status-danger)] hover:bg-[var(--color-status-danger)]/15 text-xs font-bold transition-colors"
         >
           <AppIcon icon="trash-2" iconClass="w-4 h-4" />
           {{ t('settings.ai.memory.detail.delete_button') }}
@@ -320,18 +320,18 @@ function toggleMeta(id: number) {
 
     <BaseModal :show="showDelete" max-width="sm" @close="showDelete = false">
       <div class="text-center px-1">
-        <div class="w-14 h-14 rounded-full bg-expense-bg text-expense-text mx-auto flex items-center justify-center mb-4 border border-expense-border">
+        <div class="w-14 h-14 rounded-full bg-[var(--color-status-danger)]/10 text-[var(--color-status-danger)] mx-auto flex items-center justify-center mb-4 border border-[var(--color-status-danger)]/25">
           <AppIcon icon="trash-2" iconClass="w-7 h-7" />
         </div>
         <h3 class="text-base font-black text-[var(--color-text-primary)] mb-2">{{ t('settings.ai.memory.detail.delete_confirm_title') }}</h3>
         <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed break-words">{{ t('settings.ai.memory.detail.delete_confirm_desc', { keyword: memory.keyword, count: memory.contributions_count ?? 0 }) }}</p>
-        <p class="text-2xs text-expense-text/80 mt-2">{{ t('settings.ai.memory.detail.delete_confirm_warn') }}</p>
+        <p class="text-2xs text-[var(--color-status-danger)] mt-2">{{ t('settings.ai.memory.detail.delete_confirm_warn') }}</p>
       </div>
       <template #footer>
         <button type="button" :disabled="isDeleting" @click="showDelete = false" class="flex-1 py-3 rounded-xl bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] text-[var(--color-text-secondary)] text-xs font-bold uppercase tracking-widest hover:border-[var(--color-border-strong)] transition-all disabled:opacity-50">
           {{ t('common.cancel') }}
         </button>
-        <button type="button" :disabled="isDeleting" @click="confirmDelete" class="flex-1 py-3 rounded-xl bg-expense-chart text-white text-xs font-black uppercase tracking-widest hover:opacity-90 transition-all disabled:opacity-50 inline-flex items-center justify-center gap-2">
+        <button type="button" :disabled="isDeleting" @click="confirmDelete" class="flex-1 py-3 rounded-xl bg-[var(--color-status-danger-action)] text-[var(--color-status-danger-action-text)] text-xs font-black uppercase tracking-widest hover:bg-[var(--color-status-danger-action-hover)] transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-2">
           <svg v-if="isDeleting" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
           {{ t('settings.ai.memory.detail.delete_confirm') }}
         </button>

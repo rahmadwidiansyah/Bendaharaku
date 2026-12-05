@@ -185,7 +185,7 @@ onBeforeUnmount(() => {
           'transition-all duration-200',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]/50',
           canSend
-            ? 'bg-[var(--color-brand)] text-[var(--color-text-primary)] shadow-lg shadow-[var(--color-brand)]/25 hover:bg-[var(--color-brand-hover)] active:scale-95 active:shadow-none'
+            ? 'bg-[var(--color-brand)] text-[var(--color-brand-on)] shadow-lg shadow-[var(--color-brand)]/25 hover:bg-[var(--color-brand-hover)] active:scale-95 active:shadow-none'
             : 'bg-[var(--color-surface-muted)]/80 border border-[var(--color-border-subtle)] text-[var(--color-text-muted)] cursor-not-allowed',
         ]"
         :aria-label="t('chat.sendButton')"

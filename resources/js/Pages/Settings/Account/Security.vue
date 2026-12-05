@@ -122,10 +122,10 @@ const handleUpdatePassword = () => {
               v-model="form.current_password"
               type="password"
               required
-              class="w-full px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-lg sm:rounded-xl text-[var(--color-text-primary)] placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all text-sm"
+              class="w-full px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-lg sm:rounded-xl text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-purple-500 transition-all text-sm"
               :placeholder="t('profile.currentPassword')"
             />
-            <p v-if="form.errors.current_password" class="mt-1 text-2xs text-red-500 font-semibold ml-1">{{ form.errors.current_password }}</p>
+            <p v-if="form.errors.current_password" class="mt-1 text-2xs text-[var(--color-status-danger)] font-semibold ml-1">{{ form.errors.current_password }}</p>
           </div>
 
           <!-- New Password -->
@@ -137,10 +137,10 @@ const handleUpdatePassword = () => {
               v-model="form.password"
               type="password"
               required
-              class="w-full px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-lg sm:rounded-xl text-[var(--color-text-primary)] placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all text-sm"
+              class="w-full px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-lg sm:rounded-xl text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-purple-500 transition-all text-sm"
               :placeholder="t('profile.newPassword')"
             />
-            <p v-if="form.errors.password" class="mt-1 text-2xs text-red-500 font-semibold ml-1">{{ form.errors.password }}</p>
+            <p v-if="form.errors.password" class="mt-1 text-2xs text-[var(--color-status-danger)] font-semibold ml-1">{{ form.errors.password }}</p>
           </div>
 
           <!-- Confirm New Password -->
@@ -152,10 +152,10 @@ const handleUpdatePassword = () => {
               v-model="form.password_confirmation"
               type="password"
               required
-              class="w-full px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-lg sm:rounded-xl text-[var(--color-text-primary)] placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all text-sm"
+              class="w-full px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] rounded-lg sm:rounded-xl text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-purple-500 transition-all text-sm"
               :placeholder="t('profile.confirmPassword')"
             />
-            <p v-if="form.errors.password_confirmation" class="mt-1 text-2xs text-red-500 font-semibold ml-1">{{ form.errors.password_confirmation }}</p>
+            <p v-if="form.errors.password_confirmation" class="mt-1 text-2xs text-[var(--color-status-danger)] font-semibold ml-1">{{ form.errors.password_confirmation }}</p>
           </div>
 
           <!-- Save Button -->
@@ -163,7 +163,7 @@ const handleUpdatePassword = () => {
             <button
               type="submit"
               :disabled="form.processing"
-              class="w-full sm:w-auto px-4 py-2 sm:px-5 sm:py-3 bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] disabled:bg-[var(--color-surface-muted)] disabled:cursor-not-allowed text-[var(--color-text-primary)] rounded-lg sm:rounded-xl text-xs font-bold uppercase tracking-wider transition-all"
+              class="w-full sm:w-auto px-4 py-2 sm:px-5 sm:py-3 bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] disabled:bg-[var(--color-surface-muted)] disabled:cursor-not-allowed text-[var(--color-brand-on)] rounded-lg sm:rounded-xl text-xs font-bold uppercase tracking-wider transition-all"
             >
               {{ form.processing ? t('common.saving') : t('settings.account.security.password.change_button') }}
             </button>
@@ -182,7 +182,7 @@ const handleUpdatePassword = () => {
             :class="[
               'flex items-start gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-lg sm:rounded-xl border transition-colors',
               session.is_current
-                ? 'bg-green-500/5 border-green-500/20'
+                ? 'bg-[var(--color-status-success)]/5 border-[var(--color-status-success)]/20'
                 : 'bg-[var(--color-surface-muted)]/50 border-white/5',
             ]"
           >
@@ -194,7 +194,7 @@ const handleUpdatePassword = () => {
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
                 <p class="text-xs sm:text-sm font-semibold text-[var(--color-text-primary)]">{{ parseBrowser(session.user_agent) }}</p>
-                <span v-if="session.is_current" class="px-1.5 py-0.5 rounded-full text-2xs font-bold bg-green-500/20 text-green-400 border border-green-500/30">
+                <span v-if="session.is_current" class="px-1.5 py-0.5 rounded-full text-2xs font-bold bg-[var(--color-status-success)]/20 text-[var(--color-status-success)] border border-[var(--color-status-success)]/30">
                   {{ t('settings.account.security.login_activity.current') }}
                 </span>
               </div>

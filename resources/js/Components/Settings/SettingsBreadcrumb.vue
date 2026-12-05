@@ -32,13 +32,13 @@ const lastCrumb = computed<Breadcrumb | null>(() => {
   <nav aria-label="breadcrumb" class="flex items-center gap-1.5 text-sm">
     <Link
       href="/settings"
-      class="text-gray-500 hover:text-gray-300 transition-colors text-xs"
+      class="text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)] transition-colors text-xs"
     >
       {{ t('settings.title') }}
     </Link>
 
     <template v-if="lastCrumb">
-      <span class="text-gray-500 text-xs">/</span>
+      <span class="text-[var(--color-text-muted)] text-xs">/</span>
       <Link
         v-if="lastCrumb.href"
         :href="lastCrumb.href"

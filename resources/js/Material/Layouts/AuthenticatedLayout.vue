@@ -600,8 +600,8 @@ const showSkeleton = computed(() =>
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--m3-size-touch-target);
-    height: var(--m3-size-touch-target);
+    width: var(--m3-size-touch-target-lg);
+    height: var(--m3-size-touch-target-lg);
     border-radius: var(--m3-radius-md);
     transition: transform var(--m3-motion-fast-spatial-duration) var(--m3-motion-fast-spatial);
 }
@@ -666,8 +666,8 @@ const showSkeleton = computed(() =>
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--m3-size-touch-target);
-    height: var(--m3-size-touch-target);
+    width: var(--m3-size-touch-target-lg);
+    height: var(--m3-size-touch-target-lg);
     border-radius: var(--m3-radius-full);
     color: var(--m3-color-on-surface-variant);
     overflow: hidden;
@@ -709,8 +709,8 @@ const showSkeleton = computed(() =>
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--m3-size-touch-target);
-    height: var(--m3-size-touch-target);
+    width: var(--m3-size-touch-target-lg);
+    height: var(--m3-size-touch-target-lg);
     border-radius: var(--m3-radius-full);
     overflow: hidden;
     background: var(--m3-color-primary-container);
@@ -874,8 +874,8 @@ const showSkeleton = computed(() =>
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--m3-size-touch-target);
-    height: var(--m3-size-touch-target);
+    width: var(--m3-size-touch-target-lg);
+    height: var(--m3-size-touch-target-lg);
     border: none;
     border-radius: var(--m3-radius-full);
     background: transparent;

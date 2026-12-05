@@ -123,7 +123,7 @@ const formatDateRange = () => {
             </div>
 
             <div class="flex items-center gap-2 mb-3">
-                <h3 class="text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] shrink-0">{{ $t('category.show.transactions') }}</h3>
+                <h3 class="text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] shrink-0">{{ $t('category.show.transactions') }}</h3>
                 <span class="flex-1 h-px bg-[var(--color-border-subtle)]" aria-hidden="true"></span>
             </div>
 

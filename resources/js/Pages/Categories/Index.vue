@@ -83,7 +83,7 @@ const getHeaderText = (typeName) => {
                 class="mb-5 animate-fade-in-up" :style="{ animationDelay: (index * 80) + 'ms' }">
                 <div class="flex items-center gap-2 mb-2 px-1">
                     <span class="w-1.5 h-1.5 rounded-full" :class="getTheme(typeName).bg"></span>
-                    <h2 class="text-[11px] leading-4 font-semibold uppercase tracking-[0.06em]" :class="getTheme(typeName).text">
+                    <h2 class="text-label-sm leading-4 font-semibold uppercase tracking-[0.06em]" :class="getTheme(typeName).text">
                         {{ getHeaderText(typeName) }}
                     </h2>
                     <span class="text-[11px] leading-4 text-[var(--color-text-disabled)]">· {{ categories.length }}</span>

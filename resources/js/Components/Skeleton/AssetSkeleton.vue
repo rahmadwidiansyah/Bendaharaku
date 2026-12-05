@@ -1,41 +1,24 @@
 <template>
-    <div class="p-4 sm:p-5 space-y-4 sm:space-y-5 animate-pulse">
-        <!-- Total balance card -->
-        <div class="p-5 sm:p-6 rounded-2xl bg-[var(--color-surface-muted)] space-y-3">
-            <div class="h-2.5 w-24 sm:w-28 rounded-full bg-[var(--color-surface-overlay)]"></div>
-            <div class="h-6 sm:h-7 w-40 sm:w-48 rounded-full bg-[var(--color-surface-overlay)]"></div>
+    <div class="px-4 pt-4 pb-6 sm:px-6 lg:px-8 w-full lg:max-w-5xl mx-auto space-y-4 sm:space-y-5 animate-pulse">
+        <div class="hidden lg:block space-y-2 mb-4">
+            <div class="h-3 w-24 rounded-full bg-[var(--color-surface-muted)]"></div>
+            <div class="h-7 w-40 rounded-full bg-[var(--color-surface-overlay)]"></div>
         </div>
 
-        <!-- Section: Liquid -->
-        <div class="space-y-2.5 sm:space-y-3">
-            <div class="h-2.5 w-14 sm:w-16 rounded-full bg-[var(--color-surface-muted)]"></div>
-            <div v-for="i in 3" :key="'l'+i" class="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-[var(--color-surface-muted)]/60">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[var(--color-surface-overlay)] shrink-0"></div>
-                <div class="flex-1 space-y-2 min-w-0">
-                    <div class="h-3 w-2/5 rounded-full bg-[var(--color-surface-overlay)]"></div>
-                    <div class="h-2.5 w-1/4 rounded-full bg-[var(--color-surface-muted)]"></div>
+        <div class="h-32 sm:h-36 rounded-2xl bg-[var(--color-surface-muted)]"></div>
+        <div class="h-12 rounded-full bg-[var(--color-surface-muted)]"></div>
+
+        <section v-for="group in 2" :key="group" class="space-y-3">
+            <div class="h-6 w-32 rounded-full bg-[var(--color-surface-muted)]"></div>
+            <div class="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
+                <div v-for="wallet in 3" :key="wallet" class="flex flex-col justify-between min-h-24 p-4 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-raised)]">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-full bg-[var(--color-surface-muted)] shrink-0"></div>
+                        <div class="h-4 w-3/5 rounded-full bg-[var(--color-surface-muted)]"></div>
+                    </div>
+                    <div class="h-5 w-2/3 rounded-full bg-[var(--color-surface-muted)] mt-3"></div>
                 </div>
-                <div class="h-3 w-14 sm:w-16 rounded-full bg-[var(--color-surface-overlay)] shrink-0"></div>
             </div>
-        </div>
-
-        <!-- Section: Investasi -->
-        <div class="space-y-2.5 sm:space-y-3">
-            <div class="h-2.5 w-20 sm:w-24 rounded-full bg-[var(--color-surface-muted)]"></div>
-            <div v-for="i in 2" :key="'a'+i" class="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-[var(--color-surface-muted)]/60">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[var(--color-surface-overlay)] shrink-0"></div>
-                <div class="flex-1 space-y-2 min-w-0">
-                    <div class="h-3 w-2/5 rounded-full bg-[var(--color-surface-overlay)]"></div>
-                    <div class="h-2.5 w-1/4 rounded-full bg-[var(--color-surface-muted)]"></div>
-                </div>
-                <div class="h-3 w-14 sm:w-16 rounded-full bg-[var(--color-surface-overlay)] shrink-0"></div>
-            </div>
-        </div>
-
-        <!-- Kewajiban grid -->
-        <div class="grid grid-cols-2 gap-3 sm:gap-4">
-            <div class="h-20 sm:h-24 rounded-xl bg-[var(--color-surface-muted)]/60"></div>
-            <div class="h-20 sm:h-24 rounded-xl bg-[var(--color-surface-muted)]/60"></div>
-        </div>
+        </section>
     </div>
 </template>

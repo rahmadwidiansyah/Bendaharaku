@@ -771,7 +771,7 @@ onBeforeUnmount(() => {
 
         <Head title="Analitik" />
 
-        <div class="px-4 sm:px-5 pb-40 w-full lg:max-w-7xl mx-auto lg:px-8 relative z-10 overflow-x-hidden">
+        <div class="px-4 sm:px-6 lg:px-8 pb-40 w-full lg:max-w-7xl mx-auto relative z-10 overflow-x-hidden">
 
             <!-- Date bar -->
             <div class="flex items-center justify-between pt-3 pb-1">
@@ -796,20 +796,20 @@ onBeforeUnmount(() => {
             <div class="grid grid-cols-2 gap-3 mb-5 lg:mb-6 animate-fade-in-up delay-100">
                 <div class="bg-linear-to-br from-success-deep to-success-mid/50 p-3 lg:p-4 rounded-xl border border-[var(--color-border-default)] relative overflow-hidden group">
                     <div class="flex items-center gap-1.5 mb-1 lg:mb-2">
-                        <div class="w-1 h-1.5 lg:w-1.5 lg:h-1.5 rounded-full bg-green-400"></div>
+                        <div class="w-1 h-1.5 lg:w-1.5 lg:h-1.5 rounded-full bg-[var(--color-income-text)]"></div>
                         <p class="text-2xs font-bold text-[var(--color-text-secondary)] uppercase tracking-widest">{{ $t('types.income') }}</p>
                     </div>
-                    <p class="text-sm lg:text-md font-black text-green-400 tracking-tighter wrap-break-words relative z-10 leading-tight">
+                    <p class="text-sm lg:text-md font-black text-[var(--color-income-text)] tracking-tighter wrap-break-words relative z-10 leading-tight">
                         <span class="text-2xs mr-0.5 opacity-70">+Rp</span>{{ formatNumber(totalIncome) }}
                     </p>
                 </div>
                 <div class="bg-linear-to-br from-danger-deep to-danger-mid/50 p-3 lg:p-4 rounded-xl border border-[var(--color-border-default)] relative overflow-hidden group">
                     <div class="flex items-center gap-1.5 mb-1 lg:mb-2">
-                        <div class="w-1 h-1.5 lg:w-1.5 lg:h-1.5 rounded-full bg-red-400"></div>
+                        <div class="w-1 h-1.5 lg:w-1.5 lg:h-1.5 rounded-full bg-[var(--color-expense-text)]"></div>
                         <p class="text-2xs font-bold text-[var(--color-text-secondary)] uppercase tracking-widest">{{ $t('types.expense') }}</p>
                     </div>
-                    <p class="text-sm lg:text-md font-black text-red-400 tracking-tighter wrap-break-words relative z-10 leading-tight">
-                        <span class="text-red-400 text-2xs mr-0.5 opacity-70">-Rp</span>{{ formatNumber(totalExpense) }}
+                    <p class="text-sm lg:text-md font-black text-[var(--color-expense-text)] tracking-tighter wrap-break-words relative z-10 leading-tight">
+                        <span class="text-[var(--color-expense-text)] text-2xs mr-0.5 opacity-70">-Rp</span>{{ formatNumber(totalExpense) }}
                     </p>
                 </div>
             </div>

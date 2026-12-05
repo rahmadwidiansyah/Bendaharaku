@@ -221,7 +221,7 @@ function onImgError(e, fallback) {
         <div v-if="hasStructuredCategorySections" class="px-3.5 pt-3 pb-2">
           <div v-for="(section, sIdx) in component.items" :key="sIdx" class="mb-4 last:mb-0">
             <div class="flex items-center gap-2 mb-2">
-              <AppIcon :icon="toLucide(section.type_icon)" iconClass="w-4 h-4 shrink-0 text-violet-400" fallback="folder" />
+              <AppIcon :icon="toLucide(section.type_icon)" iconClass="w-4 h-4 shrink-0 text-[var(--color-palette-violet-text)]" fallback="folder" />
               <h4 class="text-xs font-bold text-[var(--color-text-primary)] leading-tight">
                 {{ section.label_key ? t(section.label_key) : section.type_name }}
               </h4>

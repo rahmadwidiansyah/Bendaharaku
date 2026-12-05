@@ -93,7 +93,7 @@ const handleClick = (event) => {
         >
             <span
                 v-if="count > 0"
-                class="absolute top-1 right-1 min-w-[16px] h-4 px-0.5 rounded-full bg-red-500 text-[var(--color-text-primary)] text-[9px] font-black flex items-center justify-center leading-none border border-[var(--color-border-strong)] z-20"
+                class="absolute top-1 right-1 min-w-[16px] h-4 px-0.5 rounded-full bg-[var(--color-status-danger-action)] text-[var(--color-status-danger-action-text)] text-[9px] font-black flex items-center justify-center leading-none border border-[var(--color-border-strong)] z-20"
                 aria-hidden="true"
             >
                 {{ badgeLabel(count) }}

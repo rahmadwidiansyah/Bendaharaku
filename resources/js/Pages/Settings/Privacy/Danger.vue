@@ -42,7 +42,7 @@ const handleDeleteAccount = async () => {
           <button
             @click="showDeleteConfirm = true"
             :disabled="isDeleting || showDeleteConfirm"
-            class="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2.5 bg-red-600 hover:bg-red-700 disabled:bg-[var(--color-surface-muted)] disabled:cursor-not-allowed text-[var(--color-text-primary)] rounded-lg sm:rounded-xl text-sm font-medium transition-colors"
+            class="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-status-danger-action)] hover:bg-[var(--color-status-danger-action-hover)] disabled:bg-[var(--color-surface-muted)] disabled:cursor-not-allowed text-[var(--color-status-danger-action-text)] rounded-lg sm:rounded-xl text-sm font-medium transition-colors"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
@@ -66,7 +66,7 @@ const handleDeleteAccount = async () => {
                 <button
                   @click="handleDeleteAccount"
                   :disabled="isDeleting"
-                  class="flex-1 px-3 py-1.5 sm:px-4 sm:py-2.5 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-[var(--color-text-primary)] rounded-lg sm:rounded-xl text-sm font-medium transition-colors"
+                  class="flex-1 px-3 py-1.5 sm:px-4 sm:py-2.5 bg-[var(--color-status-danger-action)] hover:bg-[var(--color-status-danger-action-hover)] disabled:opacity-50 text-[var(--color-status-danger-action-text)] rounded-lg sm:rounded-xl text-sm font-medium transition-colors"
                 >
                   {{ isDeleting ? t('common.deleting') : t('settings.privacy.danger.delete_account.confirm_button') }}
                 </button>

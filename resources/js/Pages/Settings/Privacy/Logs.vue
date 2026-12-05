@@ -27,22 +27,22 @@ const filterOptions = computed(() => [
 
 const typeBadge = (type: string) => {
   switch (type) {
-    case 'transaction': return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20';
-    case 'memory': return 'bg-violet-500/15 text-violet-400 border-violet-500/20';
-    case 'settings': return 'bg-blue-500/15 text-blue-400 border-blue-500/20';
-    case 'ai': return 'bg-indigo-500/15 text-indigo-400 border-indigo-500/20';
-    case 'chat': return 'bg-cyan-500/15 text-cyan-400 border-cyan-500/20';
+    case 'transaction': return 'bg-[var(--color-audit-transaction)]/15 text-[var(--color-audit-transaction)] border-[var(--color-audit-transaction)]/20';
+    case 'memory': return 'bg-[var(--color-audit-memory)]/15 text-[var(--color-audit-memory)] border-[var(--color-audit-memory)]/20';
+    case 'settings': return 'bg-[var(--color-audit-settings)]/15 text-[var(--color-audit-settings)] border-[var(--color-audit-settings)]/20';
+    case 'ai': return 'bg-[var(--color-audit-ai)]/15 text-[var(--color-audit-ai)] border-[var(--color-audit-ai)]/20';
+    case 'chat': return 'bg-[var(--color-audit-chat)]/15 text-[var(--color-audit-chat)] border-[var(--color-audit-chat)]/20';
     default: return 'bg-gray-500/15 text-[var(--color-text-secondary)] border-gray-500/20';
   }
 };
 
 const typeDot = (type: string) => {
   switch (type) {
-    case 'transaction': return 'bg-emerald-500';
-    case 'memory': return 'bg-violet-500';
-    case 'settings': return 'bg-blue-500';
-    case 'ai': return 'bg-indigo-500';
-    case 'chat': return 'bg-cyan-500';
+    case 'transaction': return 'bg-[var(--color-audit-transaction)]';
+    case 'memory': return 'bg-[var(--color-audit-memory)]';
+    case 'settings': return 'bg-[var(--color-audit-settings)]';
+    case 'ai': return 'bg-[var(--color-audit-ai)]';
+    case 'chat': return 'bg-[var(--color-audit-chat)]';
     default: return 'bg-gray-500';
   }
 };
@@ -74,11 +74,11 @@ const goPage = (p: number) => {
           :class="[
             'rounded-xl border p-3 text-left transition-all',
             activeFilter === opt.value
-              ? 'bg-violet-600 border-violet-500 text-[var(--color-text-primary)] shadow-lg shadow-violet-600/20'
+              ? 'bg-[var(--color-brand)] border-[var(--color-brand)] text-[var(--color-brand-on)] shadow-lg shadow-[var(--color-brand)]/20'
               : 'bg-[var(--color-surface-raised)] border-white/5 hover:border-[var(--color-border-default)] hover:bg-[var(--color-surface-muted)] text-gray-300'
           ]"
         >
-          <p :class="['text-[10px] font-bold tracking-widest uppercase', activeFilter === opt.value ? 'text-violet-200' : 'text-[var(--color-text-muted)]']">{{ opt.label }}</p>
+          <p :class="['text-[10px] font-bold tracking-widest uppercase', activeFilter === opt.value ? 'text-[var(--color-brand-on)]' : 'text-[var(--color-text-muted)]']">{{ opt.label }}</p>
           <p class="text-lg font-black tabular-nums mt-1">{{ stats[opt.value] ?? 0 }}</p>
         </button>
       </div>
@@ -133,13 +133,13 @@ const goPage = (p: number) => {
                   <span v-if="item.metadata.category" class="px-2 py-0.5 bg-white/5 border border-white/5 rounded-full text-[11px] text-gray-300"># {{ item.metadata.category }}</span>
                   <span v-if="item.metadata.source_wallet" class="px-2 py-0.5 bg-white/5 border border-white/5 rounded-full text-[11px] text-gray-300">{{ item.metadata.source_wallet }}</span>
                   <span v-if="item.metadata.source" class="px-2 py-0.5 bg-white/5 border border-white/5 rounded-full text-[11px] text-[var(--color-text-muted)]">src: {{ item.metadata.source }}</span>
-                  <span v-if="item.metadata.provider" class="px-2 py-0.5 bg-white/5 border border-white/5 rounded-full text-[11px] text-indigo-300">{{ item.metadata.provider }}</span>
-                  <span v-if="item.metadata.fallback_from" class="px-2 py-0.5 bg-white/5 border border-white/5 rounded-full text-[11px] text-indigo-300/80" :title="item.metadata.fallback_reason || ''">{{ item.metadata.fallback_from }} → {{ item.metadata.fallback_to }}</span>
+                  <span v-if="item.metadata.provider" class="px-2 py-0.5 bg-white/5 border border-white/5 rounded-full text-[11px] text-[var(--color-source-label)]">{{ item.metadata.provider }}</span>
+                  <span v-if="item.metadata.fallback_from" class="px-2 py-0.5 bg-white/5 border border-white/5 rounded-full text-[11px] text-[var(--color-source-label)]/80" :title="item.metadata.fallback_reason || ''">{{ item.metadata.fallback_from }} → {{ item.metadata.fallback_to }}</span>
                 </div>
               </div>
               <div class="shrink-0 text-right hidden sm:block">
                 <p class="text-[11px] text-[var(--color-text-muted)] whitespace-nowrap">{{ new Date(item.created_at_raw).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) }}</p>
-                <p class="text-[11px] text-gray-600">{{ new Date(item.created_at_raw).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) }}</p>
+                <p class="text-label-sm text-[var(--color-text-muted)]">{{ new Date(item.created_at_raw).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) }}</p>
               </div>
             </div>
           </div>
@@ -155,7 +155,7 @@ const goPage = (p: number) => {
         </div>
         <p class="text-sm font-bold text-[var(--color-text-primary)]">{{ t('settings.privacy.logs.empty_title') }}</p>
         <p class="text-xs text-[var(--color-text-muted)] mt-1 max-w-sm mx-auto">{{ t('settings.privacy.logs.empty_desc') }}</p>
-        <p v-if="activeFilter !== 'all'" class="text-xs text-gray-600 mt-3">{{ t('settings.privacy.logs.empty_filter') }} <span class="font-bold text-[var(--color-text-secondary)]">{{ activeFilter }}</span> — <button @click="applyFilter('all')" class="underline hover:text-[var(--color-text-primary)]">{{ t('settings.privacy.logs.show_all') }}</button></p>
+        <p v-if="activeFilter !== 'all'" class="text-xs text-[var(--color-text-muted)] mt-3">{{ t('settings.privacy.logs.empty_filter') }} <span class="font-bold text-[var(--color-text-secondary)]">{{ activeFilter }}</span> — <button @click="applyFilter('all')" class="underline hover:text-[var(--color-text-primary)]">{{ t('settings.privacy.logs.show_all') }}</button></p>
       </div>
 
       <!-- Pagination -->
@@ -172,7 +172,7 @@ const goPage = (p: number) => {
           <button
             @click="goPage(pagination.current_page + 1)"
             :disabled="!pagination.has_more"
-            class="px-3 py-1.5 rounded-lg bg-violet-600 border border-violet-500 text-xs font-bold text-[var(--color-text-primary)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-violet-700"
+            class="px-3 py-1.5 rounded-lg bg-[var(--color-brand)] border border-[var(--color-brand)] text-xs font-bold text-[var(--color-brand-on)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--color-brand-hover)]"
           >
             Next
           </button>
@@ -180,9 +180,9 @@ const goPage = (p: number) => {
       </div>
 
       <!-- Hint diagnostic — hanya tampil saat filter memory atau all & memory kosong, agar tidak bocor ke transaksi/settings/ai/chat -->
-      <div v-if="activeFilter === 'memory' || (activeFilter === 'all' && (stats.memory ?? 0) === 0)" class="mt-6 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3">
-        <p class="text-xs font-bold text-amber-300">{{ t('settings.privacy.logs.hint_title') }}</p>
-        <p class="text-xs text-amber-200/70 mt-1 leading-relaxed">
+      <div v-if="activeFilter === 'memory' || (activeFilter === 'all' && (stats.memory ?? 0) === 0)" class="mt-6 rounded-xl border border-[var(--color-status-warning)]/20 bg-[var(--color-status-warning)]/5 px-4 py-3">
+        <p class="text-xs font-bold text-[var(--color-status-warning)]">{{ t('settings.privacy.logs.hint_title') }}</p>
+        <p class="text-xs text-[var(--color-status-warning)]/70 mt-1 leading-relaxed">
           {{ t('settings.privacy.logs.hint_desc') }}
         </p>
       </div>

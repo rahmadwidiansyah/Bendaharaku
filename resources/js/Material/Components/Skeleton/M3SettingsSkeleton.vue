@@ -7,44 +7,47 @@ import { useI18n } from 'vue-i18n'
 import M3Card from '@/Material/Components/M3Card.vue'
 import M3SkeletonBlock from '@/Material/Components/Skeleton/M3SkeletonBlock.vue'
 import M3SkeletonPage from '@/Material/Components/Skeleton/M3SkeletonPage.vue'
+import M3SettingsShell from '@/Material/Components/Settings/M3SettingsShell.vue'
 
 const { t } = useI18n()
 </script>
 
 <template>
-    <M3SkeletonPage width="content" gap="xl" title subtitle back :aria-label="t('common.loading')">
-        <M3Card variant="outlined" padding="md">
-            <div class="m3-settings-skel__head">
-                <M3SkeletonBlock width="6rem" height="var(--m3-space-3)" radius="var(--m3-radius-full)" />
-                <M3SkeletonBlock width="12rem" height="var(--m3-space-2)" radius="var(--m3-radius-full)" />
-            </div>
-            <div class="m3-settings-skel__fields">
-                <div v-for="i in 2" :key="i" class="m3-settings-skel__field">
-                    <M3SkeletonBlock width="5rem" height="var(--m3-space-2)" radius="var(--m3-radius-full)" />
-                    <M3SkeletonBlock width="100%" height="var(--m3-size-touch-target-lg)" radius="var(--m3-radius-md)" />
+    <M3SettingsShell width="list" skeleton>
+        <M3SkeletonPage width="list" gap="xl" title subtitle back :aria-label="t('common.loading')">
+            <M3Card variant="outlined" padding="md">
+                <div class="m3-settings-skel__head">
+                    <M3SkeletonBlock width="6rem" height="var(--m3-space-3)" radius="var(--m3-radius-full)" />
+                    <M3SkeletonBlock width="12rem" height="var(--m3-space-2)" radius="var(--m3-radius-full)" />
                 </div>
-            </div>
-        </M3Card>
-
-        <M3Card variant="outlined" padding="none">
-            <div
-                v-for="row in 3"
-                :key="row"
-                class="m3-settings-skel__row"
-                :class="{ 'm3-settings-skel__row--divider': row < 3 }"
-            >
-                <div class="m3-settings-skel__row-main">
-                    <M3SkeletonBlock width="40%" height="var(--m3-space-3)" radius="var(--m3-radius-full)" />
-                    <M3SkeletonBlock width="65%" height="var(--m3-space-2)" radius="var(--m3-radius-full)" />
+                <div class="m3-settings-skel__fields">
+                    <div v-for="i in 2" :key="i" class="m3-settings-skel__field">
+                        <M3SkeletonBlock width="5rem" height="var(--m3-space-2)" radius="var(--m3-radius-full)" />
+                        <M3SkeletonBlock width="100%" height="var(--m3-size-touch-target-lg)" radius="var(--m3-radius-md)" />
+                    </div>
                 </div>
-                <M3SkeletonBlock width="var(--m3-space-12)" height="var(--m3-space-6)" radius="var(--m3-radius-full)" />
-            </div>
-        </M3Card>
+            </M3Card>
 
-        <div class="m3-settings-skel__actions">
-            <M3SkeletonBlock width="100%" height="var(--m3-size-touch-target-lg)" radius="var(--m3-radius-full)" />
-        </div>
-    </M3SkeletonPage>
+            <M3Card variant="outlined" padding="none">
+                <div
+                    v-for="row in 3"
+                    :key="row"
+                    class="m3-settings-skel__row"
+                    :class="{ 'm3-settings-skel__row--divider': row < 3 }"
+                >
+                    <div class="m3-settings-skel__row-main">
+                        <M3SkeletonBlock width="40%" height="var(--m3-space-3)" radius="var(--m3-radius-full)" />
+                        <M3SkeletonBlock width="65%" height="var(--m3-space-2)" radius="var(--m3-radius-full)" />
+                    </div>
+                    <M3SkeletonBlock width="var(--m3-space-12)" height="var(--m3-space-6)" radius="var(--m3-radius-full)" />
+                </div>
+            </M3Card>
+
+            <div class="m3-settings-skel__actions">
+                <M3SkeletonBlock width="100%" height="var(--m3-size-touch-target-lg)" radius="var(--m3-radius-full)" />
+            </div>
+        </M3SkeletonPage>
+    </M3SettingsShell>
 </template>
 
 <style scoped>

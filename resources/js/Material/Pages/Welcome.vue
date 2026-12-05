@@ -27,14 +27,22 @@ defineProps({ canLogin: Boolean, canRegister: Boolean });
                         class="h-9 w-9 rounded-xl object-contain
                                bg-[rgb(var(--m3-color-surface-container-high-rgb))] p-1"
                     />
-                    <span class="text-base font-bold tracking-tight">Bendaharaku</span>
+                    <span
+                        class="text-[length:var(--m3-type-title-medium-size)]
+                               leading-[var(--m3-type-title-medium-line-height)]
+                               font-[var(--m3-type-emphasized-title-medium-weight)]
+                               tracking-[var(--m3-type-title-medium-tracking)]"
+                    >Bendaharaku</span>
                 </div>
                 <div v-if="canLogin" class="flex items-center gap-2">
                     <Link v-if="$page.props.auth?.user" href="/dashboard">
                         <button
                             type="button"
                             class="rounded-full border border-[rgb(var(--m3-color-outline-variant-rgb))]
-                                   px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-80
+                                   px-4 py-2 text-[length:var(--m3-type-label-large-size)]
+                                   leading-[var(--m3-type-label-large-line-height)]
+                                   font-[var(--m3-type-emphasized-label-large-weight)]
+                                   tracking-[var(--m3-type-label-large-tracking)] transition-opacity hover:opacity-80
                                    text-[rgb(var(--m3-color-on-surface-rgb))]"
                         >
                             Dashboard
@@ -44,7 +52,10 @@ defineProps({ canLogin: Boolean, canRegister: Boolean });
                         <Link href="/login">
                             <button
                                 type="button"
-                                class="rounded-full px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-80
+                                class="rounded-full px-4 py-2 text-[length:var(--m3-type-label-large-size)]
+                                       leading-[var(--m3-type-label-large-line-height)]
+                                       font-[var(--m3-type-emphasized-label-large-weight)]
+                                       tracking-[var(--m3-type-label-large-tracking)] transition-opacity hover:opacity-80
                                        text-[rgb(var(--m3-color-primary-rgb))]"
                             >
                                 Masuk
@@ -53,7 +64,10 @@ defineProps({ canLogin: Boolean, canRegister: Boolean });
                         <Link v-if="canRegister" href="/register" class="hidden sm:inline-flex">
                             <button
                                 type="button"
-                                class="rounded-full px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-90
+                                class="rounded-full px-4 py-2 text-[length:var(--m3-type-label-large-size)]
+                                       leading-[var(--m3-type-label-large-line-height)]
+                                       font-[var(--m3-type-emphasized-label-large-weight)]
+                                       tracking-[var(--m3-type-label-large-tracking)] transition-opacity hover:opacity-90
                                        bg-[rgb(var(--m3-color-primary-rgb))]
                                        text-[rgb(var(--m3-color-on-primary-rgb))]"
                             >
@@ -71,18 +85,32 @@ defineProps({ canLogin: Boolean, canRegister: Boolean });
                         class="mb-5 inline-block rounded-full border
                                border-[rgb(var(--m3-color-outline-variant-rgb))]
                                bg-[rgb(var(--m3-color-surface-container-rgb))]
-                               px-3.5 py-1.5 text-2xs font-bold uppercase tracking-widest
+                               px-3 py-2 text-[length:var(--m3-type-label-small-size)]
+                               leading-[var(--m3-type-label-small-line-height)]
+                               font-[var(--m3-type-emphasized-label-small-weight)] uppercase
+                               tracking-[var(--m3-type-label-small-tracking)]
                                text-[rgb(var(--m3-color-on-surface-variant-rgb))]"
                     >
                         Manajemen Keuangan Pribadi
                     </span>
-                    <h1 class="mb-4 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
+                    <h1
+                        class="mb-4 text-[length:var(--m3-type-display-small-size)]
+                               font-[var(--m3-type-emphasized-display-small-weight)]
+                               leading-[var(--m3-type-display-small-line-height)]
+                               tracking-[var(--m3-type-display-small-tracking)]
+                               sm:text-[length:var(--m3-type-display-medium-size)]
+                               sm:leading-[var(--m3-type-display-medium-line-height)]"
+                    >
                         Kendali Finansial
                         <span class="text-[rgb(var(--m3-color-primary-rgb))]">di Ujung Jari</span>
                     </h1>
                     <p
-                        class="mx-auto mb-8 max-w-[52ch] text-sm leading-relaxed
-                               text-[rgb(var(--m3-color-on-surface-variant-rgb))] sm:text-base"
+                        class="mx-auto mb-8 max-w-[52ch]
+                               text-[length:var(--m3-type-body-medium-size)]
+                               leading-[var(--m3-type-body-medium-line-height)]
+                               text-[rgb(var(--m3-color-on-surface-variant-rgb))]
+                               sm:text-[length:var(--m3-type-body-large-size)]
+                               sm:leading-[var(--m3-type-body-large-line-height)]"
                     >
                         Catat pemasukan harian, pantau saldo dompet, dan lacak hutang-piutang — cepat, aman, terstruktur.
                     </p>
@@ -91,7 +119,10 @@ defineProps({ canLogin: Boolean, canRegister: Boolean });
                             <Link href="/dashboard" class="flex-1 sm:w-auto">
                                 <button
                                     type="button"
-                                    class="w-full rounded-full px-7 py-3.5 text-sm font-bold shadow-lg transition-all
+                                    class="w-full rounded-full px-7 py-3.5 text-[length:var(--m3-type-label-large-size)]
+                                           leading-[var(--m3-type-label-large-line-height)]
+                                           font-[var(--m3-type-emphasized-label-large-weight)]
+                                           tracking-[var(--m3-type-label-large-tracking)] shadow-lg transition-all
                                            hover:opacity-90 active:scale-[0.98]
                                            bg-[rgb(var(--m3-color-primary-rgb))]
                                            text-[rgb(var(--m3-color-on-primary-rgb))]"
@@ -104,7 +135,10 @@ defineProps({ canLogin: Boolean, canRegister: Boolean });
                             <Link v-if="canRegister" href="/register" class="flex-1 sm:w-auto">
                                 <button
                                     type="button"
-                                    class="w-full rounded-full px-7 py-3.5 text-sm font-bold shadow-lg transition-all
+                                    class="w-full rounded-full px-7 py-3.5 text-[length:var(--m3-type-label-large-size)]
+                                           leading-[var(--m3-type-label-large-line-height)]
+                                           font-[var(--m3-type-emphasized-label-large-weight)]
+                                           tracking-[var(--m3-type-label-large-tracking)] shadow-lg transition-all
                                            hover:opacity-90 active:scale-[0.98]
                                            bg-[rgb(var(--m3-color-primary-rgb))]
                                            text-[rgb(var(--m3-color-on-primary-rgb))]"
@@ -115,7 +149,10 @@ defineProps({ canLogin: Boolean, canRegister: Boolean });
                             <Link href="/login" class="flex-1 sm:w-auto">
                                 <button
                                     type="button"
-                                    class="w-full rounded-full px-7 py-3.5 text-sm font-bold transition-all
+                                    class="w-full rounded-full px-7 py-3.5 text-[length:var(--m3-type-label-large-size)]
+                                           leading-[var(--m3-type-label-large-line-height)]
+                                           font-[var(--m3-type-emphasized-label-large-weight)]
+                                           tracking-[var(--m3-type-label-large-tracking)] transition-all
                                            hover:opacity-90 active:scale-[0.98]
                                            bg-[rgb(var(--m3-color-secondary-container-rgb))]
                                            text-[rgb(var(--m3-color-on-secondary-container-rgb))]"
@@ -149,11 +186,20 @@ defineProps({ canLogin: Boolean, canRegister: Boolean });
                                 'bg-[rgb(var(--m3-color-tertiary-container-rgb))] text-[rgb(var(--m3-color-on-tertiary-container-rgb))]': fitur.chip === 'tertiary',
                             }"
                         >
-                            <AppIcon :icon="fitur.icon" icon-class="w-5 h-5" />
+                            <AppIcon :icon="fitur.icon" icon-class="w-[var(--m3-size-icon-sm)] h-[var(--m3-size-icon-sm)]" />
                         </div>
                         <div>
-                            <h3 class="text-sm font-semibold tracking-tight">{{ fitur.judul }}</h3>
-                            <p class="mt-1 text-xs leading-relaxed text-[rgb(var(--m3-color-on-surface-variant-rgb))]">{{ fitur.teks }}</p>
+                            <h3
+                                class="text-[length:var(--m3-type-title-small-size)]
+                                       leading-[var(--m3-type-title-small-line-height)]
+                                       font-[var(--m3-type-emphasized-title-small-weight)]
+                                       tracking-[var(--m3-type-title-small-tracking)]"
+                            >{{ fitur.judul }}</h3>
+                            <p
+                                class="mt-1 text-[length:var(--m3-type-body-small-size)]
+                                       leading-[var(--m3-type-body-small-line-height)]
+                                       text-[rgb(var(--m3-color-on-surface-variant-rgb))]"
+                            >{{ fitur.teks }}</p>
                         </div>
                     </div>
                 </div>
@@ -177,18 +223,32 @@ defineProps({ canLogin: Boolean, canRegister: Boolean });
                                 'bg-[rgb(var(--m3-color-tertiary-container-rgb))] text-[rgb(var(--m3-color-on-tertiary-container-rgb))]': fitur.chip === 'tertiary',
                             }"
                         >
-                            <AppIcon :icon="fitur.icon" icon-class="w-5 h-5" />
+                            <AppIcon :icon="fitur.icon" icon-class="w-[var(--m3-size-icon-sm)] h-[var(--m3-size-icon-sm)]" />
                         </div>
                         <div>
-                            <h3 class="text-sm font-semibold tracking-tight">{{ fitur.judul }}</h3>
-                            <p class="mt-1 text-xs leading-relaxed text-[rgb(var(--m3-color-on-surface-variant-rgb))]">{{ fitur.teks }}</p>
+                            <h3
+                                class="text-[length:var(--m3-type-title-small-size)]
+                                       leading-[var(--m3-type-title-small-line-height)]
+                                       font-[var(--m3-type-emphasized-title-small-weight)]
+                                       tracking-[var(--m3-type-title-small-tracking)]"
+                            >{{ fitur.judul }}</h3>
+                            <p
+                                class="mt-1 text-[length:var(--m3-type-body-small-size)]
+                                       leading-[var(--m3-type-body-small-line-height)]
+                                       text-[rgb(var(--m3-color-on-surface-variant-rgb))]"
+                            >{{ fitur.teks }}</p>
                         </div>
                     </div>
                 </div>
             </main>
 
             <footer class="mt-auto border-t py-6 text-center border-[rgb(var(--m3-color-outline-variant-rgb))]">
-                <p class="text-2xs text-[rgb(var(--m3-color-on-surface-variant-rgb))]">
+                <p
+                    class="text-[length:var(--m3-type-label-small-size)]
+                           leading-[var(--m3-type-label-small-line-height)]
+                           tracking-[var(--m3-type-label-small-tracking)]
+                           text-[rgb(var(--m3-color-on-surface-variant-rgb))]"
+                >
                     &copy; {{ new Date().getFullYear() }} Bendaharaku — Manajemen keuangan pribadi.
                 </p>
             </footer>

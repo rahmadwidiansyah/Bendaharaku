@@ -21,6 +21,7 @@ defineProps({
         default: 'list',
         validator: (v) => ['list', 'content'].includes(v),
     },
+    skeleton: { type: Boolean, default: false },
 })
 
 const { isDesktopLayout } = useLayoutPreference()
@@ -31,7 +32,7 @@ const { isDesktopLayout } = useLayoutPreference()
         class="m3-settings-shell"
         :class="[`m3-settings-shell--${width}`, isDesktopLayout ? 'm3-settings-shell--desktop' : '']"
     >
-        <M3SettingsNav v-if="isDesktopLayout" />
+        <M3SettingsNav v-if="isDesktopLayout" :skeleton="skeleton" />
         <div class="m3-settings-shell__body">
             <slot />
         </div>

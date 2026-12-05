@@ -276,6 +276,10 @@ const { t } = useI18n()
 }
 
 @media (min-width: 1024px) {
+    .m3-dash-skel.m3-skel-page--content {
+        max-width: 100rem;
+    }
+
     .m3-dash-skel {
         padding: var(--m3-space-5);
     }

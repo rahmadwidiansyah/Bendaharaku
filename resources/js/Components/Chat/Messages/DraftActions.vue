@@ -59,7 +59,7 @@ async function handleCancel() {
         <button
             type="button"
             :disabled="isConfirming"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-emerald-400 disabled:opacity-50"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-status-success)] disabled:opacity-50"
             :class="isConfirming ? 'bg-income-bg text-income-text border border-income-border' : 'bg-income-bg text-income-text hover:bg-income-bg-hover border border-income-border hover:border-income-border'"
             @click="handleConfirm"
         >
@@ -73,7 +73,7 @@ async function handleCancel() {
         <button
             type="button"
             :disabled="isCancelling"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-red-400 disabled:opacity-50"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-status-danger)] disabled:opacity-50"
             :class="isCancelling ? 'bg-expense-bg text-expense-text border border-expense-border' : 'bg-transparent text-[var(--color-text-muted)] hover:text-expense-text hover:bg-expense-bg-hover border border-transparent hover:border-expense-border'"
             @click="handleCancel"
         >

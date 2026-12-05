@@ -231,8 +231,8 @@ const sections: Section[] = [
     id: 'danger',
     labelKey: 'settings.index.section.danger',
     svgPath: 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z',
-    gradientFrom: '#991B1B',
-    gradientTo: '#7F1D1D',
+    gradientFrom: 'var(--color-status-danger-action)',
+    gradientTo: 'var(--color-status-danger-action-hover)',
     items: [
       {
         labelKey: 'settings.privacy.danger.title',
@@ -248,20 +248,20 @@ const sections: Section[] = [
 // ── Accent color map ──────────────────────────────────────────────
 
 const accentMap: Record<string, { bg: string; text: string; border: string; hover: string }> = {
-  purple:  { bg: 'bg-purple-500/10',  text: 'text-purple-400',  border: 'border-purple-500/20',  hover: 'hover:border-purple-500/40 hover:bg-purple-500/5' },
-  blue:    { bg: 'bg-blue-500/10',    text: 'text-blue-400',    border: 'border-blue-500/20',    hover: 'hover:border-blue-500/40 hover:bg-blue-500/5' },
-  sky:     { bg: 'bg-sky-500/10',     text: 'text-sky-400',     border: 'border-sky-500/20',     hover: 'hover:border-sky-500/40 hover:bg-sky-500/5' },
-  orange:  { bg: 'bg-orange-500/10',  text: 'text-orange-400',  border: 'border-orange-500/20',  hover: 'hover:border-orange-500/40 hover:bg-orange-500/5' },
-  green:   { bg: 'bg-green-500/10',   text: 'text-green-400',   border: 'border-green-500/20',   hover: 'hover:border-green-500/40 hover:bg-green-500/5' },
-  yellow:  { bg: 'bg-yellow-500/10',  text: 'text-yellow-400',  border: 'border-yellow-500/20',  hover: 'hover:border-yellow-500/40 hover:bg-yellow-500/5' },
-  amber:   { bg: 'bg-amber-500/10',   text: 'text-amber-400',   border: 'border-amber-500/20',   hover: 'hover:border-amber-500/40 hover:bg-amber-500/5' },
-  teal:    { bg: 'bg-teal-500/10',    text: 'text-teal-400',    border: 'border-teal-500/20',    hover: 'hover:border-teal-500/40 hover:bg-teal-500/5' },
-  indigo:  { bg: 'bg-indigo-500/10',  text: 'text-indigo-400',  border: 'border-indigo-500/20',  hover: 'hover:border-indigo-500/40 hover:bg-indigo-500/5' },
-  violet:  { bg: 'bg-violet-500/10',  text: 'text-violet-400',  border: 'border-violet-500/20',  hover: 'hover:border-violet-500/40 hover:bg-violet-500/5' },
-  fuchsia: { bg: 'bg-fuchsia-500/10', text: 'text-fuchsia-400', border: 'border-fuchsia-500/20', hover: 'hover:border-fuchsia-500/40 hover:bg-fuchsia-500/5' },
-  pink:    { bg: 'bg-pink-500/10',    text: 'text-pink-400',    border: 'border-pink-500/20',    hover: 'hover:border-pink-500/40 hover:bg-pink-500/5' },
-  emerald: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/20', hover: 'hover:border-emerald-500/40 hover:bg-emerald-500/5' },
-  red:     { bg: 'bg-red-500/10',     text: 'text-red-400',     border: 'border-red-500/20',     hover: 'hover:border-red-500/40 hover:bg-red-500/5' },
+  purple:  { bg: 'bg-[var(--color-palette-purple)]/10',  text: 'text-[var(--color-palette-purple-text)]',  border: 'border-[var(--color-palette-purple)]/20',  hover: 'hover:border-[var(--color-palette-purple)]/40 hover:bg-[var(--color-palette-purple)]/5' },
+  blue:    { bg: 'bg-[var(--color-palette-blue)]/10',    text: 'text-[var(--color-palette-blue-text)]',    border: 'border-[var(--color-palette-blue)]/20',    hover: 'hover:border-[var(--color-palette-blue)]/40 hover:bg-[var(--color-palette-blue)]/5' },
+  sky:     { bg: 'bg-[var(--color-palette-sky)]/10',     text: 'text-[var(--color-palette-sky-text)]',     border: 'border-[var(--color-palette-sky)]/20',     hover: 'hover:border-[var(--color-palette-sky)]/40 hover:bg-[var(--color-palette-sky)]/5' },
+  orange:  { bg: 'bg-[var(--color-palette-orange)]/10',  text: 'text-[var(--color-palette-orange-text)]',  border: 'border-[var(--color-palette-orange)]/20',  hover: 'hover:border-[var(--color-palette-orange)]/40 hover:bg-[var(--color-palette-orange)]/5' },
+  green:   { bg: 'bg-[var(--color-palette-green)]/10',   text: 'text-[var(--color-palette-green-text)]',   border: 'border-[var(--color-palette-green)]/20',   hover: 'hover:border-[var(--color-palette-green)]/40 hover:bg-[var(--color-palette-green)]/5' },
+  yellow:  { bg: 'bg-[var(--color-palette-yellow)]/10',  text: 'text-[var(--color-palette-yellow-text)]',  border: 'border-[var(--color-palette-yellow)]/20',  hover: 'hover:border-[var(--color-palette-yellow)]/40 hover:bg-[var(--color-palette-yellow)]/5' },
+  amber:   { bg: 'bg-[var(--color-palette-amber)]/10',   text: 'text-[var(--color-palette-amber-text)]',   border: 'border-[var(--color-palette-amber)]/20',   hover: 'hover:border-[var(--color-palette-amber)]/40 hover:bg-[var(--color-palette-amber)]/5' },
+  teal:    { bg: 'bg-[var(--color-palette-teal)]/10',    text: 'text-[var(--color-palette-teal-text)]',    border: 'border-[var(--color-palette-teal)]/20',    hover: 'hover:border-[var(--color-palette-teal)]/40 hover:bg-[var(--color-palette-teal)]/5' },
+  indigo:  { bg: 'bg-[var(--color-palette-indigo)]/10',  text: 'text-[var(--color-palette-indigo-text)]',  border: 'border-[var(--color-palette-indigo)]/20',  hover: 'hover:border-[var(--color-palette-indigo)]/40 hover:bg-[var(--color-palette-indigo)]/5' },
+  violet:  { bg: 'bg-[var(--color-palette-violet)]/10',  text: 'text-[var(--color-palette-violet-text)]',  border: 'border-[var(--color-palette-violet)]/20',  hover: 'hover:border-[var(--color-palette-violet)]/40 hover:bg-[var(--color-palette-violet)]/5' },
+  fuchsia: { bg: 'bg-[var(--color-palette-fuchsia)]/10', text: 'text-[var(--color-palette-fuchsia-text)]', border: 'border-[var(--color-palette-fuchsia)]/20', hover: 'hover:border-[var(--color-palette-fuchsia)]/40 hover:bg-[var(--color-palette-fuchsia)]/5' },
+  pink:    { bg: 'bg-[var(--color-palette-pink)]/10',    text: 'text-[var(--color-palette-pink-text)]',    border: 'border-[var(--color-palette-pink)]/20',    hover: 'hover:border-[var(--color-palette-pink)]/40 hover:bg-[var(--color-palette-pink)]/5' },
+  emerald: { bg: 'bg-[var(--color-palette-emerald)]/10', text: 'text-[var(--color-palette-emerald-text)]', border: 'border-[var(--color-palette-emerald)]/20', hover: 'hover:border-[var(--color-palette-emerald)]/40 hover:bg-[var(--color-palette-emerald)]/5' },
+  red:     { bg: 'bg-[var(--color-palette-red)]/10',     text: 'text-[var(--color-palette-red-text)]',     border: 'border-[var(--color-palette-red)]/20',     hover: 'hover:border-[var(--color-palette-red)]/40 hover:bg-[var(--color-palette-red)]/5' },
 };
 
 const a = (color: string) => accentMap[color] ?? accentMap.purple;
@@ -299,7 +299,7 @@ const handleLogout = () => {
                 <img v-if="avatarSrc" :src="avatarSrc" :alt="user.name" class="w-full h-full object-cover" />
                 <span v-else class="text-lg font-black text-[var(--color-text-primary)]/80 select-none">{{ initials }}</span>
               </div>
-              <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-emerald-500 rounded-full border-2 border-[var(--color-surface-raised)]" />
+              <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[var(--color-status-success)] rounded-full border-2 border-[var(--color-surface-raised)]" />
             </div>
 
             <!-- Info -->
@@ -307,9 +307,9 @@ const handleLogout = () => {
               <p class="text-2xs sm:text-sm font-bold text-[var(--color-text-primary)] truncate">{{ user.name || '—' }}</p>
               <p class="text-xs text-[var(--color-text-secondary)] truncate">{{ user.email || '—' }}</p>
               <div class="mt-1.5 flex flex-wrap gap-1.5">
-                <span v-if="user.whatsapp_number" class="px-2 py-0.5 bg-green-500/10 border border-green-500/20 text-green-400 text-2xs font-bold rounded-md">WhatsApp</span>
-                <span v-if="user.telegram_id"     class="px-2 py-0.5 bg-sky-500/10   border border-sky-500/20   text-sky-400   text-2xs font-bold rounded-md">Telegram</span>
-                <span v-if="user.google_id"       class="px-2 py-0.5 bg-red-500/10   border border-red-500/20   text-red-400   text-2xs font-bold rounded-md">Google</span>
+                <span v-if="user.whatsapp_number" class="px-2 py-0.5 bg-[var(--color-source-whatsapp)]/10 border border-[var(--color-source-whatsapp)]/20 text-[var(--color-source-whatsapp-text)] text-2xs font-bold rounded-md">WhatsApp</span>
+                <span v-if="user.telegram_id"     class="px-2 py-0.5 bg-[var(--color-source-telegram)]/10 border border-[var(--color-source-telegram)]/20 text-[var(--color-source-telegram-text)] text-2xs font-bold rounded-md">Telegram</span>
+                <span v-if="user.google_id"       class="px-2 py-0.5 bg-[var(--color-source-google)]/10 border border-[var(--color-source-google)]/20 text-[var(--color-source-google-text)] text-2xs font-bold rounded-md">Google</span>
               </div>
             </div>
 
@@ -333,7 +333,7 @@ const handleLogout = () => {
           :class="[
             'rounded-lg border overflow-hidden transition-colors',
             sec.id === 'danger'
-              ? 'border-[var(--color-expense-border)] bg-[var(--color-expense-bg)]'
+              ? 'border-[var(--color-status-danger)]/25 bg-[var(--color-status-danger)]/5'
               : 'border-[var(--color-border-subtle)] bg-[var(--color-surface-muted)]',
           ]"
         >
@@ -348,7 +348,7 @@ const handleLogout = () => {
               class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center shrink-0"
               :style="{ background: `linear-gradient(135deg, ${sec.gradientFrom}, ${sec.gradientTo})` }"
             >
-              <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[var(--color-text-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <svg               :class="['w-4 h-4 sm:w-4.5 sm:h-4.5', sec.id === 'danger' ? 'text-[var(--color-status-danger-action-text)]' : 'text-[var(--color-text-primary)]']" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" :d="sec.svgPath" />
               </svg>
             </div>
@@ -357,7 +357,7 @@ const handleLogout = () => {
             <span
               :class="[
                 'flex-1 text-left text-xs sm:text-sm font-bold tracking-tight transition-colors',
-                sec.id === 'danger' ? 'text-[var(--color-expense-text)]' : 'text-[var(--color-text-primary)] group-hover:text-[var(--color-text-primary)]',
+                sec.id === 'danger' ? 'text-[var(--color-status-danger)]' : 'text-[var(--color-text-primary)] group-hover:text-[var(--color-text-primary)]',
               ]"
             >
               {{ t(sec.labelKey) }}
@@ -419,18 +419,18 @@ const handleLogout = () => {
         <button
           type="button"
           @click="handleLogout"
-          class="mt-1 w-full flex items-center gap-3 rounded-lg border border-[var(--color-expense-border)] bg-[var(--color-expense-bg)] px-3 sm:px-4 py-3 sm:py-3.5 transition-colors active:scale-[0.99] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-expense-text)]"
+          class="mt-1 w-full flex items-center gap-3 rounded-lg border border-[var(--color-status-danger)]/25 bg-[var(--color-status-danger)]/5 px-3 sm:px-4 py-3 sm:py-3.5 transition-colors active:scale-[0.99] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-status-danger)]"
           :aria-label="t('profile.logout')"
         >
           <!-- Icon badge -->
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center shrink-0 bg-[var(--color-expense-bg)] border border-[var(--color-expense-border)]">
-            <svg class="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-[var(--color-expense-text)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center shrink-0 bg-[var(--color-status-danger)]/10 border border-[var(--color-status-danger)]/25">
+            <svg class="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-[var(--color-status-danger)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
             </svg>
           </div>
 
           <!-- Label -->
-          <span class="flex-1 text-left text-xs sm:text-sm font-bold text-[var(--color-expense-text)]">
+          <span class="flex-1 text-left text-xs sm:text-sm font-bold text-[var(--color-status-danger)]">
             {{ t('profile.logout') }}
           </span>
         </button>

@@ -50,7 +50,13 @@ import TransactionSkeleton from '@/Components/Skeleton/TransactionSkeleton.vue'
 import AssetSkeleton       from '@/Components/Skeleton/AssetSkeleton.vue'
 import StatisticsSkeleton  from '@/Components/Skeleton/StatisticsSkeleton.vue'
 import SettingsSkeleton    from '@/Components/Skeleton/SettingsSkeleton.vue'
+import SettingsFormSkeleton from '@/Components/Skeleton/SettingsFormSkeleton.vue'
+import SettingsListSkeleton from '@/Components/Skeleton/SettingsListSkeleton.vue'
 import BudgetingSkeleton   from '@/Components/Skeleton/BudgetingSkeleton.vue'
+import CategorySkeleton from '@/Components/Skeleton/CategorySkeleton.vue'
+import CategoryDetailSkeleton from '@/Components/Skeleton/CategoryDetailSkeleton.vue'
+import WalletDetailSkeleton from '@/Components/Skeleton/WalletDetailSkeleton.vue'
+import LoansSkeleton from '@/Components/Skeleton/LoansSkeleton.vue'
 import { useLayoutPreference } from '@/Composables/useLayoutPreference'
 import { usePageLoading }      from '@/Composables/usePageLoading'
 import { initTheme }           from '@/Composables/useTheme'
@@ -66,7 +72,13 @@ const SKELETON_COMPONENTS = {
     AssetSkeleton,
     StatisticsSkeleton,
     SettingsSkeleton,
+    SettingsFormSkeleton,
+    SettingsListSkeleton,
     BudgetingSkeleton,
+    CategorySkeleton,
+    CategoryDetailSkeleton,
+    WalletDetailSkeleton,
+    LoansSkeleton,
 }
 
 const props = defineProps({

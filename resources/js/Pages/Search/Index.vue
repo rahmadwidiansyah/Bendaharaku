@@ -86,7 +86,7 @@ const displayAmount = (item) => (isBalanceVisible.value ? formatNumber(item.amou
 
                     <button
                         type="submit"
-                        class="shrink-0 w-8 h-8 flex items-center justify-center rounded-xl bg-[var(--color-brand)] text-white hover:bg-[var(--color-brand-hover)] transition-colors active:scale-95"
+                        class="shrink-0 w-8 h-8 flex items-center justify-center rounded-xl bg-[var(--color-brand)] text-[var(--color-brand-on)] hover:bg-[var(--color-brand-hover)] transition-colors active:scale-95"
                         :aria-label="t('common.search')"
                     >
                         <AppIcon icon="arrow-right" class="w-4 h-4" />

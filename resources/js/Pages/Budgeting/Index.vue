@@ -284,7 +284,7 @@ onUnmounted(stopGenerationPolling);
     <Head :title="t('budgeting.title')" />
 
     <AuthenticatedLayout>
-        <div class="px-4 sm:px-5 pb-40 pt-4 sm:pt-6 w-full lg:max-w-7xl mx-auto lg:px-8 relative z-10">
+        <div class="px-4 pb-40 pt-4 sm:px-6 sm:pt-6 lg:px-8 w-full lg:max-w-7xl mx-auto relative z-10">
             <!-- Top bar: month slider kiri, aksi kanan — optimasi hit area & a11y -->
             <div class="flex items-center justify-between gap-2 mb-5 sm:mb-6">
                 <div class="flex items-center gap-1.5">
@@ -463,14 +463,14 @@ onUnmounted(stopGenerationPolling);
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
                             <div class="rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] p-4 text-left sm:text-center group hover:border-[var(--color-brand-border)] transition-colors flex sm:flex-col items-center sm:items-center justify-between sm:justify-center gap-3">
                                 <div class="min-w-0">
-                                    <p class="text-[11px] font-bold tracking-widest uppercase text-[var(--color-text-muted)]">{{ t('budgeting.totalBudget') }}</p>
+                                    <p class="text-label-sm font-bold tracking-widest uppercase text-[var(--color-text-muted)]">{{ t('budgeting.totalBudget') }}</p>
                                     <p class="hidden sm:block text-2xs text-[var(--color-text-muted)] mt-1 tabular-nums">{{ formatRupiah(totalBudget) }}</p>
                                 </div>
                                 <p class="text-base sm:text-base lg:text-lg font-black leading-tight tracking-tight tabular-nums text-[var(--color-text-primary)] break-words text-right sm:text-center flex-1 sm:flex-none" :title="formatRupiah(totalBudget)">{{ formatRupiah(totalBudget) }}</p>
                             </div>
                             <div class="rounded-xl border border-[var(--color-expense-border)] bg-[var(--color-expense-bg)] p-4 flex sm:flex-col items-center sm:items-center justify-between sm:justify-center gap-3 sm:text-center">
                                 <div class="min-w-0">
-                                    <p class="text-[11px] font-bold tracking-widest uppercase text-[var(--color-expense-text)]/70">{{ t('budgeting.totalSpent') }}</p>
+                                    <p class="text-label-sm font-bold tracking-widest uppercase text-[var(--color-expense-text)]/70">{{ t('budgeting.totalSpent') }}</p>
                                     <div class="mt-1.5 h-1.5 rounded-full bg-[var(--color-expense-text)]/15 overflow-hidden w-16 sm:w-full sm:mt-1.5">
                                         <div class="h-full bg-[var(--color-expense-text)] transition-all" :style="{ width: Math.min(100, totalBudget>0 ? (totalSpent/totalBudget)*100 : 0) + '%' }"></div>
                                     </div>
@@ -479,7 +479,7 @@ onUnmounted(stopGenerationPolling);
                             </div>
                             <div class="rounded-xl border p-4 flex sm:flex-col items-center sm:items-center justify-between sm:justify-center gap-3 sm:text-center transition-colors" :class="totalRemaining < 0 ? 'border-[var(--color-expense-border)] bg-[var(--color-expense-bg)]' : 'border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] hover:border-[var(--color-brand-border)]'">
                                 <div class="min-w-0 text-left sm:text-center">
-                                    <p class="text-[11px] font-bold tracking-widest uppercase" :class="totalRemaining < 0 ? 'text-[var(--color-expense-text)]/70' : 'text-[var(--color-text-muted)]'">{{ t('budgeting.totalRemaining') }}</p>
+                                    <p class="text-label-sm font-bold tracking-widest uppercase" :class="totalRemaining < 0 ? 'text-[var(--color-expense-text)]/70' : 'text-[var(--color-text-muted)]'">{{ t('budgeting.totalRemaining') }}</p>
                                     <p class="text-2xs font-semibold mt-1" :class="totalRemaining < 0 ? 'text-[var(--color-expense-text)]' : 'text-[var(--color-income-text)]'">
                                         {{ totalRemaining < 0 ? 'Over ' + formatRupiah(Math.abs(totalRemaining)) : (totalBudget>0 ? Math.round((totalRemaining/totalBudget)*100)+' % sisa' : '') }}
                                     </p>
@@ -533,7 +533,7 @@ onUnmounted(stopGenerationPolling);
 
                             <div class="mt-3 space-y-2.5">
                                 <div class="flex items-baseline justify-between gap-2">
-                                    <span class="text-2xs font-semibold tracking-widest uppercase text-[var(--color-text-muted)]">{{ t('budgeting.budget') }}</span>
+                                    <span class="text-label-sm font-semibold tracking-widest uppercase text-[var(--color-text-muted)]">{{ t('budgeting.budget') }}</span>
                                     <span class="text-sm font-black tabular-nums tracking-tight text-[var(--color-text-primary)]">
                                         {{ formatRupiah(row.target) }}
                                     </span>
@@ -553,11 +553,11 @@ onUnmounted(stopGenerationPolling);
 
                                 <div class="grid grid-cols-2 gap-2 text-2xs">
                                     <div class="rounded-lg bg-[var(--color-surface-muted)]/40 px-2.5 py-2">
-                                        <p class="text-[10px] font-bold tracking-widest uppercase text-[var(--color-text-muted)]">{{ t('budgeting.spent') }}</p>
+                                        <p class="text-label-sm font-bold tracking-widest uppercase text-[var(--color-text-muted)]">{{ t('budgeting.spent') }}</p>
                                         <p class="text-xs font-bold tabular-nums text-[var(--color-text-primary)] mt-0.5 truncate" :title="formatRupiah(row.spent)">{{ formatRupiah(row.spent) }}</p>
                                     </div>
                                     <div class="rounded-lg px-2.5 py-2 border" :class="row.remaining < 0 ? 'bg-[var(--color-expense-bg)] border-[var(--color-expense-border)]' : 'bg-[var(--color-surface-muted)]/30 border-transparent'">
-                                        <p class="text-[10px] font-bold tracking-widest uppercase" :class="row.remaining < 0 ? 'text-[var(--color-expense-text)]/70' : 'text-[var(--color-text-muted)]'">{{ t('budgeting.remaining') }}</p>
+                                        <p class="text-label-sm font-bold tracking-widest uppercase" :class="row.remaining < 0 ? 'text-[var(--color-expense-text)]/70' : 'text-[var(--color-text-muted)]'">{{ t('budgeting.remaining') }}</p>
                                         <p class="text-xs font-black tabular-nums mt-0.5 truncate" :class="row.remaining < 0 ? 'text-[var(--color-expense-text)]' : 'text-[var(--color-income-text)]'" :title="formatRupiah(row.remaining)">{{ formatRupiah(row.remaining) }}</p>
                                     </div>
                                 </div>

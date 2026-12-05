@@ -64,11 +64,11 @@ const sourceInfo = computed(() => {
     const prefix = ref.split('-')[0] ?? ''
     const map = {
         'WEB': { label: t('chat.source.web'),       icon: 'message-circle', color: 'text-[var(--color-brand)]' },
-        'TEL': { label: t('chat.source.telegram'),  icon: 'send',           color: 'text-blue-400' },
-        'WA':  { label: t('chat.source.whatsapp'),  icon: 'smartphone',     color: 'text-emerald-400' },
-        'DSC': { label: t('chat.source.discord'),   icon: 'gamepad-2',      color: 'text-indigo-400' },
-        'API': { label: t('chat.source.api'),       icon: 'zap',            color: 'text-yellow-400' },
-        'IMP': { label: t('chat.source.import'),    icon: 'folder-down',    color: 'text-orange-400' },
+        'TEL': { label: t('chat.source.telegram'),  icon: 'send',           color: 'text-[var(--color-source-telegram-text)]' },
+        'WA':  { label: t('chat.source.whatsapp'),  icon: 'smartphone',     color: 'text-[var(--color-source-whatsapp-text)]' },
+        'DSC': { label: t('chat.source.discord'),   icon: 'gamepad-2',      color: 'text-[var(--color-source-discord-text)]' },
+        'API': { label: t('chat.source.api'),       icon: 'zap',            color: 'text-[var(--color-source-api-text)]' },
+        'IMP': { label: t('chat.source.import'),    icon: 'folder-down',    color: 'text-[var(--color-source-import-text)]' },
         'MNL': { label: t('chat.source.manual'),    icon: 'pencil',         color: 'text-[var(--color-text-secondary)]' },
     }
     return map[prefix] ?? { label: t('chat.source.dashboard'), icon: 'globe', color: 'text-[var(--color-text-secondary)]' }
@@ -211,7 +211,7 @@ async function confirmDeleteTransaction() {
                     <button
                         type="button"
                         @click="activeTab = 'stats'"
-                        :class="['px-3 py-1 rounded-full text-2xs font-bold transition-all inline-flex items-center gap-1', activeTab === 'stats' ? 'bg-amber-500/15 text-amber-400 border border-amber-500/20 shadow-sm' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]']"
+                        :class="['px-3 py-1 rounded-full text-2xs font-bold transition-all inline-flex items-center gap-1', activeTab === 'stats' ? 'bg-[var(--color-status-warning)]/15 text-[var(--color-status-warning)] border border-[var(--color-status-warning)]/20 shadow-sm' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]']"
                     >
                         <AppIcon icon="info" iconClass="w-3 h-3" />
                         AI Stats
@@ -324,7 +324,7 @@ async function confirmDeleteTransaction() {
                 </div>
 
                 <div v-if="intentLabel" class="flex items-center gap-3 py-2.5">
-                    <AppIcon icon="target" iconClass="w-5 h-5 shrink-0 text-violet-400" />
+                    <AppIcon icon="target" iconClass="w-5 h-5 shrink-0 text-[var(--color-palette-violet-text)]" />
                     <div class="flex-1">
                         <p class="text-2xs text-[var(--color-text-muted)]">{{ $t('chatTransaction.intent.label') }}</p>
                         <p class="text-sm font-medium text-[var(--color-text-primary)]">{{ intentLabel }}</p>
@@ -332,7 +332,7 @@ async function confirmDeleteTransaction() {
                 </div>
 
                 <div v-if="modelLabel" class="flex items-center gap-3 py-2.5">
-                    <AppIcon icon="bot" iconClass="w-5 h-5 shrink-0 text-sky-400" />
+                    <AppIcon icon="bot" iconClass="w-5 h-5 shrink-0 text-[var(--color-status-info)]" />
                     <div class="flex-1">
                         <p class="text-2xs text-[var(--color-text-muted)]">{{ $t('chatTransaction.processedBy') }}</p>
                         <p class="text-sm font-medium text-[var(--color-text-primary)]">{{ modelLabel }}<span v-if="isRegexFallback" class="ml-2 text-2xs text-debt-text">(regex)</span></p>
@@ -340,7 +340,7 @@ async function confirmDeleteTransaction() {
                 </div>
 
                 <div v-if="tokens !== null" class="flex items-center gap-3 py-2.5">
-                    <AppIcon icon="hash" iconClass="w-5 h-5 shrink-0 text-violet-400" />
+                    <AppIcon icon="hash" iconClass="w-5 h-5 shrink-0 text-[var(--color-palette-violet-text)]" />
                     <div class="flex-1">
                         <p class="text-2xs text-[var(--color-text-muted)]">Tokens</p>
                         <p class="text-sm font-medium text-[var(--color-text-primary)]">{{ tokens }}<span v-if="isRegexFallback" class="ml-2 text-2xs text-[var(--color-text-muted)]">0 (fallback)</span></p>
@@ -348,7 +348,7 @@ async function confirmDeleteTransaction() {
                 </div>
 
                 <div v-if="latencyLabel" class="flex items-center gap-3 py-2.5">
-                    <AppIcon icon="clock-3" iconClass="w-5 h-5 shrink-0 text-amber-400" />
+                    <AppIcon icon="clock-3" iconClass="w-5 h-5 shrink-0 text-[var(--color-status-warning)]" />
                     <div class="flex-1">
                         <p class="text-2xs text-[var(--color-text-muted)]">{{ $t('chatTransaction.processingDuration') }}</p>
                         <p class="text-sm font-medium text-[var(--color-text-primary)]">{{ latencyLabel }}</p>
@@ -366,7 +366,7 @@ async function confirmDeleteTransaction() {
                 </div>
 
                 <div class="flex items-center gap-3 py-2.5">
-                    <AppIcon icon="check" iconClass="w-5 h-5 shrink-0 text-emerald-400" />
+                    <AppIcon icon="check" iconClass="w-5 h-5 shrink-0 text-[var(--color-status-success)]" />
                     <div class="flex-1">
                         <p class="text-2xs text-[var(--color-text-muted)]">{{ $t('common.status') }}</p>
                         <p :class="['text-sm font-medium', parseStatus.color]">{{ parseStatus.label }}</p>
@@ -374,7 +374,7 @@ async function confirmDeleteTransaction() {
                 </div>
 
                 <div v-if="transaction.date || transaction.created_at" class="flex items-center gap-3 py-2.5">
-                    <AppIcon icon="calendar" iconClass="w-5 h-5 shrink-0 text-blue-400" />
+                    <AppIcon icon="calendar" iconClass="w-5 h-5 shrink-0 text-[var(--color-status-info)]" />
                     <div class="flex-1">
                         <p class="text-2xs text-[var(--color-text-muted)]">{{ $t('chatTransaction.transactionTime') }}</p>
                         <p class="text-sm font-medium text-[var(--color-text-primary)]">

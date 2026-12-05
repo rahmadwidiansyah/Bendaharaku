@@ -270,7 +270,7 @@ function onKeydown(e) {
                                     <p class="text-sm font-semibold text-[var(--color-text-primary)]">
                                         {{ isDragging ? 'Lepas untuk upload' : 'Pilih atau drag gambar' }}
                                     </p>
-                                    <p class="text-2xs text-gray-500 mt-1">JPG, PNG, WebP — Maks. 10MB</p>
+                                    <p class="text-2xs text-[var(--color-text-muted)] mt-1">JPG, PNG, WebP — Maks. 10MB</p>
                                 </div>
                             </div>
 
@@ -289,7 +289,7 @@ function onKeydown(e) {
 
                             <!-- Nama file + tombol ganti -->
                             <div v-if="imageSrc" class="mt-3 flex items-center gap-2">
-                                <p class="flex-1 text-2xs text-gray-500 truncate">{{ fileName }}</p>
+                                <p class="flex-1 text-2xs text-[var(--color-text-muted)] truncate">{{ fileName }}</p>
                                 <button
                                     type="button"
                                     @click="triggerFileInput"
@@ -319,7 +319,7 @@ function onKeydown(e) {
                                         'flex-1 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2',
                                         imageSrc && !isProcessing
                                             ? 'bg-gradient-to-br from-brand-deep to-brand-soft text-[var(--color-text-primary)] shadow-lg shadow-purple-500/20 hover:from-brand-mid hover:to-brand-tint'
-                                            : 'bg-[var(--color-surface-muted)] text-gray-600 border border-white/5 cursor-not-allowed'
+                                            : 'bg-[var(--color-surface-muted)] text-[var(--color-text-disabled)] border border-white/5 cursor-not-allowed'
                                     ]"
                                 >
                                     <svg

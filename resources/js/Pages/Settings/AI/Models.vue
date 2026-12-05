@@ -448,7 +448,7 @@ async function saveRouting() {
                       :class="{
                         'bg-[var(--color-income-bg)] text-[var(--color-income-text)]': noticeFor(acc.id).tone === 'success',
                         'bg-[var(--color-debt-bg)] text-[var(--color-debt-text)]': noticeFor(acc.id).tone === 'warning',
-                        'bg-[var(--color-expense-bg)] text-[var(--color-expense-text)]': noticeFor(acc.id).tone === 'danger',
+                        'bg-[var(--color-status-danger)]/10 text-[var(--color-status-danger)]': noticeFor(acc.id).tone === 'danger',
                         'bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)]': noticeFor(acc.id).tone === 'neutral',
                       }"
                     >

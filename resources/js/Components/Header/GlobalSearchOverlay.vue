@@ -163,14 +163,14 @@ const iconMap = {
 const getIconPath = (icon) => iconMap[icon] || iconMap.search
 
 const typeColors = {
-    Wallet: 'text-blue-400 bg-blue-500/10',
-    Kategori: 'text-emerald-400 bg-emerald-500/10',
-    Transaksi: 'text-purple-400 bg-purple-500/10',
+    Wallet: 'text-[var(--color-entity-wallet)] bg-[var(--color-entity-wallet)]/10',
+    Kategori: 'text-[var(--color-entity-category)] bg-[var(--color-entity-category)]/10',
+    Transaksi: 'text-[var(--color-brand)] bg-[var(--color-brand)]/10',
 }
 const typeBadgeColors = {
-    Wallet: 'text-blue-500',
-    Kategori: 'text-emerald-500',
-    Transaksi: 'text-purple-500',
+    Wallet: 'text-[var(--color-entity-wallet)]',
+    Kategori: 'text-[var(--color-entity-category)]',
+    Transaksi: 'text-[var(--color-brand)]',
 }
 </script>
 
@@ -312,7 +312,7 @@ const typeBadgeColors = {
                                         <span
                                             v-if="query.trim() && item.type"
                                             class="shrink-0 text-2xs font-semibold"
-                                            :class="typeBadgeColors[item.type] || 'text-gray-600'"
+                                            :class="typeBadgeColors[item.type] || 'text-[var(--color-text-muted)]'"
                                         >
                                             {{ item.type }}
                                         </span>

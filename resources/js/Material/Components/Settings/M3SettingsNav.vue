@@ -17,6 +17,11 @@ import { Link } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
 import { computed, ref } from 'vue'
 import { buildSettingsSections } from '@/Material/utils/settingsSections.js'
+import M3SkeletonBlock from '@/Material/Components/Skeleton/M3SkeletonBlock.vue'
+
+defineProps({
+    skeleton: { type: Boolean, default: false },
+})
 
 const { t } = useI18n()
 
@@ -73,7 +78,12 @@ const toggleSection = (sectionId) => {
 </script>
 
 <template>
-    <nav class="m3-settings-shellnav" :aria-label="$t('settings.title')">
+    <nav
+        class="m3-settings-shellnav"
+        :class="{ 'm3-settings-shellnav--skeleton': skeleton }"
+        :aria-label="skeleton ? undefined : $t('settings.title')"
+        :aria-hidden="skeleton ? 'true' : undefined"
+    >
         <div
             v-for="(section, index) in sections"
             :key="section.id"
@@ -81,6 +91,7 @@ const toggleSection = (sectionId) => {
             :class="{ 'm3-settings-shellnav__group--divided': index > 0 }"
         >
             <button
+                v-if="!skeleton"
                 type="button"
                 class="m3-settings-shellnav__header"
                 :class="{ 'm3-settings-shellnav__header--active': currentSectionId === section.id }"
@@ -101,25 +112,52 @@ const toggleSection = (sectionId) => {
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
                 </svg>
             </button>
+            <div v-else class="m3-settings-shellnav__header m3-settings-shellnav__header--skeleton">
+                <M3SkeletonBlock
+                    width="55%"
+                    height="var(--m3-type-label-small-line-height)"
+                    radius="var(--m3-radius-full)"
+                />
+                <M3SkeletonBlock
+                    width="var(--m3-size-icon-3xs)"
+                    height="var(--m3-size-icon-3xs)"
+                    radius="var(--m3-radius-xs)"
+                />
+            </div>
 
             <div
                 v-show="!isCollapsed(section.id)"
                 :id="`m3-settings-nav-${section.id}`"
                 class="m3-settings-shellnav__items"
             >
-                <Link
-                    v-for="item in section.items"
-                    :key="item.route"
-                    :href="route(item.route)"
-                    :class="[
-                        'm3-settings-shellnav__item',
-                        isActive(item.route) ? 'm3-settings-shellnav__item--active' : '',
-                        item.danger ? 'm3-settings-shellnav__item--danger' : '',
-                    ]"
-                    :aria-current="isActive(item.route) ? 'page' : undefined"
-                >
-                    {{ item.label }}
-                </Link>
+                <template v-if="skeleton">
+                    <div
+                        v-for="item in section.items"
+                        :key="item.route"
+                        class="m3-settings-shellnav__item m3-settings-shellnav__item--skeleton"
+                    >
+                        <M3SkeletonBlock
+                            width="70%"
+                            height="var(--m3-type-body-medium-line-height)"
+                            radius="var(--m3-radius-full)"
+                        />
+                    </div>
+                </template>
+                <template v-else>
+                    <Link
+                        v-for="item in section.items"
+                        :key="item.route"
+                        :href="route(item.route)"
+                        :class="[
+                            'm3-settings-shellnav__item',
+                            isActive(item.route) ? 'm3-settings-shellnav__item--active' : '',
+                            item.danger ? 'm3-settings-shellnav__item--danger' : '',
+                        ]"
+                        :aria-current="isActive(item.route) ? 'page' : undefined"
+                    >
+                        {{ item.label }}
+                    </Link>
+                </template>
             </div>
         </div>
     </nav>
@@ -148,6 +186,18 @@ const toggleSection = (sectionId) => {
         scrollbar-width: thin;
         align-self: start;
     }
+}
+
+.m3-settings-shellnav--skeleton {
+    pointer-events: none;
+}
+
+.m3-settings-shellnav__header--skeleton {
+    cursor: default;
+}
+
+.m3-settings-shellnav__item--skeleton {
+    cursor: default;
 }
 
 /* Grup kategori + pembeda antar grup */

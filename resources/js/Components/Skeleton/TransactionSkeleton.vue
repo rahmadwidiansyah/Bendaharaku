@@ -1,5 +1,5 @@
 <template>
-    <div class="p-4 sm:p-5 space-y-3 sm:space-y-4 animate-pulse">
+    <div class="px-4 pt-4 sm:px-6 lg:px-8 w-full lg:max-w-5xl mx-auto space-y-3 sm:space-y-4 animate-pulse">
         <!-- Filter tabs -->
         <div class="flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
             <div class="h-8 w-16 sm:w-20 rounded-xl bg-[var(--color-surface-muted)] shrink-0"></div>
@@ -15,7 +15,7 @@
 
         <!-- Transaction rows -->
         <div class="space-y-2 sm:space-y-2.5">
-            <div v-for="i in 8" :key="i" class="flex items-center gap-2.5 sm:gap-3 p-3 sm:p-3.5 rounded-xl bg-[var(--color-surface-muted)]/60">
+            <div v-for="i in 8" :key="i" class="flex items-center gap-2.5 sm:gap-3 p-3 rounded-xl bg-[var(--color-surface-muted)]/60">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0"
                     :class="i % 3 === 0 ? 'bg-[var(--color-income-bg)]' : i % 3 === 1 ? 'bg-[var(--color-expense-bg)]' : 'bg-[var(--color-transfer-bg)]'">
                 </div>

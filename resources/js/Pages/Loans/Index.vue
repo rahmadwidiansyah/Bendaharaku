@@ -23,12 +23,12 @@ const maskedAmount = '••••••';
     <AuthenticatedLayout :fullWidth="true">
         <Head :title="t('loan.title')" />
 
-        <div class="p-5 w-full lg:max-w-7xl mx-auto lg:px-8 relative animate-slide-up">
+        <div class="px-4 pt-4 pb-8 sm:px-6 lg:px-8 w-full lg:max-w-7xl mx-auto relative animate-slide-up">
 
             <!-- Header -->
             <header class="mb-6 pt-2 lg:pt-4">
                 <div class="hidden lg:block mb-4">
-                    <p class="text-2xs text-[var(--color-brand)] font-black uppercase tracking-[0.3em] mb-1 opacity-80">{{ $t('loan.title') }}</p>
+                    <p class="text-label-sm text-[var(--color-brand)] font-black uppercase tracking-[0.3em] mb-1 opacity-80">{{ $t('loan.title') }}</p>
                     <h1 class="text-2xl font-black text-[var(--color-text-primary)] tracking-tight leading-none">
                         {{ isDebt ? $t('loan.titleDebt') : $t('loan.titleReceivable') }}
                     </h1>
@@ -67,7 +67,7 @@ const maskedAmount = '••••••';
                 <div class="relative z-10">
                     <div class="flex items-center gap-2 mb-1">
                         <div :class="['w-1.5 h-1.5 rounded-full', isDebt ? 'bg-[var(--color-debt-text)]' : 'bg-[var(--color-brand)]']" />
-                        <p :class="['text-2xs font-bold uppercase tracking-widest', isDebt ? 'text-[var(--color-debt-text)]' : 'text-[var(--color-brand)]']">
+                        <p :class="['text-label-sm font-bold uppercase tracking-widest', isDebt ? 'text-[var(--color-debt-text)]' : 'text-[var(--color-brand)]']">
                             {{ isDebt ? $t('loan.totalDebt') : $t('loan.totalReceivable') }}
                         </p>
                     </div>
@@ -84,10 +84,10 @@ const maskedAmount = '••••••';
 
             <!-- Section label -->
             <div class="flex items-center gap-3 mb-4 px-1">
-                <h2 class="text-2xs font-bold text-[var(--color-text-primary)] uppercase tracking-widest">
+                <h2 class="text-label-sm font-bold text-[var(--color-text-primary)] uppercase tracking-widest">
                     {{ isDebt ? $t('loan.fromWhom') : $t('loan.toWhom') }}
                 </h2>
-                <div class="flex-1 h-px bg-linear-to-r" :class="isDebt ? 'from-yellow-500/30 to-transparent' : 'from-violet-500/30 to-transparent'"></div>
+                <div class="flex-1 h-px bg-linear-to-r" :class="isDebt ? 'from-[var(--color-debt-text)]/30 to-transparent' : 'from-[var(--color-receivable-text)]/30 to-transparent'"></div>
             </div>
 
             <!-- List -->
@@ -99,8 +99,8 @@ const maskedAmount = '••••••';
                         :class="[
                             'flex items-center gap-3 bg-[var(--color-surface-raised)] border p-3 rounded-xl',
                             isDebt
-                                ? 'border-yellow-500/10 hover:border-yellow-500/25'
-                                : 'border-violet-500/10 hover:border-violet-500/25'
+                                ? 'border-[var(--color-debt-text)]/10 hover:border-[var(--color-debt-text)]/25'
+                                : 'border-[var(--color-receivable-text)]/10 hover:border-[var(--color-receivable-text)]/25'
                         ]">
                         <div :class="['w-1 h-10 rounded-full shrink-0', isDebt ? 'bg-[var(--color-debt-text)]' : 'bg-[var(--color-brand)]']" />
                         <div class="flex-1 min-w-0">
@@ -108,14 +108,14 @@ const maskedAmount = '••••••';
                                 <p class="text-sm font-black text-[var(--color-text-primary)] truncate">{{ loan.subject }}</p>
                                 <div class="shrink-0 bg-[var(--color-surface-muted)] border border-[var(--color-border-default)] px-2.5 py-1 rounded-lg text-center leading-none">
                                     <p class="text-xs font-black text-[var(--color-text-primary)]">{{ loan.age }}</p>
-                                    <p class="text-[9px] font-bold text-[var(--color-text-muted)] uppercase tracking-widest">{{ $t('loan.days') }}</p>
+                                    <p class="text-label-sm font-bold text-[var(--color-text-muted)] uppercase tracking-widest">{{ $t('loan.days') }}</p>
                                 </div>
                             </div>
                             <div class="flex items-center justify-between mt-1.5">
                                 <p class="text-2xs text-[var(--color-text-muted)]">
                                     {{ $t('loan.since') }} <span class="font-bold text-[var(--color-text-secondary)]">{{ formatDate(loan.latest_date) }}</span>
                                 </p>
-                                <p :class="['text-xs font-black', isDebt ? 'text-yellow-400' : 'text-violet-400']">
+                                <p :class="['text-xs font-black', isDebt ? 'text-[var(--color-debt-text)]' : 'text-[var(--color-receivable-text)]']">
                                     Rp {{ formatNumber(loan.balance) }}
                                 </p>
                             </div>

@@ -164,7 +164,7 @@ const submit = () => {
 
         <Head :title="t('budgeting.titleCreate')" />
 
-        <div class="p-4 sm:p-5 w-full lg:max-w-7xl mx-auto lg:px-8 relative animate-fade-in-up">
+        <div class="px-4 pt-4 pb-6 sm:px-6 sm:pt-6 lg:px-8 w-full lg:max-w-7xl mx-auto relative animate-fade-in-up">
 
             <header class="hidden lg:block mb-8 pt-4">
                 <p class="text-2xs text-gray-300 font-semibold mb-1 uppercase tracking-wider">{{ t('budgeting.title') }}</p>
@@ -177,9 +177,9 @@ const submit = () => {
                 <div
                     v-if="existingBudget"
                     class="flex items-start gap-2.5 rounded-xl border px-4 py-3 animate-fade-in-up"
-                    :class="isMergeMode ? 'border-purple-500/30 bg-purple-500/10' : 'border-amber-500/30 bg-amber-500/10'"
+                    :class="isMergeMode ? 'border-[var(--color-brand)]/30 bg-[var(--color-brand)]/10' : 'border-[var(--color-status-warning)]/30 bg-[var(--color-status-warning)]/10'"
                 >
-                    <svg class="w-4 h-4 shrink-0 mt-px" :class="isMergeMode ? 'text-purple-400' : 'text-amber-400'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="w-4 h-4 shrink-0 mt-px" :class="isMergeMode ? 'text-[var(--color-brand)]' : 'text-[var(--color-status-warning)]'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
                     </svg>
                     <p class="text-2xs sm:text-xs text-gray-300 leading-relaxed">
@@ -196,7 +196,7 @@ const submit = () => {
                     <span class="text-2xs sm:text-xs font-semibold text-gray-300">{{ t('budgeting.replaceAi') }}</span>
                 </label>
 
-                <div v-if="form.errors.rows" class="text-red-500 text-2xs">{{ form.errors.rows }}</div>
+                <div v-if="form.errors.rows" class="text-[var(--color-status-danger)] text-2xs">{{ form.errors.rows }}</div>
 
                 <!-- Rows -->
                 <div class="space-y-3">
@@ -217,7 +217,7 @@ const submit = () => {
                             <button
                                 type="button"
                                 class="w-full min-h-[52px] lg:h-[60px] px-3 flex items-center gap-2 rounded-xl bg-[var(--color-surface-raised)] border border-[var(--color-border-default)] text-left transition-all hover:border-purple-500/50 focus:outline-none focus:border-purple-500 active:scale-[0.98]"
-                                :class="form.errors[`rows.${index}.category_id`] ? 'border-red-500' : ''"
+                                :class="form.errors[`rows.${index}.category_id`] ? 'border-[var(--color-status-danger)]' : ''"
                                 :aria-label="t('budgeting.categoryLabel')"
                                 @click="openCategoryPicker(index)"
                             >
@@ -228,7 +228,7 @@ const submit = () => {
                                     class="w-4 h-4 shrink-0"
                                     :class="getCategoryIconColor('Expense')"
                                 />
-                                <span v-else class="w-4 h-4 shrink-0 text-gray-600">
+                                <span v-else class="w-4 h-4 shrink-0 text-[var(--color-text-secondary)]">
                                     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6" />
                                     </svg>
@@ -248,7 +248,7 @@ const submit = () => {
                             <button
                                 type="button"
                                 class="w-full min-h-[52px] lg:h-[60px] px-3 flex items-center gap-2 rounded-xl bg-[var(--color-surface-raised)] border border-[var(--color-border-default)] text-left transition-all hover:border-purple-500/50 focus:outline-none focus:border-purple-500 active:scale-[0.98]"
-                                :class="form.errors[`rows.${index}.group_key`] ? 'border-red-500' : ''"
+                                :class="form.errors[`rows.${index}.group_key`] ? 'border-[var(--color-status-danger)]' : ''"
                                 :aria-label="t('budgeting.groupLabel')"
                                 @click="openGroupPicker(index)"
                             >
@@ -262,13 +262,13 @@ const submit = () => {
                             <div
                                 v-if="r.group_key === 'custom'"
                                 class="flex items-center gap-1.5 mt-2 h-[52px] lg:h-[60px] bg-[var(--color-surface-raised)] border border-[var(--color-border-default)] rounded-xl px-3 focus-within:border-purple-500 transition-all"
-                                :class="form.errors[`rows.${index}.custom_group_name`] ? 'border-red-500' : ''"
+                                :class="form.errors[`rows.${index}.custom_group_name`] ? 'border-[var(--color-status-danger)]' : ''"
                             >
                                 <input
                                     type="text"
                                     v-model="r.custom_group_name"
                                     :placeholder="t('budgeting.customGroupPlaceholder')"
-                                    class="w-full bg-transparent border-none text-[var(--color-text-primary)] p-0 text-sm font-medium placeholder-gray-500 focus:ring-0 focus:outline-none"
+                                    class="w-full bg-transparent border-none text-[var(--color-text-primary)] p-0 text-sm font-medium placeholder:text-[var(--color-text-muted)] focus:ring-0 focus:outline-none"
                                 >
                             </div>
                         </div>
@@ -302,7 +302,7 @@ const submit = () => {
                         <div class="col-span-2 lg:col-span-1 flex items-center lg:justify-end">
                             <button
                                 type="button"
-                                class="w-full lg:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 lg:h-[48px] rounded-xl border border-red-500/20 bg-red-500/10 text-red-400 text-2xs font-semibold transition-colors hover:bg-red-500/20 active:scale-95"
+                                class="w-full lg:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 lg:h-[48px] rounded-xl border border-[var(--color-status-danger)]/20 bg-[var(--color-status-danger)]/10 text-[var(--color-status-danger)] text-2xs font-semibold transition-colors hover:bg-[var(--color-status-danger)]/20 active:scale-95"
                                 :aria-label="t('budgeting.removeRow')"
                                 @click="removeRow(index)"
                             >
@@ -313,7 +313,7 @@ const submit = () => {
                             </button>
                         </div>
 
-                        <div v-if="rowError(index)" class="col-span-2 lg:col-span-12 text-red-500 text-2xs -mt-0.5 ml-1">
+                        <div v-if="rowError(index)" class="col-span-2 lg:col-span-12 text-[var(--color-status-danger)] text-2xs -mt-0.5 ml-1">
                             {{ rowError(index) }}
                         </div>
                     </div>
@@ -429,7 +429,7 @@ const submit = () => {
                                 type="text"
                                 v-model="customName"
                                 :placeholder="t('budgeting.customGroupPlaceholder')"
-                                class="w-full bg-transparent border-none text-[var(--color-text-primary)] p-0 text-sm font-medium placeholder-gray-500 focus:ring-0 focus:outline-none"
+                                class="w-full bg-transparent border-none text-[var(--color-text-primary)] p-0 text-sm font-medium placeholder:text-[var(--color-text-muted)] focus:ring-0 focus:outline-none"
                                 @keydown.enter.prevent="addCustomGroup"
                             >
                         </div>

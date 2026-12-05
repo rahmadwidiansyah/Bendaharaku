@@ -485,7 +485,7 @@ const handleBack = () => router.visit(route('dashboard'))
 
                             <!-- Wallet picker dengan swap -->
                             <div class="bg-[var(--color-surface-raised)] border border-[var(--color-border-subtle)] rounded-[16px] p-4">
-                                <p class="text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-3 text-center">{{ $t('transaction.transferFunds') }}</p>
+                                <p class="text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-3 text-center">{{ $t('transaction.transferFunds') }}</p>
 
                                 <button type="button" @click="openWalletModal('source')"
                                     class="w-full flex items-center gap-3 bg-[var(--color-surface-container)] border rounded-[12px] px-3 py-3 active:scale-[0.99] transition-transform text-left"
@@ -494,7 +494,7 @@ const handleBack = () => router.visit(route('dashboard'))
                                         <AppIcon :icon="selectedSourceWallet?.icon" :fallback="selectedSourceWallet ? 'wallet' : 'circle-plus'" iconClass="w-5 h-5" />
                                     </span>
                                     <span class="flex-1 min-w-0">
-                                        <span class="block text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ $t('transaction.detail.from') }}</span>
+                                        <span class="block text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ $t('transaction.detail.from') }}</span>
                                         <span class="block text-[15px] leading-6 font-semibold truncate" :class="selectedSourceWallet ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)]'">
                                             {{ selectedSourceWallet?.name || $t('transaction.chooseSourceWallet') }}
                                         </span>
@@ -531,7 +531,7 @@ const handleBack = () => router.visit(route('dashboard'))
                                         <AppIcon :icon="selectedDestWallet?.icon" :fallback="selectedDestWallet ? 'wallet' : 'circle-plus'" iconClass="w-5 h-5" />
                                     </span>
                                     <span class="flex-1 min-w-0">
-                                        <span class="block text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ $t('transaction.detail.to') }}</span>
+                                        <span class="block text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ $t('transaction.detail.to') }}</span>
                                         <span class="block text-[15px] leading-6 font-semibold truncate" :class="selectedDestWallet ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)]'">
                                             {{ selectedDestWallet?.name || $t('transaction.chooseDestWallet') }}
                                         </span>
@@ -555,7 +555,7 @@ const handleBack = () => router.visit(route('dashboard'))
                         <!-- Nominal + action bar -->
                         <div class="shrink-0 px-4 pb-2 pt-1 border-t border-[var(--color-border-subtle)]">
                             <div class="text-center py-2">
-                                <p class="text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-0.5">{{ $t('transaction.amount') }}</p>
+                                <p class="text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-0.5">{{ $t('transaction.amount') }}</p>
                                 <p class="tnum text-[32px] leading-10 font-bold tracking-tight"
                                     :class="transferErrors.amount ? 'text-[var(--color-error)]' : 'text-[var(--color-text-primary)]'">
                                     <span class="text-[18px] leading-7 font-semibold text-[var(--color-text-muted)] mr-1">Rp</span>{{ parseInt(rawAmount || 0).toLocaleString('id-ID') }}
@@ -684,7 +684,7 @@ const handleBack = () => router.visit(route('dashboard'))
                                 <AppIcon :icon="(isMoneyIn ? selectedDestWallet : selectedSourceWallet)?.icon" :fallback="(isMoneyIn ? selectedDestWallet : selectedSourceWallet) ? 'wallet' : 'circle-plus'" iconClass="w-5 h-5" />
                             </span>
                             <span class="flex-1 min-w-0">
-                                <span class="block text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ $t('transaction.wallet') }}</span>
+                                <span class="block text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)]">{{ $t('transaction.wallet') }}</span>
                                 <span class="block text-[15px] leading-6 font-semibold text-[var(--color-text-primary)] truncate">{{ (isMoneyIn ? selectedDestWallet : selectedSourceWallet)?.name || $t('transaction.chooseWallet') }}</span>
                             </span>
                             <svg class="w-5 h-5 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -706,7 +706,7 @@ const handleBack = () => router.visit(route('dashboard'))
                             <div class="flex-1 bg-[var(--color-surface-container-low)] border border-[var(--color-border-subtle)] rounded-[12px] px-3 py-2.5 flex items-center gap-2.5">
                                 <svg class="w-4 h-4 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
                                 <div class="min-w-0">
-                                    <p class="text-[10px] leading-3 font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.06em] mb-0.5">{{ $t('transaction.created') }}</p>
+                                    <p class="text-label-sm leading-4 font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.06em] mb-0.5">{{ $t('transaction.created') }}</p>
                                     <p class="text-[12px] leading-4 font-medium text-[var(--color-text-secondary)] truncate">
                                         {{ transaction.created_at ? new Date(transaction.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '—' }}
                                     </p>
@@ -715,7 +715,7 @@ const handleBack = () => router.visit(route('dashboard'))
                             <div class="flex-1 bg-[var(--color-surface-container-low)] border border-[var(--color-border-subtle)] rounded-[12px] px-3 py-2.5 flex items-center gap-2.5">
                                 <svg class="w-4 h-4 text-[var(--color-text-muted)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 <div class="min-w-0">
-                                    <p class="text-[10px] leading-3 font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.06em] mb-0.5">{{ $t('transaction.updated') }}</p>
+                                    <p class="text-label-sm leading-4 font-semibold text-[var(--color-text-muted)] uppercase tracking-[0.06em] mb-0.5">{{ $t('transaction.updated') }}</p>
                                     <p class="text-[12px] leading-4 font-medium text-[var(--color-text-secondary)] truncate">
                                         {{ transaction.updated_at ? new Date(transaction.updated_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '—' }}
                                     </p>
@@ -727,7 +727,7 @@ const handleBack = () => router.visit(route('dashboard'))
                     <!-- Nominal + action row -->
                     <div class="shrink-0 px-4 pb-2 pt-1">
                         <div class="text-center py-2">
-                            <p class="text-[11px] leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-0.5">{{ $t('transaction.amount') }}</p>
+                            <p class="text-label-sm leading-4 font-semibold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-0.5">{{ $t('transaction.amount') }}</p>
                             <p class="tnum text-[32px] leading-10 font-bold tracking-tight text-[var(--color-text-primary)]">
                                 <span class="text-[18px] leading-7 font-semibold text-[var(--color-text-muted)] mr-1">Rp</span>{{ parseInt(rawAmount || 0).toLocaleString('id-ID') }}
                             </p>

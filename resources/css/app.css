@@ -194,6 +194,82 @@
     --color-receivable:       #c084fc;
     --color-receivable-muted: rgba(192, 132, 252, 0.1);
 
+    /* ── Semantic interface status colors ──────────── */
+    --color-status-success: var(--color-green-400);
+    --color-status-danger:  var(--color-red-400);
+    --color-status-warning: var(--color-amber-400);
+    --color-status-info:    var(--color-blue-400);
+    --color-status-danger-action:       var(--color-red-600);
+    --color-status-danger-action-hover: var(--color-red-700);
+    --color-status-danger-action-text:  var(--color-white);
+
+    /* ── Category palette ──────────────────────────── */
+    --color-palette-purple: var(--color-purple-500);
+    --color-palette-purple-text: var(--color-purple-400);
+    --color-palette-blue: var(--color-blue-500);
+    --color-palette-blue-text: var(--color-blue-400);
+    --color-palette-sky: var(--color-sky-500);
+    --color-palette-sky-text: var(--color-sky-400);
+    --color-palette-orange: var(--color-orange-500);
+    --color-palette-orange-text: var(--color-orange-400);
+    --color-palette-green: var(--color-green-500);
+    --color-palette-green-text: var(--color-green-400);
+    --color-palette-yellow: var(--color-yellow-500);
+    --color-palette-yellow-text: var(--color-yellow-400);
+    --color-palette-amber: var(--color-amber-500);
+    --color-palette-amber-text: var(--color-amber-400);
+    --color-palette-teal: var(--color-teal-500);
+    --color-palette-teal-text: var(--color-teal-400);
+    --color-palette-indigo: var(--color-indigo-500);
+    --color-palette-indigo-text: var(--color-indigo-400);
+    --color-palette-violet: var(--color-violet-500);
+    --color-palette-violet-text: var(--color-violet-400);
+    --color-palette-fuchsia: var(--color-fuchsia-500);
+    --color-palette-fuchsia-text: var(--color-fuchsia-400);
+    --color-palette-pink: var(--color-pink-500);
+    --color-palette-pink-text: var(--color-pink-400);
+    --color-palette-emerald: var(--color-emerald-500);
+    --color-palette-emerald-text: var(--color-emerald-400);
+    --color-palette-red: var(--color-red-500);
+    --color-palette-red-text: var(--color-red-400);
+    --color-palette-cyan: var(--color-cyan-500);
+    --color-palette-cyan-text: var(--color-cyan-400);
+
+    /* ── External provider/source identities ───────── */
+    --color-provider-gemini: var(--color-palette-blue);
+    --color-provider-gemini-text: var(--color-palette-blue-text);
+    --color-provider-openai: var(--color-palette-emerald);
+    --color-provider-openai-text: var(--color-palette-emerald-text);
+    --color-provider-deepseek: var(--color-palette-cyan);
+    --color-provider-deepseek-text: var(--color-palette-cyan-text);
+    --color-provider-python: var(--color-palette-yellow);
+    --color-provider-python-text: var(--color-palette-yellow-text);
+    --color-source-telegram: var(--color-palette-blue);
+    --color-source-telegram-text: var(--color-palette-blue-text);
+    --color-source-telegram-action: var(--color-blue-600);
+    --color-source-telegram-action-hover: var(--color-blue-700);
+    --color-source-telegram-action-text: #ffffff;
+    --color-source-whatsapp: var(--color-palette-emerald);
+    --color-source-whatsapp-text: var(--color-palette-emerald-text);
+    --color-source-discord: var(--color-palette-indigo);
+    --color-source-discord-text: var(--color-palette-indigo-text);
+    --color-source-api: var(--color-palette-yellow);
+    --color-source-api-text: var(--color-palette-yellow-text);
+    --color-source-import: var(--color-palette-orange);
+    --color-source-import-text: var(--color-palette-orange-text);
+    --color-source-google: var(--color-palette-red);
+    --color-source-google-text: var(--color-palette-red-text);
+    --color-source-label: var(--color-palette-indigo-text);
+
+    /* ── Activity/search classification ────────────── */
+    --color-audit-transaction: var(--color-palette-emerald-text);
+    --color-audit-memory: var(--color-palette-violet-text);
+    --color-audit-settings: var(--color-status-info);
+    --color-audit-ai: var(--color-palette-indigo-text);
+    --color-audit-chat: var(--color-palette-cyan-text);
+    --color-entity-wallet: var(--color-status-info);
+    --color-entity-category: var(--color-palette-emerald-text);
+
     /* ── Color: Text ───────────────────────────────────
        design.md §3.4: Text hierarchy
     ─────────────────────────────────────────────────── */
@@ -488,7 +564,7 @@
     ─────────────────────────────────────────────────── */
     --color-text-primary:   #161d1c;
     --color-text-secondary: #3f4947;
-    --color-text-muted:     #6f7977;
+    --color-text-muted:     #5f6b67;
     --color-text-disabled:  #899390;
 
     /* ── Border ──────────────────────────────────────
@@ -616,6 +692,29 @@
     --color-receivable-bg-hover:  #F3E8FF;
     --color-receivable:           #7E22CE;
     --color-receivable-muted:     #FAF5FF;
+
+    --color-status-success: var(--color-green-700);
+    --color-status-danger:  var(--color-red-700);
+    --color-status-warning: var(--color-amber-700);
+    --color-status-info:    var(--color-blue-700);
+    --color-status-danger-action-text: #ffffff;
+    --color-source-telegram-action-text: #ffffff;
+
+    --color-palette-purple-text: var(--color-purple-700);
+    --color-palette-blue-text: var(--color-blue-700);
+    --color-palette-sky-text: var(--color-sky-700);
+    --color-palette-orange-text: var(--color-orange-700);
+    --color-palette-green-text: var(--color-green-700);
+    --color-palette-yellow-text: var(--color-yellow-700);
+    --color-palette-amber-text: var(--color-amber-700);
+    --color-palette-teal-text: var(--color-teal-700);
+    --color-palette-indigo-text: var(--color-indigo-700);
+    --color-palette-violet-text: var(--color-violet-700);
+    --color-palette-fuchsia-text: var(--color-fuchsia-700);
+    --color-palette-pink-text: var(--color-pink-700);
+    --color-palette-emerald-text: var(--color-emerald-700);
+    --color-palette-red-text: var(--color-red-700);
+    --color-palette-cyan-text: var(--color-cyan-700);
 
     /* ── Shadows: Multi-layered, soft, diffuse ───────
        Light mode relies HEAVILY on shadows for depth.

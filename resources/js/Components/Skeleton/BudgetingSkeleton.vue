@@ -7,7 +7,12 @@ defineProps({
 
 <template>
     <div
-        class="px-4 sm:px-5 pb-40 pt-4 sm:pt-6 w-full lg:max-w-7xl mx-auto lg:px-8 animate-pulse"
+        :class="[
+            'animate-pulse',
+            embedded
+                ? 'w-full'
+                : 'px-4 pt-4 pb-40 sm:px-6 sm:pt-6 lg:px-8 w-full lg:max-w-7xl mx-auto',
+        ]"
         role="status"
         aria-label="Memuat budget"
     >

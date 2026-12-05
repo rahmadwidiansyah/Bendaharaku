@@ -114,7 +114,7 @@ const isFiltered = computed(() => {
         <!-- Dot indikator filter aktif -->
         <span
             v-if="isFiltered"
-            class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-purple-500 rounded-full ring-2 ring-[#121212]"
+            class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-[var(--color-brand)] rounded-full ring-2 ring-[var(--color-surface-raised)]"
             aria-label="Filter aktif"
         />
     </button>
@@ -140,7 +140,7 @@ const isFiltered = computed(() => {
                         id="date-start"
                         type="date"
                         v-model="form.start_date"
-                        class="w-full bg-gradient-to-br from-gray-900 to-gray-800 border border-[var(--color-border-default)] text-[var(--color-text-primary)] rounded-xl p-3 text-2xs focus:outline-none focus:ring-1 focus:border-purple-500 focus:ring-purple-500 transition-all"
+                        class="w-full bg-gradient-to-br from-gray-900 to-gray-800 border border-[var(--color-border-default)] text-[var(--color-text-primary)] rounded-xl p-3 text-2xs focus:outline-none focus:ring-1 focus:border-[var(--color-brand)] focus:ring-[var(--color-brand)] transition-all"
                     />
                 </div>
                 <div class="space-y-1">
@@ -158,8 +158,8 @@ const isFiltered = computed(() => {
                         :class="[
                             'w-full bg-gradient-to-br from-gray-900 to-gray-800 border text-[var(--color-text-primary)] rounded-xl p-3 text-2xs focus:outline-none focus:ring-1 transition-all',
                             isInvalidRange
-                                ? 'border-red-500/60 focus:border-red-500 focus:ring-red-500'
-                                : 'border-[var(--color-border-default)] focus:border-purple-500 focus:ring-purple-500',
+                                ? 'border-[var(--color-status-danger)]/60 focus:border-[var(--color-status-danger)] focus:ring-[var(--color-status-danger)]'
+                                : 'border-[var(--color-border-default)] focus:border-[var(--color-brand)] focus:ring-[var(--color-brand)]',
                         ]"
                     />
                 </div>

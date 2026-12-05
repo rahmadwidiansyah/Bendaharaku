@@ -80,7 +80,7 @@ const pageTitle = computed(() => props.title ?? routeTitle.value)
             <h1 class="text-base font-black text-white tracking-tight truncate leading-tight">
                 {{ pageTitle }}
             </h1>
-            <p class="text-2xs text-gray-500 font-semibold uppercase tracking-widest mt-0.5 truncate">
+            <p class="text-2xs text-[var(--color-text-muted)] font-semibold uppercase tracking-widest mt-0.5 truncate">
                 Bendaharaku
             </p>
         </div>

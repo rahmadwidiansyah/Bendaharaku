@@ -35,18 +35,26 @@ let   finishTimeout  = null
 // ── URL → nama skeleton ───────────────────────────────────────────
 // Urutan penting: pattern lebih spesifik harus di atas
 const SKELETON_MAP = [
-    { pattern: /\/transactions\/create/,       skeleton: null                   }, // fullscreen, skip
-    { pattern: /\/transactions\/\d+\/edit/,    skeleton: null                   }, // fullscreen, skip
-    { pattern: /\/transactions/,               skeleton: 'TransactionSkeleton'  },
-    { pattern: /^\/$|\/dashboard/,             skeleton: 'DashboardSkeleton'    },
-    { pattern: /\/budgeting/,                  skeleton: 'BudgetingSkeleton'    },
-    { pattern: /\/wallets/,                    skeleton: 'AssetSkeleton'        },
-    { pattern: /\/analytics/,                  skeleton: 'StatisticsSkeleton'   },
-    { pattern: /\/categories/,                 skeleton: 'StatisticsSkeleton'   },
-    { pattern: /\/loans/,                      skeleton: 'TransactionSkeleton'  },
-    { pattern: /\/settings/,                   skeleton: 'SettingsSkeleton'     },
-    { pattern: /\/profile/,                    skeleton: 'SettingsSkeleton'     },
-    { pattern: /\/chat/,                       skeleton: null                   }, // fullscreen, skip (kedua tema)
+    { pattern: /\/transactions\/create\/?$/,          skeleton: null                    },
+    { pattern: /\/transactions\/\d+\/edit\/?$/,       skeleton: null                    },
+    { pattern: /\/transactions/,                      skeleton: 'TransactionSkeleton'   },
+    { pattern: /\/budgeting\/create\/?$/,             skeleton: null                    },
+    { pattern: /\/budgeting/,                         skeleton: 'BudgetingSkeleton'     },
+    { pattern: /\/wallets\/create\/?$/,               skeleton: null                    },
+    { pattern: /\/wallets\/\d+\/edit\/?$/,            skeleton: null                    },
+    { pattern: /\/wallets\/\d+\/?$/,                  skeleton: 'WalletDetailSkeleton'  },
+    { pattern: /\/wallets/,                           skeleton: 'AssetSkeleton'         },
+    { pattern: /\/categories\/create\/?$/,            skeleton: null                    },
+    { pattern: /\/categories\/\d+\/edit\/?$/,         skeleton: null                    },
+    { pattern: /\/categories\/\d+\/?$/,               skeleton: 'CategoryDetailSkeleton' },
+    { pattern: /\/categories/,                        skeleton: 'CategorySkeleton'      },
+    { pattern: /\/loans/,                             skeleton: 'LoansSkeleton'         },
+    { pattern: /^\/$|\/dashboard/,                    skeleton: 'DashboardSkeleton'     },
+    { pattern: /\/analytics/,                         skeleton: 'StatisticsSkeleton'    },
+    { pattern: /^\/settings\/?$/,                     skeleton: 'SettingsSkeleton'      },
+    { pattern: /\/settings\/(?:privacy\/logs|recent-changes|ai\/models|ai\/memory\/manage|ai\/memory\/[^/]+)\/?$/, skeleton: 'SettingsListSkeleton' },
+    { pattern: /\/settings|\/profile/,                skeleton: 'SettingsFormSkeleton'  },
+    { pattern: /\/chat/,                              skeleton: null                    },
 ]
 
 /**

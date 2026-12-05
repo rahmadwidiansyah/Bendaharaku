@@ -1,5 +1,5 @@
 <template>
-    <div class="p-4 sm:p-5 space-y-4 sm:space-y-5 animate-pulse">
+    <div class="px-4 pt-4 pb-8 sm:px-6 sm:pt-6 lg:px-8 w-full lg:max-w-7xl mx-auto space-y-4 sm:space-y-5 animate-pulse">
         <!-- Portfolio card -->
         <div class="h-32 sm:h-36 rounded-2xl bg-[var(--color-surface-muted)]"></div>
 
